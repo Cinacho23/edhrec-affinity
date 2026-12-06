@@ -1390,13 +1390,19 @@ def current_build_discovery_slugs(directory: Path, reports: dict[str, dict[str, 
         record, collection = state["commanders"].get(slug), report.get("collection")
         if not isinstance(record, dict) or not isinstance(collection, dict):
             continue
+        dataset = collection.get("dataset_sha256")
+        if (isinstance(dataset, str) and dataset and record.get("restored_report_dataset_sha256") == dataset
+                and collection.get("analysis_dataset_sha256") == dataset and collection.get("complete") is True
+                and collection.get("target_mode") == "all" and collection.get("analysis_current") is True):
+            eligible.add(slug)
+            continue
         try:
             collected_at = datetime.fromisoformat(record["last_collection_at"].replace("Z", "+00:00"))
             if collected_at.tzinfo is None or collected_at < cutoff:
                 continue
         except (KeyError, ValueError, TypeError, AttributeError):
             continue
-        version, dataset = record.get("analysis_version"), collection.get("dataset_sha256")
+        version = record.get("analysis_version")
         if (isinstance(version, str) and version.strip()
                 and collection.get("complete") is True and collection.get("target_mode") == "all"
                 and collection.get("analysis_current") is True

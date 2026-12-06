@@ -517,6 +517,7 @@ def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monot
         record.pop("model_upgrade_needs_collection", None)
         record.pop("analysis_deferred_reason", None)
         record.pop("retry_after", None)
+        record.pop("restored_report_dataset_sha256", None)
         record["tag_label_policy"] = report.get("tag_label_policy")
         summary["completed"].append(slug)
         release_assignment(slug)
@@ -668,9 +669,10 @@ def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monot
                             else:
                                 if destination.exists():
                                     report = json.loads(destination.read_text())
-                                    report["collection"].update(published_collection(result), analysis_current=False)
-                                    atomic_json(destination, report)
-                                    summary["publish_needed"] = True
+                                    if not record.get("restored_report_dataset_sha256"):
+                                        report["collection"].update(published_collection(result), analysis_current=False)
+                                        atomic_json(destination, report)
+                                        summary["publish_needed"] = True
                                 if new_attempts:
                                     # A finite visit must not send useful partial
                                     # work behind thousands of untouched frames.
@@ -693,6 +695,7 @@ def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monot
                             publish_analysis(slug, context, result)
                     except CommanderBelowMinimum as error:
                         release_assignment(slug)
+                        record.pop("restored_report_dataset_sha256", None)
                         record.update(status="ineligible", observed_total_decks=error.count,
                                       eligibility_checked_at=now().isoformat(),
                                       retry_after=(now() + timedelta(hours=args.index_max_age_hours)).isoformat())

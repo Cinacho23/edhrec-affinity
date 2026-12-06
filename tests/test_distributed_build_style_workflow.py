@@ -33,7 +33,8 @@ def test_distributed_workflow_uses_real_vm_matrix_and_separate_parallel_power_jo
     assert "group: commander-build-style-samples" in workflow
     assert "cancel-in-progress: false" in workflow
     collect = workflow.split("  collect:\n", 1)[1].split("  power:\n", 1)[0]
-    assert "runs-on: ubuntu-latest" in collect
+    assert "runs-on: ubuntu-24.04" in collect
+    assert "bash scripts/install_playwright_browser.sh webkit" in collect
     assert "max-parallel: 16" in collect and "fail-fast: false" in collect
     assert "matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}" in collect
     power = workflow.split("  power:\n", 1)[1].split("  merge:\n", 1)[0]
@@ -95,14 +96,19 @@ def test_each_vm_downloads_only_its_owned_shard_and_shared_metadata():
     assert "--exit-code" in collect
 
 
-def test_only_merger_uploads_a_canonical_restore_candidate():
+def test_only_merger_and_explicit_offline_recovery_upload_canonical_restore_candidates():
     workflow = WORKFLOW.read_text()
     names = re.findall(r"^          name: (.+)$", workflow, re.M)
     canonical = [name for name in names if name.startswith("build-styles-")]
-    assert canonical == ["build-styles-distributed-${{ github.run_id }}"]
+    assert canonical == ["build-styles-recovered-${{ github.run_id }}"]
     for worker in range(16):
         assert f"name: distributed-input-${{{{ github.run_id }}}}-{worker}" in workflow
     merger = workflow.split("  merge:\n", 1)[1]
+    assert 'daily="build-styles-daily-$(date -u +%F)"' in merger
+    assert "name: ${{ steps.retention.outputs.name }}" in merger
+    recovery = workflow.split("  recover-expired:\n", 1)[1].split("  merge:\n", 1)[0]
+    assert "inputs.expired_checkpoint_run_id != ''" in recovery
+    assert recovery.index("Save the recovered checkpoint") < recovery.index("Start a ten-minute collection batch")
     assert "distributed-input-${{ github.run_id }}-*" not in merger
     assert "distributed_merge_inputs.py restore" in merger
     assert "--inputs data/distributed-inputs" in merger
@@ -177,7 +183,7 @@ def test_merge_only_recovery_skips_source_jobs_and_publishes_a_new_durable_check
     merger = workflow.split("  merge:\n", 1)[1]
     assert "needs.recover.result == 'success'" in merger
     assert 'generation "${SOURCE_RUN_ID}"' in merger
-    assert "name: build-styles-distributed-${{ github.run_id }}" in merger
+    assert "name: ${{ steps.retention.outputs.name }}" in merger
     assert "recovered_from_run_id" in merger
 
 

@@ -1,5 +1,5 @@
 name: Collect commander builds on distributed runners
-run-name: "Distributed collector (${{ inputs.runners || vars.BUILD_STYLE_DISTRIBUTED_RUNNERS || 2 }} runners${{ inputs.pilot && ', pilot' || '' }})"
+run-name: "${{ inputs.expired_checkpoint_run_id && format('Recover expired collector #{0}', inputs.expired_checkpoint_run_id) || format('Distributed collector ({0} runners{1})', inputs.runners || vars.BUILD_STYLE_DISTRIBUTED_RUNNERS || 2, inputs.pilot && ', pilot' || '') }}"
 
 on:
   workflow_dispatch:
@@ -18,6 +18,18 @@ on:
         default: 0
       recover_run_id:
         description: "Optional interrupted generation to merge from saved worker results, without source requests"
+        type: string
+        default: ""
+      expired_checkpoint_run_id:
+        description: "Latest expired generation to recover offline from the live reports and a parsed-preview backup"
+        type: string
+        default: ""
+      recovery_data_version:
+        description: "Eight-character live data version for expired checkpoint recovery"
+        type: string
+        default: ""
+      recovery_preview_release_id:
+        description: "Draft release containing the checksummed parsed-preview backup"
         type: string
         default: ""
 
@@ -39,7 +51,7 @@ env:
 jobs:
   plan:
     name: Restore one canonical checkpoint and partition owned work
-    if: inputs.recover_run_id == ''
+    if: inputs.recover_run_id == '' && inputs.expired_checkpoint_run_id == ''
     runs-on: ubuntu-latest
     # Restore, extract, partition and upload the growing cumulative checkpoint.
     # A 45-minute restore left too little of the old hour for baseline/shard
@@ -338,7 +350,7 @@ jobs:
     name: Collect owned shard ${{ matrix.id }} on a separate VM
     needs: plan
     if: needs.plan.outputs.run == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 360
     strategy:
       fail-fast: false
@@ -358,9 +370,9 @@ jobs:
           python-version: "3.12"
           cache: pip
       - name: Install analysis dependencies
-        run: |
-          python -m pip install -e ".[prototype,collector]"
-          python -m playwright install --with-deps webkit
+        run: python -m pip install -e ".[prototype,collector]"
+      - name: Install WebKit and system dependencies
+        run: bash scripts/install_playwright_browser.sh webkit
       - name: Download only this VM's owned inputs
         uses: actions/download-artifact@v4
         with:
@@ -484,7 +496,7 @@ jobs:
     name: Check saved package decks while EDHREC VMs collect
     needs: plan
     if: needs.plan.outputs.run == 'true' && inputs.pilot != true
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
       BUILD_STYLE_METADATA_REQUEST_DELAY_SECONDS: ${{ needs.plan.outputs.metadata_delay_seconds }}
@@ -499,7 +511,7 @@ jobs:
       - name: Install actual-site validation dependencies
         run: |
           python -m pip install -e ".[prototype,validation]"
-          python -m playwright install --with-deps chromium
+          bash scripts/install_playwright_browser.sh chromium
       - name: Download immutable saved-deck baseline
         uses: actions/download-artifact@v4
         with:
@@ -555,7 +567,7 @@ jobs:
 
   recover:
     name: Validate merge-only recovery of saved worker results
-    if: inputs.recover_run_id != ''
+    if: inputs.recover_run_id != '' && inputs.expired_checkpoint_run_id == ''
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -571,6 +583,62 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           SOURCE_RUN_ID: ${{ inputs.recover_run_id }}
         run: python3 scripts/distributed_merge_inputs.py check-recovery --source-run-id "$SOURCE_RUN_ID"
+
+  recover-expired:
+    name: Recover expired checkpoint before any source requests
+    if: inputs.expired_checkpoint_run_id != '' && inputs.recover_run_id == '' && !inputs.pilot
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    # Reading an unpublished release requires write access to contents.
+    # This token is scoped to this explicit offline recovery job.
+    permissions:
+      actions: write
+      checks: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install offline recovery dependencies
+        run: python -m pip install -e ".[prototype]"
+      - name: Recover published reports, decklists and saved source controls
+        id: recovery
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPIRED_RUN: ${{ inputs.expired_checkpoint_run_id }}
+          DATA_VERSION: ${{ inputs.recovery_data_version }}
+          PREVIEW_RELEASE: ${{ inputs.recovery_preview_release_id }}
+        run: |
+          python -u scripts/recover_expired_build_styles.py \
+            --source-run-id "$EXPIRED_RUN" --data-version "$DATA_VERSION" \
+            --preview-release-id "$PREVIEW_RELEASE" --destination "$STYLES_DIR" \
+            --summary data/build-style-artifact/build_style_batch.json
+      - name: Save the recovered checkpoint
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-styles-recovered-${{ github.run_id }}
+          path: ${{ env.STYLES_DIR }}/
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 14
+      - name: Save the recovery summary
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-style-summary-${{ github.run_id }}
+          path: data/build-style-artifact/build_style_batch.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Start a ten-minute collection batch on the approved pool
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RECOVERED_RUNNERS: ${{ steps.recovery.outputs.runners }}
+        run: |
+          gh workflow run collect-distributed-build-styles.yml --ref "${GITHUB_REF_NAME}" \
+            -f "runners=${RECOVERED_RUNNERS}" -f pilot=false -f collect_seconds=600
 
   merge:
     name: Merge owned checkpoints and publish one canonical generation
@@ -706,16 +774,30 @@ jobs:
         with:
           path: data/raw/build-style-card-metadata.json
           key: build-style-cards-distributed-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Keep one longer-lived cumulative checkpoint per UTC day
+        id: retention
+        if: always() && steps.merged.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          daily="build-styles-daily-$(date -u +%F)"
+          if available="$(gh api --method GET "repos/${GITHUB_REPOSITORY}/actions/artifacts" \
+              -f "name=${daily}" --jq '[.artifacts[] | select(.expired == false)] | length')" && [[ "$available" == 0 ]]; then
+            printf 'name=%s\ndays=14\n' "$daily" >> "$GITHUB_OUTPUT"
+          else
+            printf 'name=build-styles-distributed-%s\ndays=2\n' "$GITHUB_RUN_ID" >> "$GITHUB_OUTPUT"
+          fi
       - name: Upload the single canonical cumulative checkpoint
         id: checkpoint
         if: always() && steps.merged.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
-          name: build-styles-distributed-${{ github.run_id }}
+          name: ${{ steps.retention.outputs.name }}
           path: ${{ env.STYLES_DIR }}/
           if-no-files-found: error
           compression-level: 1
-          retention-days: 2
+          retention-days: ${{ steps.retention.outputs.days }}
       - name: Upload the canonical summary and pilot evidence
         id: summary
         if: always() && steps.merged.outcome == 'success'
@@ -728,7 +810,7 @@ jobs:
             data/build-style-artifact/power-delta-merge.json
             data/build-style-artifact/official-validation-summary.json
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 14
       - name: Publish the immutable distributed checkpoint
         if: steps.checkpoint.outcome == 'success' && steps.summary.outcome == 'success'
         continue-on-error: true
