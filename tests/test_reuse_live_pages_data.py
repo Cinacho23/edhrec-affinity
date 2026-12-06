@@ -71,3 +71,27 @@ def test_rejects_an_index_mismatch_before_writing_any_files(tmp_path, live_respo
     with pytest.raises(ValueError, match="index differs from the pinned Worker"):
         snapshot.prepare(destination, VERSION)
     assert not destination.exists()
+
+
+def test_restores_only_the_pinned_worker_build_to_replace_missing_reports(tmp_path, live_responses):
+    live_version = "9876abcd"
+    live_base = f"https://{live_version}-{snapshot.WORKER_HOST}/data/latest"
+    live_manifest = {"build_style_export": {"commander_count": 3}, "data_base_url": live_base}
+    live_responses[f"{snapshot.PAGES_DATA}/{snapshot.MANIFEST}"] = json.dumps(live_manifest).encode()
+    worker_manifest = json.dumps({"build_style_export": {"commander_count": 1029}}).encode()
+    live_responses[f"{DATA_BASE}/{snapshot.MANIFEST}"] = worker_manifest
+    live_responses[f"{VERSION_ROOT}/deployment.json"] = json.dumps({
+        "schema_version": 1, "build_id": "12345-1",
+        "manifest_sha256": hashlib.sha256(worker_manifest).hexdigest(),
+    }).encode()
+    destination = tmp_path / "data"
+    with pytest.raises(ValueError, match="does not match its pinned deployment"):
+        snapshot.prepare_previous(destination, VERSION, expected_live_version=live_version, expected_build_id="12345-2")
+    assert not destination.exists()
+    assert snapshot.prepare_previous(destination, VERSION, expected_live_version=live_version,
+                                     expected_build_id="12345-1") == DATA_BASE
+    restored = json.loads((destination / snapshot.MANIFEST).read_text())
+    assert restored["data_base_url"] == DATA_BASE
+    assert restored["build_style_export"]["commander_count"] == 1029
+    for path in snapshot.INDEXES:
+        assert (destination / f"{path}.br").read_bytes() == live_responses[f"{DATA_BASE}/{path}.br"]

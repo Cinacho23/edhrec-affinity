@@ -223,3 +223,23 @@ def test_all_downloads_fail_without_contaminating_existing_destination(tmp_path)
     assert list(destination.iterdir()) == [destination / "keep-seed.txt"]
     assert (destination / "keep-seed.txt").read_text() == "existing seed"
     assert all(not Path(item["directory"]).exists() for item in downloads)
+
+
+@pytest.mark.parametrize("status,count,allowed", [(404, 0, True), (200, 0, True), (200, 1029, False), (503, 0, False)])
+def test_missing_checkpoint_cannot_replace_the_published_catalog(tmp_path, status, count, allowed):
+    script = textwrap.dedent(ACTION.read_text().split("      run: |\n", 1)[1])
+    guard = script[script.index('if [[ "${BUILD_STYLE_PROTECT_PUBLISHED'):script.index('echo "restored=false"')]
+    executable = tmp_path / "curl"
+    executable.write_text(f"#!{sys.executable}\n" + textwrap.dedent('''\
+        import json, os, sys
+        from pathlib import Path
+        output = sys.argv[sys.argv.index("--output") + 1]
+        Path(output).write_text(json.dumps({"build_style_export": {"commander_count": int(os.environ["TEST_REPORTS"])}}))
+        print(os.environ["TEST_STATUS"], end="")
+    '''))
+    executable.chmod(0o755)
+    result = subprocess.run(["bash", "-euo", "pipefail", "-c", guard],
+        env={**os.environ, "PATH": str(tmp_path) + os.pathsep + os.environ["PATH"],
+             "BUILD_STYLE_PROTECT_PUBLISHED": "true", "TEST_STATUS": str(status), "TEST_REPORTS": str(count)},
+        text=True, capture_output=True)
+    assert (result.returncode == 0) is allowed
