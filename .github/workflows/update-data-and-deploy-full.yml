@@ -191,6 +191,7 @@ jobs:
         uses: ./.github/actions/restore-build-styles
         with:
           destination: ${{ env.PROCESSED_DIR }}/build-styles
+          protect-published: "true"
 
       - name: Export full sharded frontend data
         shell: bash

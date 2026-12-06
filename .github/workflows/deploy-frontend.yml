@@ -142,6 +142,7 @@ jobs:
           destination: ${{ env.RESTORED_PROCESSED_DIR }}/build-styles
           run-id: ${{ needs.changes.outputs.source_run_id }}
           allow-uploaded-preferred-run: ${{ needs.changes.outputs.source_run_id != '' }}
+          protect-published: "true"
 
       - name: Verify the requested collector checkpoint was restored
         if: needs.changes.outputs.source_run_id != ''

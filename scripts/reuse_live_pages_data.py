@@ -99,18 +99,62 @@ def prepare(destination, version):
     return data_base
 
 
+def prepare_previous(destination, version, *, expected_live_version, expected_build_id):
+    """Restore an explicitly identified immutable snapshot after a bad publish."""
+    if destination.exists() or not re.fullmatch(r"[a-f0-9]{8}", version):
+        raise ValueError("Expected an immutable Worker version and a fresh destination")
+    live, live_manifest, _ = published_manifest(expected_live_version)
+    data_base = f"https://{version}-{WORKER_HOST}/data/latest"
+    manifest = fetch(f"{data_base}/{MANIFEST}", from_worker=True)
+    deployment = json.loads(fetch(f"{data_base.removesuffix('/data/latest')}/deployment.json", from_worker=True))
+    if (not re.fullmatch(r"\d+-\d+", expected_build_id) or deployment.get("schema_version") != 1
+            or deployment.get("build_id") != expected_build_id
+            or deployment.get("manifest_sha256") != hashlib.sha256(manifest).hexdigest()):
+        raise ValueError("The recovery snapshot does not match its pinned deployment")
+    recovered = json.loads(manifest)
+    if (recovered["build_style_export"]["commander_count"]
+            <= live_manifest["build_style_export"]["commander_count"]):
+        raise ValueError("The previous snapshot must restore missing Build Discovery reports")
+
+    def read_index(path):
+        encoded = fetch(f"{data_base}/{path}.br", from_worker=True)
+        plain = brotli.decompress(encoded)
+        json.loads(plain)
+        return plain, encoded
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        pairs = dict(zip(INDEXES, pool.map(read_index, INDEXES), strict=True))
+    if published_manifest(expected_live_version)[0] != live:
+        raise ValueError("The live Pages snapshot changed during recovery")
+    recovered["data_base_url"] = data_base
+    raw = json.dumps(recovered, separators=(",", ":")).encode()
+    pairs[MANIFEST] = raw, brotli.compress(raw)
+    for path, (plain, encoded) in pairs.items():
+        target = destination / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(plain)
+        target.with_suffix(".json.br").write_bytes(encoded)
+    return data_base
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--version", required=True)
     parser.add_argument("--destination", type=Path, required=True)
     parser.add_argument("--check-only", action="store_true")
+    parser.add_argument("--expected-live-version")
+    parser.add_argument("--expected-build-id")
     args = parser.parse_args()
+    if bool(args.expected_live_version) != bool(args.expected_build_id):
+        parser.error("Previous snapshot recovery needs the live version and original build ID")
     if args.check_only:
-        raw, _, data_base = published_manifest(args.version)
-        if raw != (args.destination / MANIFEST).read_bytes():
+        raw, _, data_base = published_manifest(args.expected_live_version or args.version)
+        if not args.expected_live_version and raw != (args.destination / MANIFEST).read_bytes():
             raise ValueError("The live Pages snapshot changed after preparing the frontend")
     else:
-        data_base = prepare(args.destination, args.version)
+        data_base = (prepare_previous(args.destination, args.version, expected_live_version=args.expected_live_version,
+                                      expected_build_id=args.expected_build_id)
+                     if args.expected_live_version else prepare(args.destination, args.version))
         if "GITHUB_OUTPUT" in os.environ:
             with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
                 output.write(f"data-base-url={data_base}\n")

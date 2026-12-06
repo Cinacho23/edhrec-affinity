@@ -7,6 +7,14 @@ on:
         description: Eight-character Cloudflare version prefix from the current live Pages data manifest
         type: string
         required: true
+      expected_live_version:
+        description: Current live version to replace during explicit snapshot recovery
+        type: string
+        default: ""
+      expected_build_id:
+        description: Original deployment build ID of the immutable snapshot to recover
+        type: string
+        default: ""
 
 permissions:
   actions: read
@@ -36,9 +44,12 @@ jobs:
         id: snapshot
         env:
           DATA_VERSION: ${{ inputs.data_version }}
+          EXPECTED_LIVE_VERSION: ${{ inputs.expected_live_version }}
+          EXPECTED_BUILD_ID: ${{ inputs.expected_build_id }}
         run: |
           python -m pip install 'brotli>=1.1,<2'
-          python scripts/reuse_live_pages_data.py --version "$DATA_VERSION" --destination frontend/public/data/latest
+          python scripts/reuse_live_pages_data.py --version "$DATA_VERSION" --destination frontend/public/data/latest \
+            --expected-live-version "$EXPECTED_LIVE_VERSION" --expected-build-id "$EXPECTED_BUILD_ID"
 
       - uses: actions/setup-node@v6
         with:
@@ -64,7 +75,11 @@ jobs:
       - name: Confirm Pages still points at the same snapshot
         env:
           DATA_VERSION: ${{ inputs.data_version }}
-        run: python scripts/reuse_live_pages_data.py --version "$DATA_VERSION" --destination frontend/dist/data/latest --check-only
+          EXPECTED_LIVE_VERSION: ${{ inputs.expected_live_version }}
+          EXPECTED_BUILD_ID: ${{ inputs.expected_build_id }}
+        run: |
+          python scripts/reuse_live_pages_data.py --version "$DATA_VERSION" --destination frontend/dist/data/latest --check-only \
+            --expected-live-version "$EXPECTED_LIVE_VERSION" --expected-build-id "$EXPECTED_BUILD_ID"
 
   deploy:
     needs: build
