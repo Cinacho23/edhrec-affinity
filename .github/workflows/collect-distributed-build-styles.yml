@@ -782,7 +782,7 @@ jobs:
         run: |
           set -euo pipefail
           daily="build-styles-daily-$(date -u +%F)"
-          if jq -e '.distributed.pilot == false and .automatic_continuation_allowed == false' \
+          if jq -e '.distributed.pilot == false and (.blocked == true or .automatic_continuation_allowed == false)' \
               data/build-style-artifact/build_style_batch.json >/dev/null; then
             printf 'name=build-styles-distributed-%s\ndays=14\n' "$GITHUB_RUN_ID" >> "$GITHUB_OUTPUT"
           elif available="$(gh api --method GET "repos/${GITHUB_REPOSITORY}/actions/artifacts" \

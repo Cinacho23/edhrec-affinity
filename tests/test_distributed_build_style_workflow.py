@@ -58,11 +58,16 @@ def test_preparation_has_three_hours_without_changing_source_work_budgets():
 
 
 @pytest.mark.skipif(not shutil.which("jq"), reason="Requires jq")
-def test_checkpoint_awaiting_review_gets_extended_retention_even_after_daily_backup(tmp_path):
+@pytest.mark.parametrize("summary_state,days", [
+    ({"automatic_continuation_allowed": False}, 14),
+    ({"automatic_continuation_allowed": True, "blocked": True}, 14),
+    ({"automatic_continuation_allowed": True, "blocked": False}, 2),
+])
+def test_checkpoint_awaiting_review_gets_extended_retention_even_after_daily_backup(tmp_path, summary_state, days):
     _, script = step("Keep daily checkpoints and checkpoints awaiting review")
     summary = tmp_path / "data/build-style-artifact/build_style_batch.json"
     summary.parent.mkdir(parents=True)
-    summary.write_text(json.dumps({"automatic_continuation_allowed": False, "distributed": {"pilot": False}}))
+    summary.write_text(json.dumps({**summary_state, "distributed": {"pilot": False}}))
     fake_gh = tmp_path / "gh"
     fake_gh.write_text("#!/usr/bin/env bash\nprintf '1\\n'\n")
     fake_gh.chmod(0o755)
@@ -71,7 +76,7 @@ def test_checkpoint_awaiting_review_gets_extended_retention_even_after_daily_bac
         env={**os.environ, "PATH": str(tmp_path) + os.pathsep + os.environ["PATH"], "GITHUB_REPOSITORY": "owner/repo",
              "GITHUB_RUN_ID": "47680882097", "GITHUB_OUTPUT": str(output)}, text=True, capture_output=True)
     assert result.returncode == 0, result.stderr
-    assert output.read_text() == "name=build-styles-distributed-47680882097\ndays=14\n"
+    assert output.read_text() == f"name=build-styles-distributed-47680882097\ndays={days}\n"
 
 
 def test_watchdog_checks_collector_completion_and_deployment_without_waiting_for_cron():
