@@ -11,6 +11,7 @@ import subprocess
 import sys
 import time
 from urllib.parse import quote_plus
+from unittest.mock import Mock
 
 import pytest
 import httpx
@@ -127,14 +128,6 @@ def hang_only_second_metadata_batch(job):
     if Path(job["paths"][0]).stem == "commander-b":
         return hanging_prefetch(job)
     return rebuild.prefetch_metadata_job(job)
-
-
-def save_metadata_then_hang(job):
-    records = rebuild.read_json(Path(job["cache"]))
-    records["cards"]["consensus card"]["prices"]["usd"] = ".20"
-    records["cards"]["consensus card"]["checked_at"] = datetime.now(timezone.utc).isoformat()
-    rebuild.atomic_json(Path(job["cache"]), records)
-    return hanging_prefetch(job)
 
 
 def hang_only_second_power_report(job):
@@ -746,8 +739,29 @@ def test_interrupted_metadata_save_is_durable_progress_without_a_completed_batch
     report, inputs, cache = fixture(tmp_path)
     root = tmp_path / "build-styles"
     save_evidence(root, report, inputs)
-    monkeypatch.setattr(rebuild, "prefetch_metadata_job", save_metadata_then_hang)
-    result = rebuild.rebuild_all(root, cache, fetch_metadata=True, max_runtime_seconds=3,
+    real_executor = rebuild.ProcessPoolExecutor
+    timed_out = Mock()
+    timed_out.result.side_effect = TimeoutError
+
+    def save_then_timeout(_job_function, job):
+        cache_path = Path(job["cache"])
+        records = rebuild.read_json(cache_path)
+        records["cards"]["consensus card"]["prices"]["usd"] = ".20"
+        records["cards"]["consensus card"]["checked_at"] = datetime.now(timezone.utc).isoformat()
+        rebuild.atomic_json(cache_path, records)
+        return timed_out
+
+    def executor(*, initializer=None, **kwargs):
+        if initializer is not None:
+            return real_executor(initializer=initializer, **kwargs)
+        worker = Mock(_processes={})
+        worker.submit.side_effect = save_then_timeout
+        return worker
+
+    # The deadline arrives after the cache write and before a batch receipt.
+    # Other tests exercise real process termination at the deadline.
+    monkeypatch.setattr(rebuild, "ProcessPoolExecutor", executor)
+    result = rebuild.rebuild_all(root, cache, fetch_metadata=True, max_runtime_seconds=15,
                                  only_outdated=True, prefer_playability=False)
     progress = result["metadata_prefetch"]
     assert progress["fetched"] == 0 and progress["durable_cache_saved"] is True

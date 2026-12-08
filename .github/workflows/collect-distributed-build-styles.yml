@@ -774,7 +774,7 @@ jobs:
         with:
           path: data/raw/build-style-card-metadata.json
           key: build-style-cards-distributed-${{ github.run_id }}-${{ github.run_attempt }}
-      - name: Keep one longer-lived cumulative checkpoint per UTC day
+      - name: Keep daily checkpoints and checkpoints awaiting review
         id: retention
         if: always() && steps.merged.outcome == 'success'
         env:
@@ -782,7 +782,10 @@ jobs:
         run: |
           set -euo pipefail
           daily="build-styles-daily-$(date -u +%F)"
-          if available="$(gh api --method GET "repos/${GITHUB_REPOSITORY}/actions/artifacts" \
+          if jq -e '.distributed.pilot == false and .automatic_continuation_allowed == false' \
+              data/build-style-artifact/build_style_batch.json >/dev/null; then
+            printf 'name=build-styles-distributed-%s\ndays=14\n' "$GITHUB_RUN_ID" >> "$GITHUB_OUTPUT"
+          elif available="$(gh api --method GET "repos/${GITHUB_REPOSITORY}/actions/artifacts" \
               -f "name=${daily}" --jq '[.artifacts[] | select(.expired == false)] | length')" && [[ "$available" == 0 ]]; then
             printf 'name=%s\ndays=14\n' "$daily" >> "$GITHUB_OUTPUT"
           else

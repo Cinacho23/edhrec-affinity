@@ -109,9 +109,11 @@ def test_runners_install_webkit_only_for_edhrec_source_jobs():
     plan, collect = distributed.split("  collect:\n", 1)
     collect, following_jobs = collect.split("  power:\n", 1)
     assert 'python -m pip install -e ".[prototype,collector]"' in collect
-    assert "python -m playwright install --with-deps webkit" in collect
+    assert "bash scripts/install_playwright_browser.sh webkit" in collect
+    installer = (ROOT / "scripts/install_playwright_browser.sh").read_text()
+    assert 'python -m playwright install --with-deps "$browser"' in installer
     assert "BUILD_STYLE_EDHREC_TRANSPORT: webkit" in collect
-    assert "--with-deps webkit" not in plan + following_jobs
+    assert "install_playwright_browser.sh webkit" not in plan + following_jobs
     assert "vars.BUILD_STYLE_BROWSER_REQUESTS_PER_SECOND || '1.5'" in distributed
     assert "BUILD_STYLE_EDHREC_RATE_APPROVAL: webkit-1.5rps-2026-11-14" in distributed
     legacy = (ROOT / ".github/workflows/build-commander-styles.yml").read_text()

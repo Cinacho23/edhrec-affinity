@@ -57,6 +57,23 @@ def test_preparation_has_three_hours_without_changing_source_work_budgets():
     assert "python -u scripts/distributed_build_styles.py merge" in merging
 
 
+@pytest.mark.skipif(not shutil.which("jq"), reason="Requires jq")
+def test_checkpoint_awaiting_review_gets_extended_retention_even_after_daily_backup(tmp_path):
+    _, script = step("Keep daily checkpoints and checkpoints awaiting review")
+    summary = tmp_path / "data/build-style-artifact/build_style_batch.json"
+    summary.parent.mkdir(parents=True)
+    summary.write_text(json.dumps({"automatic_continuation_allowed": False, "distributed": {"pilot": False}}))
+    fake_gh = tmp_path / "gh"
+    fake_gh.write_text("#!/usr/bin/env bash\nprintf '1\\n'\n")
+    fake_gh.chmod(0o755)
+    output = tmp_path / "output"
+    result = subprocess.run(["bash", "-euo", "pipefail", "-c", script], cwd=tmp_path,
+        env={**os.environ, "PATH": str(tmp_path) + os.pathsep + os.environ["PATH"], "GITHUB_REPOSITORY": "owner/repo",
+             "GITHUB_RUN_ID": "47680882097", "GITHUB_OUTPUT": str(output)}, text=True, capture_output=True)
+    assert result.returncode == 0, result.stderr
+    assert output.read_text() == "name=build-styles-distributed-47680882097\ndays=14\n"
+
+
 def test_watchdog_checks_collector_completion_and_deployment_without_waiting_for_cron():
     watchdog = (ROOT / ".github/workflows/watch-build-styles.yml").read_text()
     assert "  workflow_run:" in watchdog and "    types: [completed]" in watchdog
