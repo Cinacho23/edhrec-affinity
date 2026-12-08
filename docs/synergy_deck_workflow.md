@@ -103,3 +103,19 @@ The first pass checked at 83.5%–90.2% playability and selected many artifacts 
 | Model without the pair’s lists | 35 | $70.32 | $71.32 | 76.5% | 77.6% |
 
 The published list has 11 consumable replay targets to the control’s eight and adds Aether Spellbomb, Mnemonic Sphere, and Deadly Rollick. Its lands include Great Furnace, Seat of the Synod, and Vault of Whispers, with Mount Doom providing untapped black or red mana. The land-only alternative costs $6.20 less and had essentially the same opening results across 12,000 simulated draws per deck. All three finalists checked at estimated Bracket 2. The published list’s hash starts with `ec46788a0a9e`. [Published Silas Renn and Rograkh deck](https://cinacho23.github.io/edhrec-affinity/#/synergy-deck?commander=rograkh-son-of-rohgahh-silas-renn-seeker-adept)
+
+## Spider-Man, Miles Morales adaptation
+
+The mono-green six-mana commander puts a +1/+1 counter on each other creature when he enters or attacks and gives those creatures trample for the turn. The optimizer rewards early creatures that also produce mana, effects that make multiple bodies, and counter multipliers that strengthen the team. It distinguishes repeatable sources of card advantage from effects that need extra Adventure cards and token makers that rely on unsupported permanent types. [Marvel’s Spider-Man release notes](https://magic.wizards.com/en/news/feature/spider-man-release-notes)
+
+Use the shared pipeline with `--commander spider-man-miles-morales`. The saved October 23 deck index had 204 parsed previews, including 203 distinct training lists. With the deck-preview hold still in effect, both models used the recovered collector corpus. The arms trained on 251,440 and 251,237 lists with identical model settings. Top-ten recall on the same 1,200 held-out card inclusion queries was 46.8% with the Miles lists and 44.3% in the control.
+
+The first model with Miles lists selected numerous individually scaling Hydras and a pair EDHPowerLevel flagged as a late combo. The revised optimizer favored repeatable and multi-creature token production, with roles for wide card draw, protection, and team finishers. The published list includes Kazandu Tuskcaller and Fungus Frolic for bodies, Kami of Whispered Hopes and Kalonian Hydra for counters, and Inspiring Call and Become the Avalanche for protection, cards, or a closing attack.
+
+| Checked finalist | Lands | Land subtotal | Nonland subtotal | EDHPowerLevel playability | Simulated Miles by turn six |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Published deck | 37 | $95.62 | $129.51 | 75.9% | 67.0% |
+| Same spells with Forest replacing Boseiju | 37 | $25.88 | $129.51 | 75.9% | 66.8% |
+| Model without the Miles lists | 36 | $95.37 | $129.53 | 75.5% | 64.5% |
+
+All three finalists checked at estimated Bracket 1. The opening benchmark used 12,000 draws per list and modeled Castle Garenbrig’s creature-only burst. The land-only comparison kept Castle Garenbrig and Karn’s Bastion and gave essentially the same mana results. The published mana base keeps Boseiju for its channel interaction and costs about 74% of the nonland core. The exact list’s hash starts with `2b45b47cbf3d`. [Published Miles Morales deck](https://cinacho23.github.io/edhrec-affinity/#/synergy-deck?commander=spider-man-miles-morales)

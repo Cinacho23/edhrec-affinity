@@ -13,14 +13,14 @@ from ..build_styles.collection import deck_dataset_sha256
 from ..build_styles.official_checker import OfficialDeckChecker
 from ..build_styles.pipeline import atomic_json
 from ..synergy_decks.typed_ranker import TypedDeckRanker
-from . import pantlaza, rog_silas, yshtola
+from . import miles, pantlaza, rog_silas, yshtola
 from .__main__ import report_for_deck, verify_report
 from .budgets import load_snapshot, playability_status
 from .catalog import load_catalog
 from .refinement import price_deck
 
 
-_COMMANDERS = {policy.COMMANDER_SLUG: policy for policy in (pantlaza, yshtola, rog_silas)}
+_COMMANDERS = {policy.COMMANDER_SLUG: policy for policy in (pantlaza, yshtola, rog_silas, miles)}
 
 
 def _read_checkpoint(path, commander_slug):

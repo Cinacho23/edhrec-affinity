@@ -4,6 +4,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import BracketBadge from "../components/BracketBadge";
 import CommanderImageGallery from "../components/CommanderImageGallery";
 import doctorAndRose from "../generated/synergy-deck.json";
+import miles from "../generated/synergy-deck-miles.json";
 import pantlaza from "../generated/synergy-deck-pantlaza.json";
 import rogSilas from "../generated/synergy-deck-rog-silas.json";
 import yshtola from "../generated/synergy-deck-yshtola.json";
@@ -19,6 +20,7 @@ import "./SynergyDeckPage.css";
 
 const optimizedReports = new Map([
   ["the-tenth-doctor-rose-tyler", doctorAndRose],
+  ["spider-man-miles-morales", miles],
   ["pantlaza-sun-favored", pantlaza],
   ["rograkh-son-of-rohgahh-silas-renn-seeker-adept", rogSilas],
   ["yshtola-nights-blessed", yshtola],
@@ -221,12 +223,14 @@ function DeckList({ commanders, mainDeck }) {
 
 function ModelSummary({ synergy, deck, generated }) {
   const construction = deck.construction || {};
+  const savedPreviews = synergy.preview_snapshot_origin === "saved_checkpoint";
+  const previewDate = savedPreviews ? reportDate(synergy.target_index_source_at) : null;
   const metrics = [
     ["Training decks", synergy.training_decks],
     ["Training decks for this pair", synergy.target_pair_training_decks],
     ["Training decks for this commander", synergy.target_commander_training_decks],
-    ["Fresh deck previews collected", synergy.current_previews_loaded],
-    ["Public decks indexed", synergy.public_index_decks],
+    [savedPreviews ? "Saved deck previews used" : "Fresh deck previews collected", synergy.current_previews_loaded],
+    [savedPreviews ? "Decks in the saved index" : "Public decks indexed", synergy.public_index_decks],
     ["Model parameters", synergy.parameters],
     ["Catalog cards", synergy.catalog_cards],
     ["Legal spell candidates", construction.candidate_spell_count],
@@ -242,6 +246,7 @@ function ModelSummary({ synergy, deck, generated }) {
     <summary>Generation details</summary>
     {synergy.model ? <p>{synergy.model}</p> : null}
     {generated ? <p className="muted">Generated {generated}.</p> : null}
+    {previewDate ? <p className="muted">Saved EDHREC deck index checked {previewDate}.</p> : null}
     {metrics.length ? <dl>{metrics.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{formatNumber(value)}</dd></div>)}</dl> : null}
     {Number.isFinite(score) ? <p className="muted">Model selection score {formatDecimal(score, 3)}. {construction.score_explanation}</p> : null}
     {validation.valid ? <p className="muted">The list passed the card count, commander configuration, color identity, singleton, and format legality checks.</p> : null}

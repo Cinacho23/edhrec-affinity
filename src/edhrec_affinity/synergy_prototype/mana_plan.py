@@ -1,7 +1,7 @@
 """Allocate a quoted mana budget using early colors and real search targets."""
 
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from itertools import combinations
 import math
 import re
@@ -43,6 +43,8 @@ def land_option(card, colors, creature_type, *, artifact_support=False):
         quality = .52
     elif re.search(r"unless you control (?:a |an )?(?:forest|plains|mountain|swamp|island) or", text):
         quality = .73
+    elif "enters tapped unless you control a forest." in text:
+        quality = .88
     elif "unless you control a planeswalker" in text or "a player has 13 or less life" in text:
         quality = .18
     elif "opponents control eight or more lands" in text:
@@ -79,14 +81,20 @@ def land_option(card, colors, creature_type, *, artifact_support=False):
 
 
 def build_mana_base(metadata, prices, colors, creature_type, *, budget, count, price_pressure, required=(),
-                    artifact_support=False):
+                    artifact_support=False, land_utility=None, colorless_utility_slots=0):
     """Select a mana base and report general and tribal-only casting sources."""
     basics = [key for key, color in _BASIC_COLORS.items() if color in colors]
     if not all(key in metadata for key in basics):
         raise ConstructionSearchError("The price snapshot is missing one or more basic land types")
     options = {key: land_option(card, colors, creature_type, artifact_support=artifact_support)
                for key, card in metadata.items() if _is_land(card) and prices[key] <= budget}
-    options = {key: option for key, option in options.items() if option.colors or option.fetch}
+    if land_utility is not None:
+        options = {key: replace(option, utility=option.utility + land_utility(metadata[key]))
+                   for key, option in options.items()}
+    colorless = {key for key, option in options.items()
+                 if colorless_utility_slots and not option.colors and option.utility > 0
+                 and re.search(r"(?im)^\{t\}: add \{c\}\.", _oracle(metadata[key]))}
+    options = {key: option for key, option in options.items() if option.colors or option.fetch or key in colorless}
     minimum_price = min(prices[key] for key in basics)
     lands = Counter(dict.fromkeys(basics, 3))
     if any(key not in options for key in required):
@@ -110,7 +118,7 @@ def build_mana_base(metadata, prices, colors, creature_type, *, budget, count, p
 
     colors_by_land = {key: frozenset(_land_sources(key, lands, metadata, colors)) if option.fetch else option.colors
                       for key, option in options.items()}
-    keys = sorted(key for key in options if colors_by_land[key])
+    keys = sorted(key for key in options if colors_by_land[key] or key in colorless)
     quality = np.asarray([options[key].quality for key in keys])
     restricted = np.asarray([options[key].restricted for key in keys])
     tribal_matrix = np.asarray([[quality[i] if color in colors_by_land[key] else 0
@@ -125,9 +133,10 @@ def build_mana_base(metadata, prices, colors, creature_type, *, budget, count, p
     # Jointly choose all slots. The extra variable rewards improving the
     # weakest general color even when a land supplies a stronger color too.
     constraints = LinearConstraint(
-        [[1] * len(keys) + [0], [*slot_prices, 0], *([*row, -1] for row in general_matrix)],
-        [count, 0, *([0] * len(colors))],
-        [count, budget, *([np.inf] * len(colors))],
+        [[1] * len(keys) + [0], [*slot_prices, 0], *([*row, -1] for row in general_matrix),
+         [*(int(key in colorless) for key in keys), 0]],
+        [count, 0, *([0] * len(colors)), 0],
+        [count, budget, *([np.inf] * len(colors)), colorless_utility_slots],
     )
     result = milp(-np.append(rewards, 1.18), integrality=[1] * len(keys) + [0],
                   bounds=Bounds([lands[key] for key in keys] + [0],
