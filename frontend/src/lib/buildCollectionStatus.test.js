@@ -92,6 +92,18 @@ test("older checkpoints recover a recorded cooldown from its dated remaining dur
   assert.equal(getBuildCollectorStatus(source, now), null);
 });
 
+test("a recorded access restriction stays visible after its review window opens", () => {
+  const source = { ...progress(), blocked: true, block_reason: "access_restriction", blocked_until: "2026-10-23T03:47:17Z" };
+  for (const now of [NOW, NOW + 3600000]) {
+    const result = getBuildCollectorStatus(source, now);
+    assert.equal(result.label, "Collector paused for source access review");
+    assert.equal(result.accessRestricted, true);
+    assert.equal(result.blockedUntil, null);
+    assert.equal(result.minimumSeconds, null);
+    assert.equal(result.projectedFinishAt, null);
+  }
+});
+
 test("missing and invalid observations never imply a known rate or completion time", () => {
   for (const source of [null, {}, { ...progress(), updated_at: "invalid" },
     { ...progress(), updated_at: "2026-10-24T00:00:00Z" }, { ...progress(), capacity: null }]) {

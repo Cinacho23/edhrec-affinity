@@ -1308,7 +1308,7 @@ def index_build_style_reports(directory: Path) -> dict[str, dict[str, Any]]:
     return reports
 
 
-def read_build_collection_progress(directories: list[Path]) -> dict[str, Any] | None:
+def read_build_collection_progress(directories: list[Path], *, pending_slugs: set[str] | None = None) -> dict[str, Any] | None:
     """Publish a compact checkpoint snapshot without exposing the collection state."""
     candidates = []
     fields = ("updated_at", "cycle_started_at", "blocked", "blocked_until", "time_budget_reached",
@@ -1342,8 +1342,18 @@ def read_build_collection_progress(directories: list[Path]) -> dict[str, Any] | 
                     continue
                 public = {key: progress[key] for key in fields if key in progress}
                 public["updated_at"] = updated_at
-                if progress.get("block_reason") in {"rate_limit", "access_restriction"}:
-                    public["block_reason"] = progress["block_reason"]
+                reason = payload.get("block_reason") or progress.get("block_reason")
+                if progress.get("blocked") is True and reason in ("rate_limit", "access_restriction"):
+                    public["block_reason"] = reason
+                records = payload.get("commanders") if checkpoint else None
+                if pending_slugs is not None and isinstance(records, dict):
+                    preview_dir = directory / "_collection/previews"
+                    public["awaiting_report_with_saved_previews"] = sum(
+                        slug in pending_slugs and isinstance(record, dict)
+                        and type(record.get("current_previews")) is int and record["current_previews"] > 0
+                        and (preview_dir / f"{slug}.json.gz").is_file()
+                        for slug, record in records.items()
+                    )
                 for key, allowed in nested_fields.items():
                     if isinstance(progress.get(key), dict):
                         public[key] = {field: progress[key][field] for field in allowed if field in progress[key]}
@@ -1589,7 +1599,8 @@ def export_build_style_files(
                               total_hidden=len(entries) - len(visible_slugs))
     if any("freshness" in entry.get("collection", {}) for entry in entries):
         index["freshness"] = summarize_build_style_freshness(entries)
-    progress = read_build_collection_progress([processed_dir / "build-styles", seed_dir])
+    progress = read_build_collection_progress([processed_dir / "build-styles", seed_dir],
+                                              pending_slugs=eligible_catalog.difference(visible_slugs))
     if progress is not None:
         index["collection_progress"] = progress
     write_json(output_dir / "build-styles/index.json", index)

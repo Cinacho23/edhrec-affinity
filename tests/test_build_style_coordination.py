@@ -117,6 +117,14 @@ def test_old_302_hold_without_destination_is_not_silently_reinterpreted():
     assert not coordinator.decision(coordinator.Snapshot(100, summary), now=NOW + timedelta(days=1))["run"]
 
 
+def test_watchdog_explains_access_hold_with_or_without_a_restored_checkpoint():
+    source = paused(block_reason="access_restriction", automatic_continuation_allowed=False)
+    for durable in (False, True):
+        result = coordinator.decision(coordinator.Snapshot(100, source, durable), now=NOW + timedelta(days=1))
+        assert not result["run"] and "requires review" in result["reason"]
+        assert ("expired or is missing" in result["reason"]) is not durable
+
+
 def test_explicit_access_review_only_prepares_latest_expired_durable_checkpoint():
     github = GitHub([paused(expiry=NOW - timedelta(hours=1), throttles=0, block_reason="access_restriction")])
     result = coordinator.coordinate(github, "preflight", now=NOW, access_review_run_id=100)

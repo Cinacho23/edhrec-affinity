@@ -273,9 +273,12 @@ def block_reason(snapshot, older):
 def decision(snapshot, *, now, older=(), allow_bounded=False):
     if snapshot is None:
         return {"run": True, "reason": "No previous durable checkpoint"}
-    if not snapshot.durable:
-        return {"run": False, "reason": "Latest checkpoint upload is missing; inspect the failed artifact upload"}
     summary = snapshot.summary
+    if summary.get("blocked") and summary.get("block_reason") == "access_restriction":
+        return {"run": False, "reason": "Source access restriction requires review" if snapshot.durable
+                else "Latest checkpoint expired or is missing; saved source access restriction still requires review"}
+    if not snapshot.durable:
+        return {"run": False, "reason": "Latest checkpoint expired or is missing; check artifact retention and upload status"}
     if not allow_bounded and not automatic_continuation_allowed(summary):
         return {"run": False, "reason": "The previous manual or finite batch does not permit automatic continuation"}
     if summary.get("blocked"):

@@ -57,26 +57,19 @@ def test_preparation_has_three_hours_without_changing_source_work_budgets():
     assert "python -u scripts/distributed_build_styles.py merge" in merging
 
 
-@pytest.mark.skipif(not shutil.which("jq"), reason="Requires jq")
-@pytest.mark.parametrize("summary_state,days", [
-    ({"automatic_continuation_allowed": False}, 14),
-    ({"automatic_continuation_allowed": True, "blocked": True}, 14),
-    ({"automatic_continuation_allowed": True, "blocked": False}, 2),
-])
-def test_checkpoint_awaiting_review_gets_extended_retention_even_after_daily_backup(tmp_path, summary_state, days):
-    _, script = step("Keep daily checkpoints and checkpoints awaiting review")
-    summary = tmp_path / "data/build-style-artifact/build_style_batch.json"
-    summary.parent.mkdir(parents=True)
-    summary.write_text(json.dumps({**summary_state, "distributed": {"pilot": False}}))
-    fake_gh = tmp_path / "gh"
-    fake_gh.write_text("#!/usr/bin/env bash\nprintf '1\\n'\n")
-    fake_gh.chmod(0o755)
-    output = tmp_path / "output"
-    result = subprocess.run(["bash", "-euo", "pipefail", "-c", script], cwd=tmp_path,
-        env={**os.environ, "PATH": str(tmp_path) + os.pathsep + os.environ["PATH"], "GITHUB_REPOSITORY": "owner/repo",
-             "GITHUB_RUN_ID": "47680882097", "GITHUB_OUTPUT": str(output)}, text=True, capture_output=True)
-    assert result.returncode == 0, result.stderr
-    assert output.read_text() == f"name=build-styles-distributed-47680882097\ndays={days}\n"
+def test_canonical_runs_and_weekly_checkpoint_backups_keep_two_months_of_decklists():
+    for name in ("Upload the single canonical cumulative checkpoint", "Upload the canonical summary and pilot evidence",
+                 "Save the recovered checkpoint", "Save the recovery summary",
+                 "Upload the restored canonical checkpoint", "Upload the preserved access-hold summary"):
+        body, _ = step(name)
+        assert "retention-days: 60" in body
+    for workflow, artifact in ((LEGACY, "build-styles-${{ env.SAMPLE_DATE }}-${{ github.run_id }}"),
+                               (LEGACY, "build-style-summary-${{ github.run_id }}"),
+                               (ROOT / ".github/workflows/update-data-and-deploy-full.yml", "processed-data-${{ env.SNAPSHOT_DATE }}")):
+        blocks = re.split(r"^      - name: ", workflow.read_text(), flags=re.M)
+        assert any(f"name: {artifact}\n" in block and "retention-days: 60" in block for block in blocks)
+    worker, _ = step("Upload only this VM's durable results and evidence")
+    assert "retention-days: 1" in worker
 
 
 def test_watchdog_checks_collector_completion_and_deployment_without_waiting_for_cron():
@@ -122,12 +115,11 @@ def test_only_merger_and_explicit_offline_recovery_upload_canonical_restore_cand
     workflow = WORKFLOW.read_text()
     names = re.findall(r"^          name: (.+)$", workflow, re.M)
     canonical = [name for name in names if name.startswith("build-styles-")]
-    assert canonical == ["build-styles-recovered-${{ github.run_id }}"]
+    assert canonical == ["build-styles-recovered-${{ github.run_id }}", "build-styles-paused-${{ github.run_id }}",
+                         "build-styles-distributed-${{ github.run_id }}"]
     for worker in range(16):
         assert f"name: distributed-input-${{{{ github.run_id }}}}-{worker}" in workflow
     merger = workflow.split("  merge:\n", 1)[1]
-    assert 'daily="build-styles-daily-$(date -u +%F)"' in merger
-    assert "name: ${{ steps.retention.outputs.name }}" in merger
     recovery = workflow.split("  recover-expired:\n", 1)[1].split("  merge:\n", 1)[0]
     assert "inputs.expired_checkpoint_run_id != ''" in recovery
     assert recovery.index("Save the recovered checkpoint") < recovery.index("Start a ten-minute collection batch")
@@ -141,6 +133,17 @@ def test_only_merger_and_explicit_offline_recovery_upload_canonical_restore_cand
         "      - name:", 1)[0]
     paths = re.findall(r"^            (data/.+)$", upload, re.M)
     assert paths and all(Path(path).parent.as_posix() == "data/build-style-artifact" for path in paths)
+
+
+def test_weekly_checkpoint_recovery_runs_without_collecting_or_dispatching():
+    workflow = WORKFLOW.read_text()
+    for job, next_job in (("plan", "collect"), ("recover", "recover-expired"), ("recover-expired", "restore-paused")):
+        block = workflow.split(f"  {job}:\n", 1)[1].split(f"  {next_job}:\n", 1)[0]
+        assert "inputs.recovery_weekly_run_id == ''" in block.split("runs-on:", 1)[0]
+    body = workflow.split("  restore-paused:\n", 1)[1].split("  merge:\n", 1)[0]
+    assert "recover_paused_build_styles.py" in body and "actions: read" in body
+    assert "gh workflow run" not in body and "playwright" not in body
+    assert "restore-paused" not in workflow.split("  merge:\n", 1)[1]
 
 
 def test_rate_cooldown_is_scheduled_only_after_durable_source_controls_are_uploaded():
@@ -205,7 +208,7 @@ def test_merge_only_recovery_skips_source_jobs_and_publishes_a_new_durable_check
     merger = workflow.split("  merge:\n", 1)[1]
     assert "needs.recover.result == 'success'" in merger
     assert 'generation "${SOURCE_RUN_ID}"' in merger
-    assert "name: ${{ steps.retention.outputs.name }}" in merger
+    assert "name: build-styles-distributed-${{ github.run_id }}" in merger
     assert "recovered_from_run_id" in merger
 
 

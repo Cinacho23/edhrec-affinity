@@ -213,7 +213,7 @@ jobs:
         with:
           name: processed-data-${{ env.SNAPSHOT_DATE }}
           path: ${{ env.PROCESSED_DIR }}
-          retention-days: 30
+          retention-days: 60
 
       - name: Set up Node
         uses: actions/setup-node@v6

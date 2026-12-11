@@ -1,5 +1,5 @@
 name: Collect commander builds on distributed runners
-run-name: "${{ inputs.expired_checkpoint_run_id && format('Recover expired collector #{0}', inputs.expired_checkpoint_run_id) || format('Distributed collector ({0} runners{1})', inputs.runners || vars.BUILD_STYLE_DISTRIBUTED_RUNNERS || 2, inputs.pilot && ', pilot' || '') }}"
+run-name: "${{ inputs.recovery_weekly_run_id && format('Restore paused collector #{0}', inputs.expired_checkpoint_run_id) || inputs.expired_checkpoint_run_id && format('Recover expired collector #{0}', inputs.expired_checkpoint_run_id) || format('Distributed collector ({0} runners{1})', inputs.runners || vars.BUILD_STYLE_DISTRIBUTED_RUNNERS || 2, inputs.pilot && ', pilot' || '') }}"
 
 on:
   workflow_dispatch:
@@ -21,7 +21,11 @@ on:
         type: string
         default: ""
       expired_checkpoint_run_id:
-        description: "Latest expired generation to recover offline from the live reports and a parsed-preview backup"
+        description: "Latest expired collector generation to recover offline"
+        type: string
+        default: ""
+      recovery_weekly_run_id:
+        description: "Successful weekly run that backed up the expired paused collector, for offline restoration only"
         type: string
         default: ""
       recovery_data_version:
@@ -51,7 +55,7 @@ env:
 jobs:
   plan:
     name: Restore one canonical checkpoint and partition owned work
-    if: inputs.recover_run_id == '' && inputs.expired_checkpoint_run_id == ''
+    if: inputs.recover_run_id == '' && inputs.expired_checkpoint_run_id == '' && inputs.recovery_weekly_run_id == ''
     runs-on: ubuntu-latest
     # Restore, extract, partition and upload the growing cumulative checkpoint.
     # A 45-minute restore left too little of the old hour for baseline/shard
@@ -567,7 +571,7 @@ jobs:
 
   recover:
     name: Validate merge-only recovery of saved worker results
-    if: inputs.recover_run_id != '' && inputs.expired_checkpoint_run_id == ''
+    if: inputs.recover_run_id != '' && inputs.expired_checkpoint_run_id == '' && inputs.recovery_weekly_run_id == ''
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -586,7 +590,7 @@ jobs:
 
   recover-expired:
     name: Recover expired checkpoint before any source requests
-    if: inputs.expired_checkpoint_run_id != '' && inputs.recover_run_id == '' && !inputs.pilot
+    if: inputs.expired_checkpoint_run_id != '' && inputs.recovery_weekly_run_id == '' && inputs.recover_run_id == '' && !inputs.pilot
     runs-on: ubuntu-latest
     timeout-minutes: 60
     # Reading an unpublished release requires write access to contents.
@@ -624,14 +628,14 @@ jobs:
           path: ${{ env.STYLES_DIR }}/
           if-no-files-found: error
           compression-level: 1
-          retention-days: 14
+          retention-days: 60
       - name: Save the recovery summary
         uses: actions/upload-artifact@v4
         with:
           name: build-style-summary-${{ github.run_id }}
           path: data/build-style-artifact/build_style_batch.json
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 60
       - name: Start a ten-minute collection batch on the approved pool
         env:
           GH_TOKEN: ${{ github.token }}
@@ -639,6 +643,46 @@ jobs:
         run: |
           gh workflow run collect-distributed-build-styles.yml --ref "${GITHUB_REF_NAME}" \
             -f "runners=${RECOVERED_RUNNERS}" -f pilot=false -f collect_seconds=600
+
+  restore-paused:
+    name: Restore paused collector from a weekly backup without source requests
+    if: github.ref_name == github.event.repository.default_branch && inputs.recovery_weekly_run_id != '' && inputs.expired_checkpoint_run_id != '' && inputs.recover_run_id == '' && inputs.recovery_data_version == '' && inputs.recovery_preview_release_id == '' && !inputs.pilot
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      actions: read
+      checks: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Prepare disk for the saved weekly backup
+        uses: ./.github/actions/prepare-data-runner
+      - name: Stage the original files and source access hold
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPIRED_RUN: ${{ inputs.expired_checkpoint_run_id }}
+          WEEKLY_RUN: ${{ inputs.recovery_weekly_run_id }}
+        run: |
+          python3 -u scripts/recover_paused_build_styles.py \
+            --source-run-id "$EXPIRED_RUN" --weekly-run-id "$WEEKLY_RUN" \
+            --destination "$STYLES_DIR" --summary data/build-style-artifact/build_style_batch.json
+      - name: Upload the restored canonical checkpoint
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-styles-paused-${{ github.run_id }}
+          path: ${{ env.STYLES_DIR }}/
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 60
+      - name: Upload the preserved access-hold summary
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-style-summary-${{ github.run_id }}
+          path: data/build-style-artifact/build_style_batch.json
+          if-no-files-found: error
+          retention-days: 60
 
   merge:
     name: Merge owned checkpoints and publish one canonical generation
@@ -774,33 +818,16 @@ jobs:
         with:
           path: data/raw/build-style-card-metadata.json
           key: build-style-cards-distributed-${{ github.run_id }}-${{ github.run_attempt }}
-      - name: Keep daily checkpoints and checkpoints awaiting review
-        id: retention
-        if: always() && steps.merged.outcome == 'success'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          daily="build-styles-daily-$(date -u +%F)"
-          if jq -e '.distributed.pilot == false and (.blocked == true or .automatic_continuation_allowed == false)' \
-              data/build-style-artifact/build_style_batch.json >/dev/null; then
-            printf 'name=build-styles-distributed-%s\ndays=14\n' "$GITHUB_RUN_ID" >> "$GITHUB_OUTPUT"
-          elif available="$(gh api --method GET "repos/${GITHUB_REPOSITORY}/actions/artifacts" \
-              -f "name=${daily}" --jq '[.artifacts[] | select(.expired == false)] | length')" && [[ "$available" == 0 ]]; then
-            printf 'name=%s\ndays=14\n' "$daily" >> "$GITHUB_OUTPUT"
-          else
-            printf 'name=build-styles-distributed-%s\ndays=2\n' "$GITHUB_RUN_ID" >> "$GITHUB_OUTPUT"
-          fi
       - name: Upload the single canonical cumulative checkpoint
         id: checkpoint
         if: always() && steps.merged.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ steps.retention.outputs.name }}
+          name: build-styles-distributed-${{ github.run_id }}
           path: ${{ env.STYLES_DIR }}/
           if-no-files-found: error
           compression-level: 1
-          retention-days: ${{ steps.retention.outputs.days }}
+          retention-days: 60
       - name: Upload the canonical summary and pilot evidence
         id: summary
         if: always() && steps.merged.outcome == 'success'
@@ -813,7 +840,7 @@ jobs:
             data/build-style-artifact/power-delta-merge.json
             data/build-style-artifact/official-validation-summary.json
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 60
       - name: Publish the immutable distributed checkpoint
         if: steps.checkpoint.outcome == 'success' && steps.summary.outcome == 'success'
         continue-on-error: true

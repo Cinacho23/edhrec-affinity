@@ -42,6 +42,7 @@ export function getBuildCollectorStatus(progress, now = Date.now()) {
   const remaining = Number.isSafeInteger(capacity.remaining_requests) && capacity.remaining_requests >= 0
     ? capacity.remaining_requests : null;
   const paused = progress.blocked === true || Boolean(progress.resource_limit);
+  const accessRestricted = progress.blocked === true && progress.block_reason === "access_restriction";
   const complete = remaining === 0 && capacity.status === "complete";
   const stale = now - updated >= SNAPSHOT_MAX_AGE_MS;
   let blockedUntil = typeof progress.blocked_until === "string" ? progress.blocked_until : null;
@@ -58,21 +59,22 @@ export function getBuildCollectorStatus(progress, now = Date.now()) {
       blockedUntil = inferred.toISOString();
     }
   }
-  const hasRecordedCooldown = Number.isFinite(cooldownAt) && !progress.resource_limit;
+  const hasRecordedCooldown = Number.isFinite(cooldownAt) && !progress.resource_limit && !accessRestricted;
   const canProject = (!paused || hasRecordedCooldown) && !(blockedMachines > 0);
   const observedAt = capacity.observed_rate_at ?? control?.observed_rate_at;
   const observedTimestamp = typeof observedAt === "string" ? Date.parse(observedAt) : NaN;
   return {
-    updatedAt: progress.updated_at, stale, paused, complete,
-    label: complete ? "Last published collection complete" : paused && Number.isFinite(cooldownAt) && cooldownAt > now
+    updatedAt: progress.updated_at, stale, paused, complete, accessRestricted,
+    label: accessRestricted ? "Collector paused for source access review"
+      : complete ? "Last published collection complete" : paused && Number.isFinite(cooldownAt) && cooldownAt > now
       ? "Last published batch: source cooldown" : paused ? "Last published batch stopped" : "Last published batch",
     learned, operatingRate, configuredRate, observedRate, remaining, machines, blockedMachines,
     observedRateAt: Number.isFinite(observedTimestamp) && observedTimestamp <= now + FUTURE_TOLERANCE_MS ? observedAt : null,
-    minimumSeconds: learned && !(blockedMachines > 0) && (remaining !== 0 || complete) ? nonnegative(capacity.estimated_minimum_seconds) : null,
+    minimumSeconds: learned && !accessRestricted && !(blockedMachines > 0) && (remaining !== 0 || complete) ? nonnegative(capacity.estimated_minimum_seconds) : null,
     projectedSeconds: canProject && (remaining !== 0 || complete) ? nonnegative(capacity.measured_projection_seconds) : null,
     projectedFinishAt: canProject && typeof capacity.projected_finish_at === "string"
       && Number.isFinite(Date.parse(capacity.projected_finish_at)) ? capacity.projected_finish_at : null,
-    blockedUntil: Number.isFinite(cooldownAt) && cooldownAt > now ? blockedUntil : null,
+    blockedUntil: hasRecordedCooldown && cooldownAt > now ? blockedUntil : null,
     hasRecordedCooldown,
     lastThrottleAt: typeof control?.last_throttle?.at === "string" ? control.last_throttle.at : null,
     inventoryComplete: capacity.inventory_complete === true,

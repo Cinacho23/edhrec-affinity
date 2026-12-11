@@ -158,7 +158,9 @@ export default function BuildDiscoveryPage() {
     ? state.index.total_catalog : null;
   const pending = totalCatalog === null ? null : totalCatalog - state.commanders.length;
   const collector = getBuildCollectorStatus(state.index?.collection_progress);
-  const activity = getBuildCollectorExecutionStatus(execution, collector?.updatedAt);
+  const lastExecution = getBuildCollectorExecutionStatus(execution, collector?.updatedAt);
+  const activity = collector?.accessRestricted && lastExecution?.completed ? null : lastExecution;
+  const awaitingWithPreviews = state.index?.collection_progress?.awaiting_report_with_saved_previews;
   const freshnessCounts = state.commanders.reduce((counts, commander) => {
     counts[getBuildSourceFreshness(commander.collection).status] += 1;
     if (getBuildCollectionProgress(commander.collection).targetMet) counts.targetMet += 1;
@@ -176,7 +178,7 @@ export default function BuildDiscoveryPage() {
       <h2>Current collector reports</h2>
       <p>Only commanders with at least {formatNumber(minimumDecks)} total EDHREC decks are analyzed. This threshold uses the commander’s total deck population, rather than the number already collected or kept for analysis.</p>
       <p>These reports use decklists collected since the fresh start. The list grows as eligible commanders finish collection and analysis. The package count adapts to the evidence, and a package can suggest one or several themes.</p>
-      <p>Collection continues through every available deck preview and adapts its operating rate when EDHREC throttles requests. Source-check age and full-index coverage are shown separately.</p>
+      <p>Source-check age shows when a report needs a refresh. Reports with older checks stay in the catalog.</p>
       <p>A package describes a recurring card pattern across decks; the generated deck under it is one 100-card example of that pattern. Changing the package count fits a different model.</p>
       <p>Tag percentages use the commander’s total EDHREC decks. Main and supporting tiers describe reported tag prevalence with minimum sample sizes, rather than model confidence or the share of package members. Tags can overlap, so percentages need not sum to 100%.</p>
       {!state.loading && !state.error ? <>
@@ -184,6 +186,7 @@ export default function BuildDiscoveryPage() {
           ? `${formatNumber(state.commanders.length)} ${state.commanders.length === 1 ? "current collector report" : "current collector reports"}`
           : `${formatNumber(state.commanders.length)} of ${formatNumber(totalCatalog)} eligible commanders have current collector reports`}</strong>
         {pending !== null ? <p className="build-discovery-coverage__pending">{formatNumber(pending)} eligible {pending === 1 ? "commander awaits" : "commanders await"} a current collector report. Completed collections stay listed when there is insufficient data to fit packages.</p> : null}
+        {Number.isSafeInteger(awaitingWithPreviews) && awaitingWithPreviews > 0 ? <p className="build-discovery-coverage__pending">{formatNumber(awaitingWithPreviews)} {awaitingWithPreviews === 1 ? "of those commanders already has" : "of those commanders already have"} deck previews saved for analysis.</p> : null}
         <p className="build-discovery-coverage__freshness">{formatNumber(freshnessCounts.targetMet)}{totalCatalog !== null ? ` of ${formatNumber(totalCatalog)}` : ""} commanders have full index coverage with recent source checks. {formatNumber(freshnessCounts.unknown)} shown reports have unknown source age; {formatNumber(freshnessCounts.mixed + freshnessCounts.stale)} contain source checks needing refresh.</p>
       </> : null}
     </div>
@@ -206,7 +209,8 @@ export default function BuildDiscoveryPage() {
         <p>{collector.machines ? `Rates combine ${collector.machines} machines, each with its own saved limiter and cooldown. ` : ""}The provisional operating ceiling is estimated below observed throttling and may adjust again. {collector.configuredRate !== null ? `The configured maximum is ${collector.configuredRate.toLocaleString("en-US")} requests per second; it is not a measured source limit. ` : ""}{collector.observedRate !== null ? `The last batch averaged ${collector.observedRate.toLocaleString("en-US", { maximumFractionDigits: 3 })} successful responses per second. ` : ""}Timing estimates exclude future runner gaps and can grow with retries, analysis, or newly discovered decks.</p>
         {collector.observedRateAt ? <p>Observed rate measured {collectorDate(collector.observedRateAt)}.</p> : null}
         {!collector.inventoryComplete ? <p>The deck inventory is still incomplete, so estimates may increase.</p> : null}
-        {collector.blockedUntil && !activity?.running ? <p>The last published batch recorded a source cooldown until {collectorDate(collector.blockedUntil)}. Estimates assume collection can resume after this cooldown.</p>
+        {collector.accessRestricted ? <p>A source access restriction stopped the last batch. Collection requires a separate access review before it can resume.</p>
+          : collector.blockedUntil && !activity?.running ? <p>The last published batch recorded a source cooldown until {collectorDate(collector.blockedUntil)}. Estimates assume collection can resume after this cooldown.</p>
           : collector.paused ? <p>The last published batch stopped during a source cooldown or collection pause. Its estimates may change as newer batches are published.</p> : null}
         {collector.projectedFinishAt ? <p>Estimated finish at the last observed rate{collector.paused ? ", assuming requests resume after the recorded pause" : ""}: {collectorDate(collector.projectedFinishAt)}. This is an estimate from the checkpoint above.</p> : null}
       </> : <p className="muted">The next collector checkpoint will publish its learned operating rate, remaining work, and timing estimates here.</p>}

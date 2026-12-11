@@ -729,6 +729,7 @@ def merge(base, manifest_path, results, inputs, output_summary, *, generation=No
                 estimate_note="Independent worker cooldowns are pending. A catalog-wide ETA is unavailable until the paused work can resume.")
         merged.setdefault("progress", {}).update(updated_at=now().isoformat(), capacity=capacity,
             measured_request_rate=measured, blocked=systemic, blocked_until=merged.get("blocked_until") if systemic else None,
+            block_reason=merged.get("block_reason") if systemic else None,
             rate_control={"learned_rate": sum(persistent_rates), "effective_requests_per_second": ceiling,
                 "configured_requests_per_second": EDHREC_MAX_REQUESTS_PER_SECOND * len(active_controls), "observed_requests_per_second": observed,
                 "observed_rate_at": now().isoformat(), "status": "independent_workers",

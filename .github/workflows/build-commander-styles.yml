@@ -527,7 +527,7 @@ jobs:
             !${{ env.STYLES_DIR }}/_collection/analyzed/**
             !${{ env.STYLES_DIR }}/**/*.tmp
           if-no-files-found: warn
-          retention-days: 2
+          retention-days: 60
           compression-level: 1
 
       - name: Upload collection summary
@@ -542,7 +542,7 @@ jobs:
             data/build-style-artifact/official-validation-summary.json
             data/build-style-artifact/access-review.json
           if-no-files-found: ignore
-          retention-days: 7
+          retention-days: 60
 
       - name: Distinguish a rate-limit pause from a failed collector
         id: collection_status

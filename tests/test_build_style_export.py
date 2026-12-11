@@ -3,6 +3,7 @@
 import importlib.util
 import csv
 from copy import deepcopy
+import gzip
 import json
 from pathlib import Path
 
@@ -443,6 +444,29 @@ def test_progress_export_chooses_latest_valid_snapshot_and_tolerates_bad_optiona
     write_json(processed / "_collection/state.json", {"progress": {
         "updated_at": "2026-10-23T00:00:00", "capacity": {"remaining_requests": 70}}})
     assert exporter.read_build_collection_progress([processed, seed])["capacity"]["remaining_requests"] == 100
+
+
+def test_export_keeps_dated_reports_and_counts_saved_incomplete_eligible_commanders(tmp_path):
+    processed = tmp_path / "input"
+    styles = processed / "build-styles"
+    write_json(styles / "complete.json", current_report("complete"))
+    records = {"complete": current_record(current_previews=50), "partial": {"current_previews": 1},
+               "no-cache": {"current_previews": 3}, "under-200": {"current_previews": 8}}
+    previews = styles / "_collection/previews"
+    previews.mkdir(parents=True)
+    for slug in ("complete", "partial", "under-200"):
+        (previews / f"{slug}.json.gz").write_bytes(gzip.compress(b"{}"))
+    write_json(styles / "_collection/state.json", {"schema_version": 1, "commanders": records,
+        "block_reason": "access_restriction", "source_stop": {"endpoint": "private-source-url"},
+        "progress": {"updated_at": "2026-12-11T11:00:00Z", "blocked": True, "capacity": {}}})
+    output = tmp_path / "site"
+    exporter.export_build_style_files(pd.DataFrame({"commander_slug": list(records), "total_decks": [200, 200, 200, 199]}),
+                                      processed, output, seed_dir=tmp_path / "none")
+    index = json.loads((output / "build-styles/index.json").read_text())
+    assert index["discovery"]["commander_slugs"] == ["complete"]
+    assert index["collection_progress"]["block_reason"] == "access_restriction"
+    assert index["collection_progress"]["awaiting_report_with_saved_previews"] == 1
+    assert "source_stop" not in index["collection_progress"]
 
 
 def test_malformed_samples_do_not_prevent_other_exports(tmp_path):
