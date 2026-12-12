@@ -24,6 +24,14 @@
 .build-discovery-range > p { margin: .6rem 0 0; font-size: .75rem; line-height: 1.5; }
 .build-discovery-filters__note { margin: 1rem 0 0; font-size: .78rem; line-height: 1.55; }
 .build-discovery-filters .error-message p { margin: .6rem 0 0; font-size: .85rem; }
+.build-discovery-pending { margin-top: 1rem; }
+.build-discovery-pending h2 { margin-bottom: .7rem; font-size: 1.1rem; }
+.build-discovery-pending ul { display: grid; padding: 0; margin: 0; list-style: none; }
+.build-discovery-pending li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr) minmax(0, 1fr); align-items: baseline; gap: .7rem; padding: .6rem 0; border-top: 1px solid var(--border-soft); font-size: .85rem; }
+.build-discovery-pending li span { color: var(--muted); }
+.build-discovery-pending a { color: var(--accent); }
+.build-discovery-pending a:hover { text-decoration: underline; }
+.build-discovery-pending button { margin-top: .6rem; }
 .build-discovery-results { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin: 1rem 0; }
 .build-discovery-results p { margin: 0; font-size: .82rem; }
 .build-discovery-pagination { display: flex; align-items: center; gap: .7rem; }
@@ -68,6 +76,7 @@
 .build-discovery-page a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
 @media (max-width: 700px) {
+  .build-discovery-pending li { grid-template-columns: 1fr; gap: .2rem; }
   .build-discovery-filters__search { grid-template-columns: 1fr; }
   .build-discovery-filters__package-tag { grid-template-columns: 1fr; }
   .build-discovery-filters .filter-grid { grid-template-columns: 1fr; }

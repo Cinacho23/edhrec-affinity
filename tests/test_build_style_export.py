@@ -464,22 +464,29 @@ def test_export_keeps_dated_reports_and_counts_saved_incomplete_eligible_command
     processed = tmp_path / "input"
     styles = processed / "build-styles"
     write_json(styles / "complete.json", current_report("complete"))
-    records = {"complete": current_record(current_previews=50), "partial": {"current_previews": 1},
-               "no-cache": {"current_previews": 3}, "under-200": {"current_previews": 8}}
+    records = {"complete": current_record(current_previews=50),
+               "partial": {"current_previews": 35, "frame_decks": 300, "status": "collecting"},
+               "no-cache": {"current_previews": 3}, "under-200": {"current_previews": 8},
+               "newly-ineligible": {"current_previews": 8, "status": "ineligible"}}
     previews = styles / "_collection/previews"
     previews.mkdir(parents=True)
-    for slug in ("complete", "partial", "under-200"):
+    for slug in ("complete", "partial", "under-200", "newly-ineligible"):
         (previews / f"{slug}.json.gz").write_bytes(gzip.compress(b"{}"))
     write_json(styles / "_collection/state.json", {"schema_version": 1, "commanders": records,
         "block_reason": "access_restriction", "source_stop": {"endpoint": "private-source-url"},
         "progress": {"updated_at": "2026-12-11T11:00:00Z", "blocked": True, "capacity": {}}})
     output = tmp_path / "site"
-    exporter.export_build_style_files(pd.DataFrame({"commander_slug": list(records), "total_decks": [200, 200, 200, 199]}),
+    frame = pd.DataFrame({"commander_slug": list(records), "total_decks": [200, 305, 200, 199, 250],
+                          "commander_name": ["Complete", "Y'shtola, Night's Blessed (Commander)", "No cache", "Below minimum", "Ineligible"]})
+    exporter.export_build_style_files(frame,
                                       processed, output, seed_dir=tmp_path / "none")
     index = json.loads((output / "build-styles/index.json").read_text())
     assert index["discovery"]["commander_slugs"] == ["complete"]
     assert index["collection_progress"]["block_reason"] == "access_restriction"
     assert index["collection_progress"]["awaiting_report_with_saved_previews"] == 1
+    assert index["collection_progress"]["pending_collections"] == [{"commander_slug": "partial",
+        "commander_name": "Y'shtola, Night's Blessed", "total_edhrec_decks": 305,
+        "previews_saved": 35, "frame_decks": 300, "analysis_pending": False}]
     assert "source_stop" not in index["collection_progress"]
 
 

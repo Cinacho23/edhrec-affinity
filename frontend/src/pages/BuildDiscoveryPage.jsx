@@ -47,6 +47,25 @@ const RANGE_FILTERS = [
 ];
 const PAGE_SIZE = 50;
 
+function PendingCollections({ commanders }) {
+  const [expanded, setExpanded] = useState(false);
+  const visible = expanded ? commanders : commanders.slice(0, 8);
+  if (!visible.length) return null;
+  return <section className="panel build-discovery-pending" aria-labelledby="build-discovery-pending-heading">
+    <h2 id="build-discovery-pending-heading">Collection in progress</h2>
+    <ul>
+      {visible.map((commander) => <li key={commander.commander_slug}>
+        <Link to={`/commanders/${encodeURIComponent(commander.commander_slug)}`}>{commander.commander_name}</Link>
+        <span>{formatNumber(commander.previews_saved)}{commander.frame_decks !== null ? ` of ${formatNumber(commander.frame_decks)}` : ""} deck previews saved</span>
+        <span>{commander.analysis_pending ? "Analysis pending" : "Report pending"}</span>
+      </li>)}
+    </ul>
+    {commanders.length > 8 ? <button type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+      {expanded ? "Show fewer" : `Show all ${formatNumber(commanders.length)} pending commanders`}
+    </button> : null}
+  </section>;
+}
+
 function NumberRange({ title, minKey, maxKey, filters, onChange, max, step = "1", inputMode = "numeric", description }) {
   const noteId = description ? `build-discovery-${minKey}-note` : undefined;
   return <fieldset className="build-discovery-range">
@@ -129,6 +148,11 @@ export default function BuildDiscoveryPage() {
   const selectedPackageTag = filters.packageTag && (packageTags.find((tag) => tag.value === filters.packageTag)
     || packageTags.find((tag) => matchesBuildDiscoveryPackageTag({ tag_slug: tag.value, tag_name: tag.label }, filters.packageTag)));
   const matching = useMemo(() => filterBuildDiscoveryCommanders(state.commanders, filters), [state.commanders, filters]);
+  const pendingCollections = state.index?.collection_progress?.pending_collections;
+  const pendingMatching = useMemo(() => filterBuildDiscoveryCommanders(pendingCollections, {
+    query: filters.query, minTotalDecks: filters.minTotalDecks, maxTotalDecks: filters.maxTotalDecks,
+    sortBy: "total_edhrec_decks", direction: "desc",
+  }), [pendingCollections, filters.query, filters.minTotalDecks, filters.maxTotalDecks]);
   const pageCount = Math.max(1, Math.ceil(matching.length / PAGE_SIZE));
   const currentPage = Math.min(page, pageCount);
   const firstIndex = (currentPage - 1) * PAGE_SIZE;
@@ -217,10 +241,10 @@ export default function BuildDiscoveryPage() {
       {state.refreshError ? <p role="status">Published reports could not be refreshed. Showing the last available data and checking again automatically.</p> : null}
     </div> : null}
 
-    {state.loading ? <p className="muted" role="status">Loading available build reports…</p> : state.error ? <div className="panel"><p className="error-message">Could not load build discovery: {state.error}</p></div> : state.commanders.length ? <>
+    {state.loading ? <p className="muted" role="status">Loading available build reports…</p> : state.error ? <div className="panel"><p className="error-message">Could not load build discovery: {state.error}</p></div> : state.commanders.length || pendingCollections?.length ? <>
       <section className="filter-panel build-discovery-filters" aria-labelledby="build-discovery-filter-heading">
         <div className="filter-panel-header">
-          <div><h2 id="build-discovery-filter-heading">Find build reports</h2><p className="muted">Combine filters across all current reports. Leave a bound blank for any value; use the same minimum and maximum for an exact value.</p></div>
+          <div><h2 id="build-discovery-filter-heading">Find a commander</h2><p className="muted">Commander name and total deck counts also search collections in progress. Leave a bound blank for any value.</p></div>
           <button type="button" onClick={resetFilters} disabled={!hasChanges}>Reset filters</button>
         </div>
         <div className="filter-grid build-discovery-filters__search">
@@ -272,6 +296,7 @@ export default function BuildDiscoveryPage() {
         <p className="build-discovery-filters__note muted">Analyzed decks are usable unique lists; total decks are EDHREC’s commander population. Tag profiles count the source tag pages compared. Coverage measures previews checked, independently of source age. Filters stay in the page URL when you open a report or share this view.</p>
         {filterErrors.length ? <div className="error-message" role="alert">{filterErrors.map((error) => <p key={error}>{error}</p>)}</div> : null}
       </section>
+      <PendingCollections commanders={pendingMatching} />
       <div className="build-discovery-results">
         <p className="muted" aria-live="polite">{matching.length ? `Showing ${formatNumber(firstIndex + 1)}–${formatNumber(firstIndex + visible.length)} of ${formatNumber(matching.length)} matching reports` : "0 matching reports"} · {formatNumber(state.commanders.length)} current reports available</p>
         {pageCount > 1 ? <nav className="build-discovery-pagination" aria-label="Build report pages">
@@ -311,7 +336,7 @@ export default function BuildDiscoveryPage() {
         </div>
         <div className="build-discovery-card__footer"><span>Analysis built {reportDate(commander.generated_at)}</span><Link to={`/commanders/${encodeURIComponent(commander.commander_slug)}`}>Explore report →</Link></div>
       </article>; })}</div>
-      {!matching.length ? <div className="panel build-discovery-empty"><p className="muted">{filterErrors.length ? "Correct the filter ranges to see matching reports." : "No current reports match these filters. Try another package tag, widen a range, or clear the search."}</p><button type="button" onClick={resetFilters}>Reset filters</button></div> : null}
+      {!matching.length && !pendingMatching.length ? <div className="panel build-discovery-empty"><p className="muted">{filterErrors.length ? "Correct the filter ranges to see matching reports." : "No current reports match these filters. Try another package tag, widen a range, or clear the search."}</p><button type="button" onClick={resetFilters}>Reset filters</button></div> : null}
     </> : <div className="panel"><p className="muted">Waiting for the first completed report since the fresh start from a commander with at least {formatNumber(minimumDecks)} total EDHREC decks. New reports will appear as collection and analysis finish.</p><Link className="build-discovery-all-commanders" to="/commanders">Browse all commanders →</Link></div>}
   </section>;
 }

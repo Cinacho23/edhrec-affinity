@@ -1348,12 +1348,20 @@ def read_build_collection_progress(directories: list[Path], *, pending_slugs: se
                 records = payload.get("commanders") if checkpoint else None
                 if pending_slugs is not None and isinstance(records, dict):
                     preview_dir = directory / "_collection/previews"
-                    public["awaiting_report_with_saved_previews"] = sum(
-                        slug in pending_slugs and isinstance(record, dict)
-                        and type(record.get("current_previews")) is int and record["current_previews"] > 0
-                        and (preview_dir / f"{slug}.json.gz").is_file()
-                        for slug, record in records.items()
-                    )
+                    collecting = []
+                    for slug in sorted(pending_slugs.intersection(records)):
+                        record = records[slug]
+                        if not isinstance(record, dict) or record.get("status") == "ineligible":
+                            continue
+                        saved = valid_deck_count(record.get("current_previews"))
+                        if not saved or not (preview_dir / f"{slug}.json.gz").is_file():
+                            continue
+                        frame = valid_deck_count(record.get("frame_decks"))
+                        collecting.append({"commander_slug": slug, "previews_saved": saved,
+                            "frame_decks": frame if frame is not None and frame >= saved else None,
+                            "analysis_pending": record.get("coverage_complete") is True})
+                    public["pending_collections"] = collecting
+                    public["awaiting_report_with_saved_previews"] = len(collecting)
                 for key, allowed in nested_fields.items():
                     if isinstance(progress.get(key), dict):
                         public[key] = {field: progress[key][field] for field in allowed if field in progress[key]}
@@ -1512,11 +1520,12 @@ def export_build_style_files(
     known_slugs = set(df["commander_slug"].dropna().astype(str)) if "commander_slug" in df else set()
     catalog_counts = {str(row["commander_slug"]): valid_deck_count(row.get("total_decks"))
                       for row in df.to_dict("records") if row.get("commander_slug") is not None}
-    catalog_cards = {str(row["commander_slug"]): {key: row[key] for key in (
+    catalog = {str(row["commander_slug"]): row for row in build_commander_index(df).to_dict("records")} if known_slugs else {}
+    catalog_cards = {slug: {key: row[key] for key in (
         "commander_cards", "card_image_url", "partner_card_image_urls", "scryfall_uri",
         "partner_scryfall_uris", "scryfall_card_names",
     ) if key in row and has_value(row[key])}
-        for row in build_commander_index(df).to_dict("records")} if "commander_slug" in df else {}
+        for slug, row in catalog.items()}
     eligible_catalog = {slug for slug in known_slugs
                         if commander_is_eligible(catalog_counts.get(slug), policy["min_total_decks"])}
     if (output_dir / "build-styles").is_dir():
@@ -1603,6 +1612,11 @@ def export_build_style_files(
     progress = read_build_collection_progress([processed_dir / "build-styles", seed_dir],
                                               pending_slugs=eligible_catalog.difference(visible_slugs))
     if progress is not None:
+        for entry in progress.get("pending_collections", []):
+            slug = entry["commander_slug"]
+            name = catalog.get(slug, {}).get("commander_name")
+            entry["commander_name"] = re.sub(r"\s+\(Commander\)$", "", name) if isinstance(name, str) and name else slug
+            entry["total_edhrec_decks"] = catalog_counts[slug]
         index["collection_progress"] = progress
     write_json(output_dir / "build-styles/index.json", index)
     print(f"Published {published} complete build-style reports and {len(entries)} discovery entries.", flush=True)
