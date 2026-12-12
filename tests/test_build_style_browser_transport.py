@@ -298,9 +298,9 @@ def deck_body():
     }}}}) + '</script>').encode()
 
 
-def browser_cache(tmp_path, responses, *, deadline=None):
+def browser_cache(tmp_path, responses, *, deadline=None, rate=1.5):
     clock = Clock()
-    budget = limiter(clock, max_rate=1.5, start_rate=1.5, learned_rate=1.5, deadline=deadline)
+    budget = limiter(clock, max_rate=rate, start_rate=rate, learned_rate=rate, deadline=deadline)
     runtime = FakeRuntime(responses)
     transport = BrowserHTMLTransport(budget, playwright_factory=runtime.factory)
     value = Cache(tmp_path, edhrec_transport="webkit", limiter=budget, fetch=True)
@@ -311,7 +311,7 @@ def browser_cache(tmp_path, responses, *, deadline=None):
 
 
 @pytest.mark.parametrize("target", ["/rate-limit", "https://edhrec.com/rate-limit/", "/rate-limit?source=preview"])
-def test_rate_redirect_retries_original_once_and_caps_whole_job_without_changing_next_job(tmp_path, target):
+def test_rate_redirect_retries_original_once_and_saves_reduced_ceiling(tmp_path, target):
     clock, budget, runtime, transport, value = browser_cache(tmp_path, [
         {"status": 302, "headers": {"location": target, "retry-after": "75"},
          "redirect": "https://edhrec.com/rate-limit"},
@@ -324,7 +324,9 @@ def test_rate_redirect_retries_original_once_and_caps_whole_job_without_changing
         assert budget.stats["current_requests_per_second"] == 1
         assert budget.stats["maximum_requests_per_second"] == 1
         assert budget.stats["configured_maximum_requests_per_second"] == 1.5
-        assert budget.learning_state == {"learned_rate": 1.5, "throttles": 0, "last_throttle": None}
+        assert budget.learning_state["learned_rate"] == 1
+        assert budget.learning_state["throttles"] == 1
+        assert budget.learning_state["last_throttle"]["rate_before"] == 1.5
         for _ in range(300):
             budget.record_success()
         value.get_preview("Abc_123-X", force_refresh=True)
@@ -335,7 +337,7 @@ def test_rate_redirect_retries_original_once_and_caps_whole_job_without_changing
         assert budget.stats["redirect_rate_events"][0]["redirect_target"] == "https://edhrec.com/rate-limit"
         assert "rate-limit" not in (tmp_path / "previews/Abc_123-X.html").read_text()
         assert RequestLimiter(max_rate=1.5, learned_rate=budget.learning_state["learned_rate"]).stats[
-            "current_requests_per_second"] == 1.5
+            "current_requests_per_second"] == 1
     finally:
         value.close()
 
@@ -349,7 +351,7 @@ def test_second_rate_redirect_at_reduced_rate_stops_without_a_third_request(tmp_
         assert len(runtime.goto_calls) == 2 and clock.value == 160
         assert budget.blocked and budget.stats["block_kind"] == "rate_limit"
         assert budget.stats["source_stop"]["rate_limit_redirect"] is True
-        assert budget.learning_state["learned_rate"] == 1.5
+        assert budget.learning_state["learned_rate"] == 1
         assert not (tmp_path / "previews/Abc_123-X.html").exists()
         with pytest.raises(SourceBlocked):
             value.get_preview("Abc_123-X")
@@ -366,7 +368,8 @@ def test_unrecognized_302_is_recorded_but_never_followed_or_retried(tmp_path, ta
         with pytest.raises(SourceFormatError, match="redirect"):
             value.get_preview("Abc_123-X")
         assert budget.blocked and budget.stats["block_kind"] == "access_restriction"
-        assert len(runtime.goto_calls) == 1 and budget.stats["maximum_requests_per_second"] == 1
+        assert len(runtime.goto_calls) == 1 and budget.learning_state["learned_rate"] == 1.5
+        assert budget.learning_state["throttles"] == 0
         assert budget.stats["source_stop"]["redirect_target"]
     finally:
         value.close()
@@ -375,13 +378,14 @@ def test_unrecognized_302_is_recorded_but_never_followed_or_retried(tmp_path, ta
 def test_retry_after_beyond_job_budget_becomes_a_saved_pause_without_navigation_retry(tmp_path):
     _, budget, runtime, _, value = browser_cache(tmp_path, [
         {"status": 302, "headers": {"location": "/rate-limit", "retry-after": "7200"}},
-    ], deadline=200)
+    ], deadline=200, rate=.5)
     try:
         with pytest.raises(SourceBlocked, match="rate-limit"):
             value.get_preview("Abc_123-X")
         assert len(runtime.goto_calls) == 1 and budget.blocked
         assert budget.stats["retry_after_seconds"] == 7200
         assert budget.stats["source_stop"]["retry_after_seconds"] == 7200
+        assert budget.learning_state["learned_rate"] == .375
     finally:
         value.close()
 

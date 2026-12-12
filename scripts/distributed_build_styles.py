@@ -540,7 +540,7 @@ def production_queue_plan(state, rows, published, scratch):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     args = module.parser().parse_args(["--pipeline", "--dry-run", "--output-dir", str(scratch),
-        "--workers", "2", "--refresh-after-days", "3", "--index-max-age-hours", "24",
+        "--workers", "2", "--index-max-age-hours", "24",
         "--main-tag-decks", "15", "--min-tag-decks", "5", "--main-tag-fraction", "0.03",
         "--min-tag-fraction", "0.01", "--max-components", "all"])
     atomic_json(scratch / STATE, state)
@@ -694,7 +694,8 @@ def merge(base, manifest_path, results, inputs, output_summary, *, generation=No
         planning_rows = [r for r in rows if not (merged["commanders"].get(r["commander_slug"], {}).get("status") == "ineligible"
                                                 and r["commander_slug"] not in selected)]
         preview_remaining = due["capacity"]["remaining_previews"]
-        persistent_rates = [source_rate(c.get("source_rate"))["learned_rate"] for c in active_controls]
+        configured_rate = edhrec_request_rate(manifest.get("request_rate", EDHREC_MAX_REQUESTS_PER_SECOND))
+        persistent_rates = [min(configured_rate, source_rate(c.get("source_rate"))["learned_rate"]) for c in active_controls]
         observed_limits = {s["worker_id"]: (s.get("pipeline_summary", {}).get("measured_request_rate") or {}).get(
             "maximum_requests_per_second") for s in actual_summaries}
         operating_rates = []
@@ -708,7 +709,7 @@ def merge(base, manifest_path, results, inputs, output_summary, *, generation=No
         successes = sum(int(s.get("successful_responses") or 0) for s in stats_rows)
         started = sum(int(s.get("requests_started") or 0) for s in stats_rows)
         observed = successes / elapsed if elapsed > 0 else None
-        capacity = plan_capacity(planning_rows, max_requests_per_second=EDHREC_MAX_REQUESTS_PER_SECOND * len(active_controls),
+        capacity = plan_capacity(planning_rows, max_requests_per_second=configured_rate * len(active_controls),
             effective_requests_per_second=ceiling, observed_requests_per_second=observed,
             remaining_previews=preview_remaining,
             remaining_overhead_requests=due["capacity"]["remaining_overhead_requests"], now=now())
@@ -731,7 +732,7 @@ def merge(base, manifest_path, results, inputs, output_summary, *, generation=No
             measured_request_rate=measured, blocked=systemic, blocked_until=merged.get("blocked_until") if systemic else None,
             block_reason=merged.get("block_reason") if systemic else None,
             rate_control={"learned_rate": sum(persistent_rates), "effective_requests_per_second": ceiling,
-                "configured_requests_per_second": EDHREC_MAX_REQUESTS_PER_SECOND * len(active_controls), "observed_requests_per_second": observed,
+                "configured_requests_per_second": configured_rate * len(active_controls), "observed_requests_per_second": observed,
                 "observed_rate_at": now().isoformat(), "status": "independent_workers",
                 "rate_scope": "aggregate_independent_workers", "throttles": measured["throttles"]},
             distributed={"runners": manifest["runners"], "active_workers": len(active_controls) - paused_workers,

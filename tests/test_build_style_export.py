@@ -114,6 +114,20 @@ def test_discovery_grows_with_future_verified_reports_even_when_model_generation
     assert all(entry["generated_at"] == "2026-10-01T00:00:00+00:00" for entry in index["commanders"])
 
 
+def test_discovery_keeps_the_saved_dataset_visible_during_a_partial_refresh(tmp_path):
+    processed, site = tmp_path / "processed", tmp_path / "site"
+    saved = current_report()
+    write_json(processed / "build-styles/commander-a.json", saved)
+    record = current_record(status="collecting", collection_dataset_sha256="pending-dataset",
+                            published_collection={"dataset_sha256": "current-dataset", "collected_at": "2026-10-24T10:00:00Z"})
+    write_json(processed / "build-styles/_collection/state.json", {"schema_version": 1, "commanders": {"commander-a": record}})
+    exporter.export_build_style_files(pd.DataFrame({"commander_slug": ["commander-a"], "total_decks": 200}),
+                                     processed, site, seed_dir=tmp_path / "no-seeds")
+    index = json.loads((site / "build-styles/index.json").read_text())
+    assert index["discovery"]["commander_slugs"] == ["commander-a"]
+    assert json.loads((site / "build-styles/commander-a.json").read_text())["collection"] == saved["collection"]
+
+
 def test_discovery_starts_empty_for_low_population_reports_and_admits_200_total_decks(tmp_path):
     processed, site = tmp_path / "processed", tmp_path / "site"
     populations = {"rare": 6, "boundary-low": 199, "eligible": 200}

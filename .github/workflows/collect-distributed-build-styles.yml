@@ -66,6 +66,7 @@ jobs:
       matrix: ${{ steps.plan.outputs.matrix }}
       runners: ${{ steps.plan.outputs.runners }}
       collect_seconds: ${{ steps.plan.outputs.collect_seconds }}
+      request_rate: ${{ steps.plan.outputs.request_rate }}
       metadata_delay_seconds: ${{ steps.plan.outputs.metadata_delay_seconds }}
     steps:
       - name: Check out repository
@@ -161,13 +162,16 @@ jobs:
           python - <<'PY'
           import json, os
           from pathlib import Path
-          from edhrec_affinity.build_styles.sources import edhrec_request_rate
+          from edhrec_affinity.build_styles.sources import edhrec_worker_rate
           path = Path("data/distributed-plan/manifest.json")
           manifest = json.loads(path.read_text())
           config = json.loads(Path("data/distributed-plan/shared/config.json").read_text())
-          manifest.update(request_rate=edhrec_request_rate(float(os.environ["REQUESTS_PER_SECOND"])),
+          worker_rate = edhrec_worker_rate(float(os.environ["REQUESTS_PER_SECOND"]), manifest["runners"])
+          manifest.update(request_rate=worker_rate,
                           collect_seconds=config["collect_seconds"], source_transport="webkit")
           path.write_text(json.dumps(manifest, allow_nan=False))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write(f"request_rate={worker_rate}\n")
           PY
           cp data/distributed-plan/manifest.json data/distributed-plan/shared/manifest.json
           if [[ -f data/raw/build-style-card-metadata.json ]]; then
@@ -363,6 +367,7 @@ jobs:
     env:
       SHARD_ID: ${{ matrix.id }}
       COLLECT_SECONDS: ${{ needs.plan.outputs.collect_seconds }}
+      REQUESTS_PER_SECOND: ${{ needs.plan.outputs.request_rate }}
       BUILD_STYLE_METADATA_REQUEST_DELAY_SECONDS: ${{ needs.plan.outputs.metadata_delay_seconds }}
       BUILD_STYLE_EDHREC_TRANSPORT: webkit
     steps:
@@ -450,7 +455,7 @@ jobs:
               --requests-per-second "${REQUESTS_PER_SECOND}" --sample-decks all --max-components all \
               --min-total-decks 200 --main-tag-decks 15 --min-tag-decks 5 \
               --main-tag-fraction 0.03 --min-tag-fraction 0.01 \
-              --source-max-age-hours 72 --refresh-after-days 3 --freshness-target-hours 96 \
+              --source-max-age-hours 72 --freshness-target-hours 96 \
               --card-metadata-cache data/raw/build-style-card-metadata.json "${extra[@]}"
       - name: Upgrade saved decks in this owned shard
         if: steps.collect.outcome == 'success' && inputs.pilot != true

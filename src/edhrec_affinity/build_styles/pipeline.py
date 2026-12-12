@@ -29,6 +29,7 @@ from .sources import (
 
 
 MODEL_VERSION = 8
+DECK_DATA_REFRESH_DAYS = 60
 # Also retry the first face repair when previews use a verified canonical front.
 COMMANDER_IDENTITY_VERSION = 2
 
@@ -77,6 +78,23 @@ def published_collection(evidence: dict) -> dict:
     return {**evidence["collection"], "failures": evidence.get("failures", []),
             "provenance": [{key: value for key, value in item.items() if key != "cache_file"}
                            for item in evidence.get("provenance", [])]}
+
+
+def remember_published_collection(record: dict) -> bool:
+    dataset = record.get("collection_dataset_sha256")
+    collected_at = record.get("last_collection_at")
+    if not record.get("coverage_complete") or not isinstance(dataset, str) or not dataset or not source_time(collected_at):
+        return False
+    record["published_collection"] = {"dataset_sha256": dataset, "collected_at": collected_at}
+    return True
+
+
+def verification_time(collection: dict) -> str | None:
+    freshness = collection.get("freshness", {})
+    deck_check = source_time(freshness.get("oldest_verified_at")) or source_time(freshness.get("oldest_source_at"))
+    index_check = source_time(freshness.get("index_source_at")) if collection.get("complete") else None
+    earliest = min((check for check in (deck_check, index_check) if check is not None), default=None)
+    return earliest.isoformat() if earliest is not None else None
 
 
 def refresh_unchanged_report_metadata(report: dict, metadata_summary: dict) -> None:
@@ -241,16 +259,21 @@ def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monot
         cycle["cycle_started_at"] = cycle_start.isoformat()
     if upstream_date:
         cycle["upstream_snapshot_date"] = upstream_date
+    refresh_window = timedelta(days=args.refresh_after_days)
+
+    def deck_data_current(record, at):
+        verified = source_time(record.get("verified_at"))
+        return verified is not None and timedelta(minutes=-5) <= at - verified < refresh_window
+
     cycle_complete = all(state["commanders"].get(slug, {}).get("status") in {"fitted", "insufficient_data"}
                          and state["commanders"][slug].get("tag_label_policy") == label_policy
                          and state["commanders"][slug].get("model_policy") == current_model_policy
                          and slug not in identity_upgrades
                          and state["commanders"][slug].get("coverage_complete")
                          and not state["commanders"][slug].get("unavailable_previews")
-                         and (verified := source_time(state["commanders"][slug].get("verified_at"))) is not None
-                         and -300 <= (observed_at - verified).total_seconds() < getattr(args, "freshness_target_hours", 96) * 3600
+                         and deck_data_current(state["commanders"][slug], observed_at)
                          and (args.output_dir / f"{slug}.json").exists() for slug in rows_by_slug)
-    if cycle_complete and (observed_at - cycle_start).total_seconds() >= args.refresh_after_days * 86400:
+    if cycle_complete and observed_at - cycle_start >= refresh_window:
         cycle_start = observed_at
         cycle["cycle_started_at"] = observed_at.isoformat()
     summary = {"snapshot_date": args.snapshot_date, "pipeline_version": 1, "catalog_size": len(rows),
@@ -277,15 +300,13 @@ def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monot
         retry = source_time(record.get("retry_after"))
         if retry and retry > now() and not args.refresh:
             return False
-        verified = source_time(record.get("verified_at"))
         return (args.refresh or record.get("status") not in {"fitted", "insufficient_data"}
                 or record.get("tag_label_policy") != label_policy
                 or record.get("model_policy") != current_model_policy
                 or slug in identity_upgrades
-                or not record.get("coverage_complete") or verified is None
+                or not record.get("coverage_complete")
                 or not (args.output_dir / f"{slug}.json").exists()
-                or (verified - now()).total_seconds() > 300
-                or (now() - verified).total_seconds() >= min(args.refresh_after_days * 86400, args.index_max_age_hours * 3600))
+                or not deck_data_current(record, now()))
 
     def collection_priority(slug):
         record = state["commanders"].get(slug, {})
@@ -375,10 +396,20 @@ def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monot
             state["commanders"].get(row["commander_slug"], {}).get("status") == "ineligible"
             and not eligible(row["commander_slug"]))]
         planning_slugs = {row["commander_slug"] for row in planning_rows}
-        remaining = sum(max(0, int(record.get("frame_decks", rows_by_slug[slug].get("total_decks") or 0))
-                            - (int(record.get("current_previews", 0)) if source_time(record.get("verified_at"))
-                               and (now() - source_time(record["verified_at"])).total_seconds() < getattr(args, "freshness_target_hours", 96) * 3600 else 0))
-                        for slug in planning_slugs for record in [state["commanders"].get(slug, {})])
+        check_time = now()
+        saved_coverage_current = {slug for slug in planning_slugs
+                                  if (record := state["commanders"].get(slug, {})).get("coverage_complete")
+                                  and deck_data_current(record, check_time)}
+        recent_check_window = timedelta(hours=getattr(args, "freshness_target_hours", 96))
+
+        def remaining_for(slug):
+            record = state["commanders"].get(slug, {})
+            frame = int(record.get("frame_decks", rows_by_slug[slug].get("total_decks") or 0))
+            verified = source_time(record.get("verified_at"))
+            can_count_saved = slug in saved_coverage_current or verified is not None and check_time - verified < recent_check_window
+            return max(0, frame - (int(record.get("current_previews", 0)) if can_count_saved else 0))
+
+        remaining = sum(remaining_for(slug) for slug in planning_slugs)
         preview_rate = summary["new_previews_attempted"] / elapsed if elapsed > 0 and summary["new_previews_attempted"] else None
         # ``limiter`` lives in the enclosing run after initialization; before
         # then (including dry runs) no throughput measurement exists.
@@ -410,8 +441,8 @@ def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monot
             summary["publish_needed"] = True
         summary["preview_processing_rate"] = preview_rate
         overhead = 19 * sum(not source_time(state["commanders"].get(slug, {}).get("last_collection_at"))
-                            or (now() - source_time(state["commanders"][slug]["last_collection_at"])).total_seconds()
-                            >= args.index_max_age_hours * 3600 for slug in planning_slugs)
+                            or (check_time - source_time(state["commanders"][slug]["last_collection_at"])).total_seconds()
+                            >= args.index_max_age_hours * 3600 for slug in planning_slugs - saved_coverage_current)
         cooldown_until = source_time(state.get("blocked_until"))
         cooldown_seconds = max(0.0, (cooldown_until - now()).total_seconds()) if cooldown_until else 0.0
         summary["blocked_until"] = cooldown_until.isoformat() if summary["blocked"] and cooldown_until else None
@@ -517,7 +548,8 @@ def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monot
         record.pop("model_upgrade_needs_collection", None)
         record.pop("analysis_deferred_reason", None)
         record.pop("retry_after", None)
-        record.pop("restored_report_dataset_sha256", None)
+        if remember_published_collection(record):
+            record.pop("restored_report_dataset_sha256", None)
         record["tag_label_policy"] = report.get("tag_label_policy")
         summary["completed"].append(slug)
         release_assignment(slug)
@@ -558,6 +590,10 @@ def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monot
                     options.collection_worker = worker
                     options.collection_direction = directions[worker]
                     previous = state["commanders"].get(slug, {})
+                    if not previous.get("published_collection") and previous.get("analysis_version"):
+                        # Retain the last completed evidence before this visit can
+                        # replace the active collection's hash or observed dates.
+                        remember_published_collection(previous)
                     options.cache_only_model_upgrade = bool(
                         not args.refresh and previous.get("coverage_complete")
                         and previous.get("tag_label_policy") == label_policy
@@ -637,10 +673,8 @@ def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monot
                                 tag_label_policy=result.get("tag_label_policy"))
                             if not cache_only_upgrade:
                                 record["last_collection_at"] = now().isoformat()
-                            freshness = collection.get("freshness", {})
                             if not cache_only_upgrade:
-                                record["verified_at"] = (freshness.get("oldest_verified_at") or freshness.get("oldest_source_at")
-                                                         or (freshness.get("index_source_at") if collection.get("complete") else None))
+                                record["verified_at"] = verification_time(collection)
                             if new_attempts or collection.get("reconciliation", {}).get("refreshed_index"):
                                 summary["no_progress"] = False
                             destination = args.output_dir / f"{slug}.json"
@@ -657,6 +691,8 @@ def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monot
                                     record["status"] = report["deck_analysis"]["status"]
                                     record["model_policy"] = current_model_policy
                                     record["commander_identity_version"] = COMMANDER_IDENTITY_VERSION
+                                    if remember_published_collection(record):
+                                        record.pop("restored_report_dataset_sha256", None)
                                     identity_upgrades.discard(slug)
                                     summary["completed"].append(slug)
                                     release_assignment(slug)
@@ -669,7 +705,11 @@ def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monot
                             else:
                                 if destination.exists():
                                     report = json.loads(destination.read_text())
-                                    if not record.get("restored_report_dataset_sha256"):
+                                    previous_collection = report.get("collection", {})
+                                    dataset = previous_collection.get("analysis_dataset_sha256")
+                                    preserved = dataset and dataset in (record.get("restored_report_dataset_sha256"),
+                                                                        record.get("published_collection", {}).get("dataset_sha256"))
+                                    if not preserved:
                                         report["collection"].update(published_collection(result), analysis_current=False)
                                         atomic_json(destination, report)
                                         summary["publish_needed"] = True
@@ -696,6 +736,7 @@ def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monot
                     except CommanderBelowMinimum as error:
                         release_assignment(slug)
                         record.pop("restored_report_dataset_sha256", None)
+                        record.pop("published_collection", None)
                         record.update(status="ineligible", observed_total_decks=error.count,
                                       eligibility_checked_at=now().isoformat(),
                                       retry_after=(now() + timedelta(hours=args.index_max_age_hours)).isoformat())
@@ -717,14 +758,18 @@ def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monot
                     except SourceBlocked as error:
                         summary["blocked"] = True
                         limiter.block(str(error))
-                        cooldown_seconds = max(3600, limiter.stats.get("retry_after_seconds", 0))
-                        state["blocked_until"] = (now() + timedelta(seconds=cooldown_seconds)).isoformat()
-                        state["block_reason"] = limiter.stats.get("block_kind") or "access_restriction"
-                        stop = limiter.stats.get("source_stop")
+                        metrics = limiter.stats
+                        cooldown_seconds = max(3600, metrics.get("retry_after_seconds", 0))
+                        blocked_until = now() + timedelta(seconds=cooldown_seconds)
+                        state["block_reason"] = metrics.get("block_kind") or "access_restriction"
+                        stop = metrics.get("source_stop")
                         if isinstance(stop, dict):
                             state["source_stop"] = dict(stop)
+                            if retry_at := source_time(stop.get("retry_at")):
+                                blocked_until = max(blocked_until, retry_at)
                         else:
                             state.pop("source_stop", None)
+                        state["blocked_until"] = blocked_until.isoformat()
                         record.update(status="blocked", retry_after=state["blocked_until"])
                         summary["failures"].append({"commander_slug": slug, "error": str(error),
                                                    **({"source_stop": dict(stop)} if isinstance(stop, dict) else {})})

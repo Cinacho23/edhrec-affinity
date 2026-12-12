@@ -1401,24 +1401,25 @@ def current_build_discovery_slugs(directory: Path, reports: dict[str, dict[str, 
         if not isinstance(record, dict) or not isinstance(collection, dict):
             continue
         dataset = collection.get("dataset_sha256")
-        if (isinstance(dataset, str) and dataset and record.get("restored_report_dataset_sha256") == dataset
-                and collection.get("analysis_dataset_sha256") == dataset and collection.get("complete") is True
-                and collection.get("target_mode") == "all" and collection.get("analysis_current") is True):
+        if (not isinstance(dataset, str) or not dataset.strip() or collection.get("analysis_dataset_sha256") != dataset
+                or collection.get("complete") is not True or collection.get("target_mode") != "all"
+                or collection.get("analysis_current") is not True):
+            continue
+        if record.get("restored_report_dataset_sha256") == dataset:
             eligible.add(slug)
             continue
+        published = record.get("published_collection")
+        held = isinstance(published, dict) and published.get("dataset_sha256") == dataset
         try:
-            collected_at = datetime.fromisoformat(record["last_collection_at"].replace("Z", "+00:00"))
+            collected = published["collected_at"] if held else record["last_collection_at"]
+            collected_at = datetime.fromisoformat(collected.replace("Z", "+00:00"))
             if collected_at.tzinfo is None or collected_at < cutoff:
                 continue
         except (KeyError, ValueError, TypeError, AttributeError):
             continue
         version = record.get("analysis_version")
         if (isinstance(version, str) and version.strip()
-                and collection.get("complete") is True and collection.get("target_mode") == "all"
-                and collection.get("analysis_current") is True
-                and isinstance(dataset, str) and dataset.strip()
-                and ("collection_dataset_sha256" not in record or record["collection_dataset_sha256"] == dataset)
-                and collection.get("analysis_dataset_sha256") == dataset):
+                and (held or record.get("collection_dataset_sha256", dataset) == dataset)):
             eligible.add(slug)
     return eligible
 

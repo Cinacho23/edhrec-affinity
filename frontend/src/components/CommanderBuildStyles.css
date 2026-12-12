@@ -24,7 +24,7 @@
 .build-source-status { margin: .85rem 0; padding: .85rem 1rem; border: 1px solid var(--border-soft); border-radius: var(--radius-sm); font-size: .86rem; }
 .build-source-status p { margin-bottom: .45rem; }
 .build-source-status p:last-child { margin-bottom: 0; }
-.build-source-status__age--mixed, .build-source-status__age--stale { color: var(--warning); }
+.build-source-status__age--stale { color: var(--warning); }
 .build-package-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 390px), 1fr)); gap: 1rem; margin: 1rem 0; }
 .build-package { min-width: 0; padding: 1rem; border: 1px solid var(--border-soft); border-radius: var(--radius-sm); background: rgb(11 13 18 / .35); }
 .build-package__header { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; }

@@ -290,7 +290,7 @@ jobs:
                 --max-runtime-seconds "${runtime}" --worker-grace-seconds 120
                 --pipeline --workers "${workers}" --preview-workers "${preview_workers}" --analysis-workers "${analysis_workers}"
                 --requests-per-second "${REQUESTS_PER_SECOND}"
-                --source-max-age-hours 72 --refresh-after-days 3
+                --source-max-age-hours 72
                 --freshness-target-hours 96 --prune-completed-cache)
           if [[ -n "${DATASET_DATE:-}" ]]; then
             args+=(--upstream-snapshot-date "${DATASET_DATE}")

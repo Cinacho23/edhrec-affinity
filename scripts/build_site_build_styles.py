@@ -325,6 +325,8 @@ def run_batch(args: argparse.Namespace, *, runner: Callable | None = None, monot
 
 
 def parser() -> argparse.ArgumentParser:
+    from edhrec_affinity.build_styles.pipeline import DECK_DATA_REFRESH_DAYS
+
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--commander-index", type=Path, default=Path("frontend/public/data/latest/commanders/index.json"))
     cli.add_argument("--output-dir", type=Path, default=Path("data/processed/build-styles-current/build-styles"))
@@ -365,7 +367,7 @@ def parser() -> argparse.ArgumentParser:
     cli.add_argument("--preview-workers", type=int, default=16, help="Concurrent preview downloads per commander")
     cli.add_argument("--analysis-workers", type=int, default=2, help="Independent CPU model processes")
     cli.add_argument("--requests-per-second", type=float, default=1,
-                     help="Shared EDHREC budget per collector; hard maximum 1 request/second, including saved rates")
+                     help="Shared EDHREC budget for this collector before any learned reduction")
     cli.add_argument("--source-max-age-hours", type=float, default=72)
     cli.add_argument("--index-max-age-hours", type=float, default=24)
     cli.add_argument("--target-completion-hours", type=float,
@@ -376,8 +378,8 @@ def parser() -> argparse.ArgumentParser:
     cli.add_argument("--min-free-disk-gb", type=float, default=2)
     cli.add_argument("--card-metadata-cache", type=Path, default=Path("data/raw/build-style-card-metadata.json"))
     cli.add_argument("--refresh", action="store_true", help="Include commanders already having a fitted report")
-    cli.add_argument("--refresh-after-days", type=int, default=90,
-                     help="After unsampled commanders, refresh samples this many days old (default 90)")
+    cli.add_argument("--refresh-after-days", type=int, default=DECK_DATA_REFRESH_DAYS,
+                     help="Queue a completed sample for refresh after this many days of source age (default 60)")
     cli.add_argument("--dry-run", action="store_true", help="Print selection and upper request bounds without collecting")
     return cli
 
@@ -406,6 +408,10 @@ def main() -> int:
                 and (not math.isfinite(args.target_completion_hours) or args.target_completion_hours <= 0))
             or not math.isfinite(args.min_free_disk_gb) or args.min_free_disk_gb < 0):
         cli.error("Invalid worker count, source request ceiling, freshness window, or free-disk minimum")
+    if args.pipeline:
+        from edhrec_affinity.build_styles.sources import edhrec_worker_rate
+
+        args.requests_per_second = edhrec_worker_rate(args.requests_per_second, 1)
     try:
         if datetime.strptime(args.snapshot_date, "%Y-%m-%d").date().isoformat() != args.snapshot_date:
             raise ValueError("Snapshot date must be YYYY-MM-DD")

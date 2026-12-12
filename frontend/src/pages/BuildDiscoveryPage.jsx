@@ -178,7 +178,7 @@ export default function BuildDiscoveryPage() {
       <h2>Current collector reports</h2>
       <p>Only commanders with at least {formatNumber(minimumDecks)} total EDHREC decks are analyzed. This threshold uses the commander’s total deck population, rather than the number already collected or kept for analysis.</p>
       <p>These reports use decklists collected since the fresh start. The list grows as eligible commanders finish collection and analysis. The package count adapts to the evidence, and a package can suggest one or several themes.</p>
-      <p>Source-check age shows when a report needs a refresh. Reports with older checks stay in the catalog.</p>
+      <p>Reports stay in the catalog as they age. The collector queues a refresh when deck data reaches 60 days without source verification.</p>
       <p>A package describes a recurring card pattern across decks; the generated deck under it is one 100-card example of that pattern. Changing the package count fits a different model.</p>
       <p>Tag percentages use the commander’s total EDHREC decks. Main and supporting tiers describe reported tag prevalence with minimum sample sizes, rather than model confidence or the share of package members. Tags can overlap, so percentages need not sum to 100%.</p>
       {!state.loading && !state.error ? <>
@@ -187,7 +187,7 @@ export default function BuildDiscoveryPage() {
           : `${formatNumber(state.commanders.length)} of ${formatNumber(totalCatalog)} eligible commanders have current collector reports`}</strong>
         {pending !== null ? <p className="build-discovery-coverage__pending">{formatNumber(pending)} eligible {pending === 1 ? "commander awaits" : "commanders await"} a current collector report. Completed collections stay listed when there is insufficient data to fit packages.</p> : null}
         {Number.isSafeInteger(awaitingWithPreviews) && awaitingWithPreviews > 0 ? <p className="build-discovery-coverage__pending">{formatNumber(awaitingWithPreviews)} {awaitingWithPreviews === 1 ? "of those commanders already has" : "of those commanders already have"} deck previews saved for analysis.</p> : null}
-        <p className="build-discovery-coverage__freshness">{formatNumber(freshnessCounts.targetMet)}{totalCatalog !== null ? ` of ${formatNumber(totalCatalog)}` : ""} commanders have full index coverage with recent source checks. {formatNumber(freshnessCounts.unknown)} shown reports have unknown source age; {formatNumber(freshnessCounts.mixed + freshnessCounts.stale)} contain source checks needing refresh.</p>
+        <p className="build-discovery-coverage__freshness">{formatNumber(freshnessCounts.targetMet)}{totalCatalog !== null ? ` of ${formatNumber(totalCatalog)}` : ""} commanders have full index coverage with recent source checks. {formatNumber(freshnessCounts.unknown)} shown reports have unknown source age. {formatNumber(freshnessCounts.mixed + freshnessCounts.stale)} contain older or incomplete checks.</p>
       </> : null}
     </div>
 
@@ -265,7 +265,7 @@ export default function BuildDiscoveryPage() {
           </label>
           <label htmlFor="build-discovery-freshness">Source checks
             <select id="build-discovery-freshness" aria-label="Source checks" value={filters.freshness} onChange={(event) => updateFilter("freshness", event.target.value)}>
-              <option value="all">Any source age</option><option value="fresh">Recently checked</option><option value="needs_refresh">Need refresh or incomplete dates</option><option value="unknown">Source age unknown</option>
+              <option value="all">Any source age</option><option value="fresh">Recently checked</option><option value="needs_refresh">Older or incomplete checks</option><option value="unknown">Source age unknown</option>
             </select>
           </label>
         </div>
@@ -301,6 +301,7 @@ export default function BuildDiscoveryPage() {
         <div className="build-discovery-card__sources">
           <span>{formatNumber(commander.total_edhrec_decks)} total EDHREC decks</span>
           <strong>{progress.targetMet ? "Full index checked recently" : progress.label}</strong>
+          {progress.deckDataStale ? <strong className="build-discovery-card__stale">Deck data is stale · refresh due</strong> : null}
           {!progress.analysisCurrent ? <span>Analysis awaiting the current deck collection</span> : null}
           {progress.known ? <span>{formatNumber(progress.attempted)} / {formatNumber(progress.frame)} previews attempted</span> : null}
           {progress.unavailable > 0 ? <span>{formatNumber(progress.unavailable)} previews unavailable or unreadable</span> : null}

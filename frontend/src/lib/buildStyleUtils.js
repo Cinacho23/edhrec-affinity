@@ -109,6 +109,7 @@ const LOCAL_POWER_ESTIMATE_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
 const BUILD_EVIDENCE_FUTURE_TOLERANCE_MS = 5 * 60 * 1000;
 
 const BUILD_SOURCE_TARGET_HOURS = 96;
+const DECK_DATA_STALE_MS = 60 * 24 * 60 * 60 * 1000;
 
 export function hasBuildStylePopulation(report, minimum = 200) {
   return Number.isSafeInteger(minimum) && minimum >= 200 && Number.isSafeInteger(report?.total_edhrec_decks)
@@ -161,13 +162,13 @@ export function getBuildSourceFreshness(collection, now = Date.now()) {
   if (!Number.isFinite(now) || !countsKnown || !observed || !dated || !Number.isFinite(oldest)
       || !Number.isFinite(newest) || oldest > newest) return result;
   if (now - newest >= targetAge && undated === 0) {
-    return { ...result, status: "stale", label: versionsVerified ? "Collected verification checks need refresh" : "Collected sources need refresh" };
+    return { ...result, status: "stale", label: "Source checks are at least four days old" };
   }
   if (now - oldest >= targetAge || undated > 0) {
     return { ...result, status: "mixed", label: versionsVerified ? "Mixed or incomplete verification ages" : "Mixed or incomplete source ages" };
   }
   if (stale > 0) {
-    return { ...result, status: "mixed", label: versionsVerified ? "Collected deck versions need verification" : "Collected sources need a refresh" };
+    return { ...result, status: "mixed", label: "Some source checks were incomplete" };
   }
   return { ...result, status: "fresh", label: versionsVerified ? "Collected deck versions verified recently" : "Collected sources checked recently" };
 }
@@ -179,13 +180,16 @@ export function getBuildCollectionProgress(collection, now = Date.now()) {
   const complete = known && collection?.target_mode === "all" && collection.complete === true && attempted >= frame;
   const freshness = getBuildSourceFreshness(collection, now);
   const indexAt = observedTimestamp(collection?.freshness?.index_source_at, now);
+  const versionCheckAt = observedTimestamp(collection?.freshness?.oldest_verified_at, now);
+  const verifiedAt = Number.isFinite(versionCheckAt) ? versionCheckAt : observedTimestamp(freshness.oldestSourceAt, now);
+  const deckDataStale = [indexAt, verifiedAt].some((at) => now - at >= DECK_DATA_STALE_MS);
   const indexFresh = Number.isFinite(indexAt) && now - indexAt < freshness.targetHours * 60 * 60 * 1000
     && collection?.freshness?.index_stale === false;
   const analysisCurrent = collection?.analysis_current !== false;
   const unavailable = Number.isInteger(collection?.unavailable_previews) && collection.unavailable_previews >= 0
     ? collection.unavailable_previews : null;
   return {
-    known, frame, attempted, complete, indexFresh, analysisCurrent, unavailable,
+    known, frame, attempted, complete, indexFresh, analysisCurrent, unavailable, deckDataStale,
     indexSourceAt: Number.isFinite(indexAt) ? collection.freshness.index_source_at : null,
     targetMet: complete && freshness.status === "fresh" && indexFresh && analysisCurrent && unavailable === 0,
     label: complete ? "Full index checked" : known && attempted === frame && collection?.target_mode === "all"

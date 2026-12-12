@@ -448,68 +448,30 @@ Only the coordinator updates shared queue state and publishes finished reports.
 The existing `--workers 1` option retains sequential queue behavior for local
 experiments; `--workers 2` enables opposite-end ownership.
 
-All source threads within one collector VM share one request budget with a hard
-ceiling of 1.5 EDHREC request starts per second. The CLI default is one; browser
-collection workflows use `BUILD_STYLE_BROWSER_REQUESTS_PER_SECOND`
-or **1.5 requests/second**. The initial 0.1 budget was raised to one after the
-[November 13 one-runner test](https://github.com/Cinacho23/edhrec-affinity/actions/runs/43516237383)
-retrieved 419 distinct previews across five rate stages, including 240 at one
-request/second over four minutes, without a throttle or challenge. The user
-approved applying that budget to all workers. On November 14 the owner then
-explicitly approved 1.5 after a separate bounded test passed every 0.1 increment
-through 1.8 and stopped on a `/rate-limit` redirect during 1.9. These short
-stages do not establish a permanent quota or sustainable sixteen-runner rate;
-earlier requests can contribute to a rolling allowance. See the
-[recorded test](browser_rate_test_2026-11-14.md). Older higher CLI values and saved learned rates are
-clamped to that ceiling. Lower configured or learned rates remain in effect.
-Successes cannot ramp above the ceiling. It is not multiplied by either
-commander or preview thread counts within the VM.
+Production EDHREC collection starts with a **one-request-per-second total
+budget**. Each distributed runner receives an equal share from the immutable
+plan and applies any lower configured or learned per-runner ceiling. With two
+VMs, each starts at no more than 0.5 requests per second. The individual VM's
+commander and preview workers share that limiter. Additional runners share the
+same total budget. Earlier [browser rate tests](browser_rate_test_2026-11-14.md)
+measured short, single-runner stages under a previous configuration.
 
-An HTTP302 temporarily lowers that VM's shared ceiling to **one request/second
-for the rest of the job**, without raising an already lower ceiling. A confirmed
-HTTPS `edhrec.com/rate-limit` destination permits one retry of the original URL
-after at least 60 seconds, honoring a longer `Retry-After`. The cooldown happens
-before opening a browser page. Responses already in flight share this first
-incident; a later rate-limit redirect at the reduced rate becomes a saved timed
-pause. The redirect destination is never intentionally requested as a fallback.
-Unknown redirects and access challenges still stop collection for review.
-The temporary cap does not change the persistent learned rate: the next job
-returns to 1.5 unless a lower configured or learned rate applies. Older 302
-receipts without a destination remain access holds pending explicit review.
+An HTTP 429 stops the batch and persists a ceiling 25% below the rate at the
+response. A confirmed HTTP 302 to the HTTPS EDHREC `/rate-limit` route also
+persists a lower ceiling. It reduces the observed rate by at least 25% and
+honors a 60-second minimum delay or a longer `Retry-After` before the existing
+single retry of the original URL. In-flight responses share the first
+reduction. A later confirmed throttle pauses the batch, and access challenges,
+HTTP 401/403 and unexpected redirects require the existing access review. A
+new job starts within the lower saved ceiling. Network errors reduce the
+in-job rate and delay the next request. Source stop evidence survives a
+restart, including a restart with fewer workers.
 
-`BUILD_STYLE_EDHREC_RATE_APPROVAL=webkit-1.5rps-2026-11-14` promotes the saved
-configured 0.1 or 1.0 budget to 1.5 once, with the original controls and test evidence
-retained in an audit record. Access stops, active cooldowns, malformed controls,
-and any throttle recorded since the WebKit migration prevent promotion. New
-429 reductions persist across future batches and cannot be reset by this same
-approval. Already-running jobs keep their original budget until they finish.
-This is a per-collector ceiling, not a cross-machine limiter or proof that
-EDHREC permits 1.5 requests/second from each IP. Sixteen collector VMs could
-generate 24 requests/second in aggregate. The November 11 diagnostic
-received an explicit rate-ban response from the preview route directing us to
-one request/second and to contact EDHREC with collector IPs. Its scope is not
-established. Saved access holds require an explicit access review before
-collection resumes; changing transports does not release them. IP rotation is
-not used to resume through a denial.
-
-The production pool stays at **16 source VMs**. Two queue workers inside each
-VM share its single limiter, so 32 queue workers do not multiply the 24-RPS
-combined ceiling. Separate jobs handle power validation, publication and
-coordination. GitHub Free permits 20 concurrent standard hosted jobs
-([GitHub limits](https://docs.github.com/en/actions/reference/limits)); sixteen
-source VMs leave four slots for this supporting work and occasional diagnostics.
-This is an operational choice, not the maximum available on every GitHub plan.
-More VMs would also increase aggregate source load and checkpoint transfers;
-the approved rate change does not increase their count.
-
-An HTTP 429 stops the batch immediately and records an operating ceiling 25%
-below the rate at that response. Later jobs start and ramp within the learned
-ceiling. Further throttling lowers it again; concurrent responses to the same
-block do not compound the reduction. Network errors reduce the current rate,
-while 401/403 stop collection without inferring a rate. Server Retry-After and
-the existing minimum cooldown remain enforced across jobs. The repository owner
-confirmed permission for automated EDHREC collection on October 21, 2026. No
-alternate route is used to evade access restrictions.
+The November 11 diagnostic received an explicit rate-ban response from the
+preview route directing us to one request per second and to contact EDHREC
+with collector IPs. The repository owner confirmed permission for automated
+EDHREC collection on October 21, 2026. Changing the worker count or the request
+budget leaves access restrictions in effect until the bounded review succeeds.
 
 Source collection runners explicitly select standard headless Playwright
 WebKit with `BUILD_STYLE_EDHREC_TRANSPORT=webkit`. They install the `collector`
@@ -556,7 +518,7 @@ access block.
 
 Collection has no fixed completion deadline by default. Build Discovery and capacity summaries distinguish the configured ceiling, learned operating ceiling, completed HTTP requests, remaining work, fastest request-only collection time, measured projection, pending analysis and unavailable previews. The fastest estimate assumes the learned rate can be sustained and includes known cooldown time; latency, retries, model fitting and runner gaps can extend it. Until a source rate has been learned, the configured ceiling supplies only a provisional lower bound. Neither the first throttled response nor that provisional bound establishes an exact permanent source limit. A later weekly snapshot date starts a new collection cycle without resetting learned rates or source ages.
 
-Source freshness remains independent of completion estimates. `--freshness-target-hours` controls the age used to classify verification checks; it does not create a completion deadline. Existing deck lists, report dates, source ages, retries, learned limits and cooldowns survive collector restarts. Older source checks receive a refresh label and completed reports stay visible. Build Discovery also counts eligible commanders with parsed previews saved while they await a complete report.
+Source freshness remains independent of completion estimates. `--freshness-target-hours` controls the age used to classify verification checks; it does not create a completion deadline. Existing deck lists, report dates, source ages, retries, learned limits and cooldowns survive collector restarts. The four-day source-check indicator describes recent verification. After 60 days since the oldest relevant deck or index check, the website warns that the deck data is stale and the rolling queue makes the commander eligible for a routine refresh after unfinished collection. The last completed report and its saved decks remain available through partial refreshes. The report only gains a newer verification date when the source checks support it. Build Discovery also counts eligible commanders with parsed previews saved while they await a complete report.
 
 The per-run 30-minute budget limits both collection and submission of new model work. Already running models have a 120-second grace period; unfinished CPU processes are then stopped and their saved inputs remain `analysis_pending`. Subsequent runs prioritize those inputs without downloading their decks again. EDHREC and Scryfall request streams stop starting new requests at the same deadline. A run-budget pause is not a source rate limit or a failed deck, and does not create a retry cooldown. Completed results remain publishable even when other analyses are deferred.
 
@@ -605,7 +567,7 @@ Run the rolling full collector under the existing source-access permission:
   --workers 2 --preview-workers 16 --analysis-workers 2 \
   --requests-per-second 1 --sample-decks all \
   --min-total-decks 200 --source-max-age-hours 72 \
-  --index-max-age-hours 24 --refresh-after-days 3 \
+  --index-max-age-hours 24 --refresh-after-days 60 \
   --max-runtime-seconds 1800 --prune-completed-cache
 ```
 

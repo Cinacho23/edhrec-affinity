@@ -27,6 +27,7 @@ from edhrec_affinity.tag_scraper import DEFAULT_USER_AGENT
 
 
 EDHREC_MAX_REQUESTS_PER_SECOND = 1.5
+EDHREC_POOL_MAX_REQUESTS_PER_SECOND = 1.0
 
 
 def edhrec_request_rate(value):
@@ -34,6 +35,13 @@ def edhrec_request_rate(value):
     if isinstance(value, bool) or not isinstance(value, (float, int)) or not math.isfinite(value) or value <= 0:
         raise ValueError("EDHREC request rate must be finite and positive")
     return min(value, EDHREC_MAX_REQUESTS_PER_SECOND)
+
+
+def edhrec_worker_rate(value, runners: int) -> float:
+    """Keep the source allowance fixed when a larger pool divides the work."""
+    if type(runners) is not int or runners < 1:
+        raise ValueError("An EDHREC worker pool must have at least one runner")
+    return min(edhrec_request_rate(value), EDHREC_POOL_MAX_REQUESTS_PER_SECOND / runners)
 
 
 def card_key(name: str) -> str:
@@ -510,6 +518,7 @@ class RequestLimiter:
         self._retry_after_until = 0.0
         self._throttles = 0
         self._last_throttle: dict | None = None
+        self._redirect_throttle: dict | None = None
         self._job_minimum_delay = 0.0
         self._job_redirect_at: float | None = None
         self._redirect_pause_until = 0.0
@@ -534,6 +543,7 @@ class RequestLimiter:
                 stop, block_kind = deepcopy(self._source_stop), self._block_kind
                 job_delay, redirect_until = self._job_minimum_delay, self._redirect_pause_until
                 redirect_events = deepcopy(self._redirect_events)
+                learning = self._learning_state()
             elapsed = max(0.0, self.monotonic() - self._started_at) if self._started_at is not None else 0.0
             return {
                 "requests_started": self._requests_started, "successful_responses": self._successful_responses,
@@ -541,15 +551,15 @@ class RequestLimiter:
                 "cooldowns": self._deferrals + sum(event["will_retry"] for event in redirect_events),
                 "maximum_requests_per_second": 1 / max(self.minimum_delay, job_delay),
                 "configured_maximum_requests_per_second": self.configured_maximum_rate,
-                "learned_maximum_requests_per_second": self.learned_rate,
+                "learned_maximum_requests_per_second": learning["learned_rate"],
                 "current_requests_per_second": 1 / max(self.delay, job_delay),
                 "observed_requests_per_second": max(0, self._requests_started - 1) / elapsed if elapsed else 0.0,
                 "retry_after_seconds": max(0.0, max(self._retry_after_until, redirect_until) - self.monotonic()),
                 "elapsed_seconds": elapsed, "blocked": self.blocked,
                 "started_at": self._source_started_at, "completed_at": self._source_completed_at,
                 "block_kind": block_kind, "source_stop": stop,
-                "throttles": self._throttles,
-                "last_throttle": dict(self._last_throttle) if self._last_throttle else None,
+                "throttles": learning["throttles"],
+                "last_throttle": learning["last_throttle"],
                 "job_rate_limit": 1 / job_delay if job_delay else None,
                 "redirect_rate_events": redirect_events,
             }
@@ -557,9 +567,16 @@ class RequestLimiter:
     @property
     def learning_state(self) -> dict:
         """The learned ceiling can be carried into the next collection job."""
-        with self._lock:
-            return {"learned_rate": self.learned_rate, "throttles": self._throttles,
-                    "last_throttle": dict(self._last_throttle) if self._last_throttle else None}
+        with self._lock, self._block_lock:
+            return self._learning_state()
+
+    def _learning_state(self) -> dict:
+        last = self._last_throttle or self._redirect_throttle
+        learned = self.learned_rate
+        if self._redirect_throttle:
+            learned = min(learned or self.configured_maximum_rate, self._redirect_throttle["rate_after"])
+        return {"learned_rate": learned, "throttles": int(last is not None),
+                "last_throttle": dict(last) if last is not None else None}
 
     def wait(self, *, _interrupt_redirect_pause=False) -> None:
         # Holding the lock while waiting prevents newly arriving workers from
@@ -617,18 +634,22 @@ class RequestLimiter:
                 self.sleep(delay)
 
     def record_redirect(self, details: dict, *, request_started: float | None, recover: bool) -> bool:
-        """Cap this job at 1 RPS; permit only the first in-flight incident to recover.
+        """Reduce the budget at a confirmed throttle and honor the source wait.
 
         The callback must not wait for the pacing lock: another thread can be
         sleeping there. Its next admission sees both this cap and the pause.
-        This does not change the persistent learned_rate or release any hold.
+        Concurrent responses belong to one incident and share its reduction.
         """
         with self._block_lock:
             before = 1 / max(self.delay, self._job_minimum_delay)
             same_incident = (self._job_redirect_at is None or request_started is not None
                              and request_started <= self._job_redirect_at)
             retry = recover and same_incident and not self.blocked
-            self._job_minimum_delay = max(self._job_minimum_delay, 1.0)
+            if recover and self._redirect_throttle is None and not self.blocked:
+                after = min(1.0, max(before * .75, min(before, sys.float_info.min)))
+                self._job_minimum_delay = max(self._job_minimum_delay, 1 / after)
+                self._redirect_throttle = {"at": details.get("observed_at") or datetime.now(timezone.utc).isoformat(),
+                                           "rate_before": before, "rate_after": after}
             if self._job_redirect_at is None:
                 self._job_redirect_at = self.monotonic()
             pause = max(60.0, details.get("retry_after_seconds") or 0.0) if retry else 0.0

@@ -204,7 +204,7 @@ def test_opposite_worker_claims_resume_saved_partial_decks_after_a_run_budget(tm
 
 def test_bottom_worker_uses_the_unfinished_priority_phase_before_completed_refreshes(tmp_path):
     args = options(tmp_path, workers=2, analysis_workers=2)
-    old = NOW - timedelta(days=2)
+    old = NOW - timedelta(days=args.refresh_after_days)
     atomic_json(args.output_dir / "_collection/state.json", {"schema_version": 1, "commanders": {
         "z-refresh": {"status": "fitted", "coverage_complete": True, "frame_decks": 200,
                       "tag_label_policy": tag_label_policy(), "model_policy": model_policy(args),
@@ -331,7 +331,7 @@ def test_two_large_frames_do_not_monopolize_a_small_queued_commander(tmp_path):
 
 def test_completed_report_refresh_waits_for_the_unfinished_backlog(tmp_path):
     args = options(tmp_path, max_runtime_seconds=4, max_preview_seconds=1)
-    old = NOW - timedelta(days=2)
+    old = NOW - timedelta(days=args.refresh_after_days)
     atomic_json(args.output_dir / "_collection/state.json", {"schema_version": 1, "commanders": {
         "a-refresh": {"status": "fitted", "coverage_complete": True, "frame_decks": 200,
                       "tag_label_policy": tag_label_policy(),
@@ -345,6 +345,28 @@ def test_completed_report_refresh_waits_for_the_unfinished_backlog(tmp_path):
     assert result["completed"] == []
     assert result["deferred_analyses"] == ["new"]
     assert "a-refresh" not in calls
+
+
+def test_sixty_day_refresh_keeps_the_last_complete_report_until_a_new_fit(tmp_path):
+    args = options(tmp_path, refresh_after_days=60)
+    report_path = args.output_dir / "a.json"
+    execute(args, rows("a"), lambda *_args, **_kwargs: evidence("a", dataset="published"), saved_analyzer([]))
+    original = report_path.read_bytes()
+    before_due = NOW + timedelta(days=60) - timedelta(seconds=1)
+    assert execute(args, rows("a"), lambda *_args, **_kwargs: pytest.fail("Too soon for a refresh"),
+                   saved_analyzer([]), checked=before_due)["selected"] == []
+    due = NOW + timedelta(days=60)
+    partial = execute(args, rows("a"), lambda *_args, **_kwargs: evidence("a", complete=False, loaded=1,
+                      new_attempts=0, dataset="partial", checked=due), saved_analyzer([]), checked=due)
+    assert partial["selected"] == ["a"] and partial["completed"] == []
+    record = checkpoint(args)["commanders"]["a"]
+    assert record["collection_dataset_sha256"] == "partial"
+    assert record["published_collection"] == {"dataset_sha256": "published", "collected_at": NOW.isoformat()}
+    assert report_path.read_bytes() == original
+    retry = due + timedelta(hours=1)
+    assert execute(args, rows("a"), lambda *_args, **_kwargs: evidence("a", dataset="refreshed", checked=retry),
+                   saved_analyzer([]), checked=retry)["completed"] == ["a"]
+    assert checkpoint(args)["commanders"]["a"]["published_collection"]["dataset_sha256"] == "refreshed"
 
 
 @pytest.mark.parametrize("workers", [1, 2])
@@ -1064,30 +1086,30 @@ def test_shared_access_block_stops_new_collection_and_automatic_continuation(tmp
     assert second["blocked"] is True
 
 
-def test_redirect_fallback_is_job_only_and_next_batch_keeps_configured_rate(tmp_path):
-    args = options(tmp_path, requests_per_second=1.5, max_runtime_seconds=600)
+def test_confirmed_rate_redirect_persists_a_lower_ceiling_for_the_next_batch(tmp_path):
+    args = options(tmp_path, requests_per_second=.5, max_runtime_seconds=600)
     atomic_json(args.output_dir / "_collection/state.json", {"schema_version": 1,
-        "commanders": {}, "source_rate": {"learned_rate": 1.5, "throttles": 0}})
+        "commanders": {}, "source_rate": {"learned_rate": .5, "throttles": 0}})
 
     def fallback(settings, **dependencies):
         limiter = dependencies["limiter"]
-        assert limiter.stats["maximum_requests_per_second"] == 1.5
+        assert limiter.stats["maximum_requests_per_second"] == .5
         assert limiter.record_redirect({"provider": "edhrec", "status_code": 302,
             "reason": "rate_limit", "rate_limit_redirect": True,
             "redirect_target": "https://edhrec.com/rate-limit"},
             request_started=limiter.monotonic(), recover=True)
-        assert limiter.stats["maximum_requests_per_second"] == 1
+        assert limiter.stats["maximum_requests_per_second"] == .375
         return evidence(settings.commander)
 
     first = execute(args, rows("a"), fallback, saved_analyzer([]))
     assert first["completed"] == ["a"]
-    assert first["measured_request_rate"]["maximum_requests_per_second"] == 1
-    assert checkpoint(args)["source_rate"]["learned_rate"] == 1.5
-    assert checkpoint(args)["source_rate"]["throttles"] == 0
+    assert first["measured_request_rate"]["maximum_requests_per_second"] == .375
+    assert checkpoint(args)["source_rate"]["learned_rate"] == .375
+    assert checkpoint(args)["source_rate"]["throttles"] == 1
 
     def resumed(settings, **dependencies):
         limiter = dependencies["limiter"]
-        assert limiter.stats["maximum_requests_per_second"] == 1.5
+        assert limiter.stats["maximum_requests_per_second"] == .375
         assert limiter.stats["redirect_rate_events"] == []
         return evidence(settings.commander)
 

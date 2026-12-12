@@ -715,7 +715,7 @@ def test_completion_reuses_production_freshness_and_model_policy_queue(tmp_path)
             "verified_at": fresh.isoformat(), "model_policy": policy["model_policy"],
             "tag_label_policy": policy["tag_label_policy"]}
     assert core.production_queue_plan(state, rows, published, tmp_path / "fresh")["remaining_in_batch"] == 0
-    state["commanders"]["a-large"]["verified_at"] = (fresh - timedelta(hours=23)).isoformat()
+    state["commanders"]["a-large"]["verified_at"] = (fresh - timedelta(days=60)).isoformat()
     state["commanders"]["b-medium"]["model_policy"] = {"version": 0, "max_components": 8}
     inputs = tmp_path / "plan"
     manifest = core.plan(base, index, inputs, 2, "run-123")

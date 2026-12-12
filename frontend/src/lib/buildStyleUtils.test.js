@@ -431,6 +431,22 @@ test("full-index freshness requires coverage plus current deck and index checks"
     oldest_source_at: null, newest_source_at: null }), frame_decks: 0, previews_attempted: 0 }, now).targetMet, true);
 });
 
+test("the stale deck warning starts at 60 days and clears with source revalidation", () => {
+  const limit = 60 * 24 * 60 * 60 * 1000;
+  const downloaded = "2026-10-20T12:00:00Z";
+  const now = Date.parse(downloaded) + limit;
+  const old = sourceCollection({ oldest_source_at: downloaded, index_source_at: downloaded });
+  assert.equal(getBuildCollectionProgress(old, now - 1).deckDataStale, false);
+  assert.equal(getBuildCollectionProgress(old, now).deckDataStale, true);
+  const newCheck = new Date(now).toISOString();
+  const revalidated = sourceCollection({ oldest_source_at: downloaded, basis: "current_index_versions",
+    oldest_verified_at: newCheck, newest_verified_at: newCheck, index_source_at: newCheck });
+  assert.equal(getBuildCollectionProgress(revalidated, now).deckDataStale, false);
+  assert.equal(getBuildCollectionProgress({ ...revalidated, freshness: { ...revalidated.freshness,
+    index_source_at: downloaded } }, now).deckDataStale, true);
+  assert.equal(getBuildCollectionProgress({ generated_at: downloaded }, now).deckDataStale, false);
+});
+
 test("undated, changed and invalid preview checks cannot claim verified freshness", () => {
   const now = Date.parse("2026-10-21T12:00:00Z");
   const undated = sourceCollection({ dated_previews: 97, undated_previews: 1, stale_previews: 1 });
