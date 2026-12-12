@@ -38,6 +38,7 @@ export function getBuildCollectorStatus(progress, now = Date.now()) {
   const operatingRate = learned ? positive(control?.effective_requests_per_second)
     ?? positive(capacity.effective_requests_per_second) ?? learnedRate : null;
   const configuredRate = positive(capacity.configured_requests_per_second);
+  const configuredRatePerRunner = machines && configuredRate !== null ? configuredRate / machines : null;
   const observedRate = positive(capacity.observed_requests_per_second);
   const remaining = Number.isSafeInteger(capacity.remaining_requests) && capacity.remaining_requests >= 0
     ? capacity.remaining_requests : null;
@@ -68,7 +69,7 @@ export function getBuildCollectorStatus(progress, now = Date.now()) {
     label: accessRestricted ? "Collector paused for source access review"
       : complete ? "Last published collection complete" : paused && Number.isFinite(cooldownAt) && cooldownAt > now
       ? "Last published batch: source cooldown" : paused ? "Last published batch stopped" : "Last published batch",
-    learned, operatingRate, configuredRate, observedRate, remaining, machines, blockedMachines,
+    learned, operatingRate, configuredRate, configuredRatePerRunner, observedRate, remaining, machines, blockedMachines,
     observedRateAt: Number.isFinite(observedTimestamp) && observedTimestamp <= now + FUTURE_TOLERANCE_MS ? observedAt : null,
     minimumSeconds: learned && !accessRestricted && !(blockedMachines > 0) && (remaining !== 0 || complete) ? nonnegative(capacity.estimated_minimum_seconds) : null,
     projectedSeconds: canProject && (remaining !== 0 || complete) ? nonnegative(capacity.measured_projection_seconds) : null,

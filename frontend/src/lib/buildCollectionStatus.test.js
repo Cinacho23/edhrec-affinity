@@ -17,6 +17,7 @@ test("configured maximum remains distinct from a provisional learned operating r
   assert.equal(result.label, "Last published batch");
   assert.equal(result.operatingRate, 1.5);
   assert.equal(result.configuredRate, 40);
+  assert.equal(result.configuredRatePerRunner, null);
   assert.equal(result.minimumSeconds, 8000000);
   assert.equal(result.projectedSeconds, 9000000);
   const calibrating = progress();
@@ -30,18 +31,21 @@ test("configured maximum remains distinct from a provisional learned operating r
   assert.equal(result2.observedRate, 1.333);
 });
 
-test("distributed status uses the combined ceiling and reports independent machines", () => {
+test("distributed status separates the combined ceiling from each runner's configured share", () => {
   const source = progress();
   source.distributed = { runners: 16 };
-  source.capacity.effective_requests_per_second = 16 * 1.318359375;
-  source.rate_control = { learned_rate: 16 * 1.318359375,
-    effective_requests_per_second: 16 * 1.318359375, status: "independent_workers" };
+  source.capacity.configured_requests_per_second = 1;
+  source.capacity.effective_requests_per_second = 0.875;
+  source.rate_control = { learned_rate: 0.875, effective_requests_per_second: 0.875, status: "independent_workers" };
   const result = getBuildCollectorStatus(source, NOW);
   assert.equal(result.machines, 16);
-  assert.equal(result.operatingRate, 21.09375);
+  assert.equal(result.operatingRate, 0.875);
+  assert.equal(result.configuredRate, 1);
+  assert.equal(result.configuredRatePerRunner, 0.0625);
   source.distributed.blocked_workers = 1;
   const partial = getBuildCollectorStatus(source, NOW);
   assert.equal(partial.blockedMachines, 1);
+  assert.equal(partial.configuredRatePerRunner, 0.0625);
   assert.equal(partial.minimumSeconds, null);
   assert.equal(partial.projectedSeconds, null);
   assert.equal(partial.projectedFinishAt, null);
