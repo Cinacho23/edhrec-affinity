@@ -471,7 +471,10 @@ def test_export_keeps_dated_reports_and_counts_saved_incomplete_eligible_command
     previews = styles / "_collection/previews"
     previews.mkdir(parents=True)
     for slug in ("complete", "partial", "under-200", "newly-ineligible"):
-        (previews / f"{slug}.json.gz").write_bytes(gzip.compress(b"{}"))
+        frame = [{"urlhash": str(i)} for i in range(300)]
+        cached = {"schema_version": 1, "commander_slug": slug, "frame": frame,
+                  "results": {row["urlhash"]: {"deck": {"cards": []}} for row in frame[:37]}}
+        (previews / f"{slug}.json.gz").write_bytes(gzip.compress(json.dumps(cached).encode()))
     write_json(styles / "_collection/state.json", {"schema_version": 1, "commanders": records,
         "block_reason": "access_restriction", "source_stop": {"endpoint": "private-source-url"},
         "progress": {"updated_at": "2026-12-11T11:00:00Z", "blocked": True, "capacity": {}}})
@@ -486,7 +489,7 @@ def test_export_keeps_dated_reports_and_counts_saved_incomplete_eligible_command
     assert index["collection_progress"]["awaiting_report_with_saved_previews"] == 1
     assert index["collection_progress"]["pending_collections"] == [{"commander_slug": "partial",
         "commander_name": "Y'shtola, Night's Blessed", "total_edhrec_decks": 305,
-        "previews_saved": 35, "frame_decks": 300, "analysis_pending": False}]
+        "previews_saved": 37, "previews_verified": 35, "frame_decks": 300, "analysis_pending": False}]
     assert "source_stop" not in index["collection_progress"]
 
 

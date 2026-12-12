@@ -56,7 +56,8 @@ function PendingCollections({ commanders }) {
     <ul>
       {visible.map((commander) => <li key={commander.commander_slug}>
         <Link to={`/commanders/${encodeURIComponent(commander.commander_slug)}`}>{commander.commander_name}</Link>
-        <span>{formatNumber(commander.previews_saved)}{commander.frame_decks !== null ? ` of ${formatNumber(commander.frame_decks)}` : ""} deck previews saved</span>
+        <span>{formatNumber(commander.previews_saved)}{Number.isSafeInteger(commander.frame_decks) ? ` of ${formatNumber(commander.frame_decks)}` : ""} deck previews saved
+          {Number.isSafeInteger(commander.previews_verified) ? ` · ${formatNumber(commander.previews_verified)} verified` : ""}</span>
         <span>{commander.analysis_pending ? "Analysis pending" : "Report pending"}</span>
       </li>)}
     </ul>

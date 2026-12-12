@@ -361,6 +361,7 @@ def test_sixty_day_refresh_keeps_the_last_complete_report_until_a_new_fit(tmp_pa
     assert partial["selected"] == ["a"] and partial["completed"] == []
     record = checkpoint(args)["commanders"]["a"]
     assert record["collection_dataset_sha256"] == "partial"
+    assert record["previews_loaded"] == 1
     assert record["published_collection"] == {"dataset_sha256": "published", "collected_at": NOW.isoformat()}
     assert report_path.read_bytes() == original
     retry = due + timedelta(hours=1)

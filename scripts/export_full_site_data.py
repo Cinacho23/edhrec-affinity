@@ -32,6 +32,7 @@ those values to null before writing.
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 import math
 import re
@@ -1308,6 +1309,20 @@ def index_build_style_reports(directory: Path) -> dict[str, dict[str, Any]]:
     return reports
 
 
+def saved_preview_counts(path: Path, slug: str) -> tuple[int, int | None]:
+    """Read the saved and indexed counts from checkpoints with no saved-count field."""
+    try:
+        with gzip.open(path, "rt", encoding="utf-8") as handle:
+            cache = json.load(handle, parse_constant=reject_nonfinite_constant)
+        if (cache.get("schema_version") != 1 or cache.get("commander_slug") != slug
+                or not isinstance(cache.get("frame"), list) or not isinstance(cache.get("results"), dict)):
+            return 0, None
+        saved = sum(isinstance(result, dict) and bool(result.get("deck")) for result in cache["results"].values())
+        return saved, len(cache["frame"])
+    except (OSError, EOFError, AttributeError, ValueError, TypeError):
+        return 0, None
+
+
 def read_build_collection_progress(directories: list[Path], *, pending_slugs: set[str] | None = None) -> dict[str, Any] | None:
     """Publish a compact checkpoint snapshot without exposing the collection state."""
     candidates = []
@@ -1350,14 +1365,23 @@ def read_build_collection_progress(directories: list[Path], *, pending_slugs: se
                     preview_dir = directory / "_collection/previews"
                     collecting = []
                     for slug in sorted(pending_slugs.intersection(records)):
+                        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
+                            continue
                         record = records[slug]
                         if not isinstance(record, dict) or record.get("status") == "ineligible":
                             continue
-                        saved = valid_deck_count(record.get("current_previews"))
-                        if not saved or not (preview_dir / f"{slug}.json.gz").is_file():
+                        preview = preview_dir / f"{slug}.json.gz"
+                        if not preview.is_file():
                             continue
                         frame = valid_deck_count(record.get("frame_decks"))
+                        saved = valid_deck_count(record.get("previews_loaded"))
+                        if saved is None:
+                            saved, frame = saved_preview_counts(preview, slug)
+                        if not saved:
+                            continue
+                        verified = valid_deck_count(record.get("current_previews"))
                         collecting.append({"commander_slug": slug, "previews_saved": saved,
+                            "previews_verified": verified if verified is not None and verified <= saved else None,
                             "frame_decks": frame if frame is not None and frame >= saved else None,
                             "analysis_pending": record.get("coverage_complete") is True})
                     public["pending_collections"] = collecting
