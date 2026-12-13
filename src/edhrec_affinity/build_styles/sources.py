@@ -27,7 +27,7 @@ from edhrec_affinity.tag_scraper import DEFAULT_USER_AGENT
 
 
 EDHREC_MAX_REQUESTS_PER_SECOND = 1.5
-EDHREC_POOL_MAX_REQUESTS_PER_SECOND = 1.0
+EDHREC_WORKER_MAX_REQUESTS_PER_SECOND = 1.0
 
 
 def edhrec_request_rate(value):
@@ -37,11 +37,9 @@ def edhrec_request_rate(value):
     return min(value, EDHREC_MAX_REQUESTS_PER_SECOND)
 
 
-def edhrec_worker_rate(value, runners: int) -> float:
-    """Keep the source allowance fixed when a larger pool divides the work."""
-    if type(runners) is not int or runners < 1:
-        raise ValueError("An EDHREC worker pool must have at least one runner")
-    return min(edhrec_request_rate(value), EDHREC_POOL_MAX_REQUESTS_PER_SECOND / runners)
+def edhrec_worker_rate(value) -> float:
+    """Cap the combined requests of all collection threads on one runner."""
+    return min(edhrec_request_rate(value), EDHREC_WORKER_MAX_REQUESTS_PER_SECOND)
 
 
 def card_key(name: str) -> str:

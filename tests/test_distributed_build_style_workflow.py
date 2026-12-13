@@ -98,14 +98,14 @@ def test_metadata_pacing_is_divided_across_source_vms_and_power_vm():
         assert "BUILD_STYLE_METADATA_REQUEST_DELAY_SECONDS: ${{ needs.plan.outputs.metadata_delay_seconds }}" in body
 
 
-def test_edhrec_source_workers_share_a_fixed_budget_in_production():
+def test_each_edhrec_source_runner_gets_its_own_production_budget():
     from edhrec_affinity.build_styles.sources import edhrec_worker_rate
 
-    for runners in (1, 2, 16):
-        assert runners * edhrec_worker_rate(40, runners) == 1
-        assert runners * edhrec_worker_rate(.02, runners) <= 1
+    assert edhrec_worker_rate(1.5) == 1
+    assert edhrec_worker_rate(.02) == .02
     _, plan = step("Get the current index and partition commander ownership")
-    assert 'edhrec_worker_rate(float(os.environ["REQUESTS_PER_SECOND"]), manifest["runners"])' in plan
+    assert '--requests-per-second "${REQUESTS_PER_SECOND}"' in plan
+    assert "manifest['request_rate']" in plan
     assert "REQUESTS_PER_SECOND: ${{ needs.plan.outputs.request_rate }}" in WORKFLOW.read_text()
 
 

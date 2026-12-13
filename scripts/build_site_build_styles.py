@@ -411,7 +411,7 @@ def main() -> int:
     if args.pipeline:
         from edhrec_affinity.build_styles.sources import edhrec_worker_rate
 
-        args.requests_per_second = edhrec_worker_rate(args.requests_per_second, 1)
+        args.requests_per_second = edhrec_worker_rate(args.requests_per_second)
     try:
         if datetime.strptime(args.snapshot_date, "%Y-%m-%d").date().isoformat() != args.snapshot_date:
             raise ValueError("Snapshot date must be YYYY-MM-DD")

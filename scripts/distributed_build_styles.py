@@ -25,7 +25,7 @@ from zoneinfo import ZoneInfo
 
 from edhrec_affinity.build_styles.capacity import plan_capacity
 from edhrec_affinity.build_styles.eligibility import commander_is_eligible, valid_deck_count
-from edhrec_affinity.build_styles.sources import EDHREC_MAX_REQUESTS_PER_SECOND, edhrec_request_rate
+from edhrec_affinity.build_styles.sources import EDHREC_MAX_REQUESTS_PER_SECOND, edhrec_request_rate, edhrec_worker_rate
 from edhrec_affinity.build_styles.rate_events import confirmed_rate_stop
 
 SCHEMA_VERSION = 1
@@ -309,15 +309,17 @@ def marker(manifest, worker):
             "commanders": worker["commanders"]}
 
 
-def plan(base, index, output_dir, runners, generation, *, pilot=False):
+def plan(base, index, output_dir, runners, generation, *, pilot=False, requests_per_second=None):
     base, output_dir = Path(base), Path(output_dir)
     if type(runners) is not int or not 2 <= runners <= 16 or pilot and runners != 2:
         raise ValueError("Use 2 to 16 runners; a pilot requires exactly two")
+    configured_rate = edhrec_worker_rate(requests_per_second) if requests_per_second is not None else None
     generation = generation_id(generation)
     rows = inventory(index)
     state_path = base / STATE
     state = checked_state(read_json(state_path)) if state_path.exists() else {"schema_version": 1, "commanders": {}}
-    previous = state.get("distributed", {}).get("workers", {})
+    distributed = state.get("distributed", {})
+    previous = distributed.get("workers", {})
     previous = previous if isinstance(previous, dict) else {}
     if state.get("block_reason") == "access_restriction" or any(
             isinstance(item, dict) and item.get("block_reason") == "access_restriction" for item in previous.values()):
@@ -382,13 +384,35 @@ def plan(base, index, output_dir, runners, generation, *, pilot=False):
         "runners": runners, "pilot": pilot, "min_total_decks": 200,
         "base_state_sha256": digest(state_path) if state_path.exists() else None,
         "base_report_sha256": report_hashes, "inventory": list(rows.values()), "workers": []}
+    if configured_rate is not None:
+        manifest["request_rate"] = configured_rate
     output_dir.mkdir(parents=True, exist_ok=True)
     seed = source_rate(state.get("source_rate", {}))
     global_cooldown = timestamp(state.get("blocked_until")) if not previous else None
+    capacity = (state.get("progress") or {}).get("capacity") or {}
+    previous_runners = capacity.get("independent_workers")
+    previous_total = capacity.get("configured_requests_per_second")
+    previous_rate = None
+    if (configured_rate is not None and capacity.get("rate_scope") == "aggregate_independent_workers"
+            and type(previous_runners) is int and 2 <= previous_runners <= 16
+            and type(previous_total) in {int, float} and math.isfinite(previous_total) and previous_total > 0
+            and not (state.get("blocked_until") or state.get("block_reason") or state.get("source_stop"))):
+        previous_rate = previous_total / previous_runners
     for worker, slugs in assignments.items():
         control = previous.get(worker) if isinstance(previous.get(worker), dict) else {}
+        saved_rate = source_rate(control.get("source_rate", seed))
+        # Older checkpoints stored the configured clamp as a learned rate even
+        # when the runner had never been throttled.
+        if (previous_rate is not None and configured_rate > previous_rate
+                and distributed.get("generation") is not None and control.get("generation") == distributed["generation"]
+                and saved_rate["learned_rate"] == previous_rate and saved_rate["throttles"] == 0
+                and saved_rate.get("last_throttle") is None
+                and not (control.get("blocked_until") or control.get("block_reason") or control.get("source_stop"))):
+            saved_rate["learned_rate"] = configured_rate
+            saved_rate.pop("observed_requests_per_second", None)
+            saved_rate.pop("observed_rate_at", None)
         worker_state = {"schema_version": 1, "commanders": {s: records[s] for s in slugs if s in records},
-            "source_rate": source_rate(control.get("source_rate", seed)),
+            "source_rate": saved_rate,
             "pipeline": deepcopy(control.get("pipeline") or state.get("pipeline", {"version": 1, "cycle_started_at": now().isoformat()}))}
         worker_state["pipeline"]["collection_workers"] = {k: slug for k, slug in
             worker_state["pipeline"].get("collection_workers", {}).items() if slug in slugs}
@@ -828,6 +852,7 @@ def main():
     p.add_argument("--runners", type=int, required=True)
     p.add_argument("--generation", required=True)
     p.add_argument("--pilot", action="store_true")
+    p.add_argument("--requests-per-second", type=float)
     p = sub.add_parser("extract")
     p.add_argument("--archive", type=Path, required=True)
     p.add_argument("--destination", type=Path, required=True)
@@ -848,7 +873,8 @@ def main():
     p.add_argument("--generation")
     args = parser.parse_args()
     if args.command == "plan":
-        result = plan(args.build_styles_dir, args.commander_index, args.output_dir, args.runners, args.generation, pilot=args.pilot)
+        result = plan(args.build_styles_dir, args.commander_index, args.output_dir, args.runners, args.generation,
+                      pilot=args.pilot, requests_per_second=args.requests_per_second)
     elif args.command == "extract":
         owned = None
         if bool(args.manifest) != (args.worker is not None):

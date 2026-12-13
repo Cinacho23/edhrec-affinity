@@ -49,8 +49,7 @@ concurrency:
 env:
   STYLES_DIR: data/build-style-artifact/build-styles
   BUILD_STYLE_DISTRIBUTED_RUNNERS: ${{ vars.BUILD_STYLE_DISTRIBUTED_RUNNERS || '0' }}
-  REQUESTS_PER_SECOND: ${{ vars.BUILD_STYLE_BROWSER_REQUESTS_PER_SECOND || '1.5' }}
-  BUILD_STYLE_EDHREC_RATE_APPROVAL: webkit-1.5rps-2026-11-14
+  REQUESTS_PER_SECOND: ${{ vars.BUILD_STYLE_BROWSER_REQUESTS_PER_SECOND || '1' }}
 
 jobs:
   plan:
@@ -154,7 +153,8 @@ jobs:
           PY
           args=(plan --build-styles-dir "${STYLES_DIR}"
                 --commander-index data/distributed-plan/shared/commander_index.json
-                --output-dir data/distributed-plan --generation "${GITHUB_RUN_ID}")
+                --output-dir data/distributed-plan --generation "${GITHUB_RUN_ID}"
+                --requests-per-second "${REQUESTS_PER_SECOND}")
           runners="$(python -c 'import json; print(json.load(open("data/distributed-plan/shared/config.json"))["runners"])')"
           args+=(--runners "${runners}")
           if [[ "${PILOT}" == "true" ]]; then args+=(--pilot); fi
@@ -162,16 +162,13 @@ jobs:
           python - <<'PY'
           import json, os
           from pathlib import Path
-          from edhrec_affinity.build_styles.sources import edhrec_worker_rate
           path = Path("data/distributed-plan/manifest.json")
           manifest = json.loads(path.read_text())
           config = json.loads(Path("data/distributed-plan/shared/config.json").read_text())
-          worker_rate = edhrec_worker_rate(float(os.environ["REQUESTS_PER_SECOND"]), manifest["runners"])
-          manifest.update(request_rate=worker_rate,
-                          collect_seconds=config["collect_seconds"], source_transport="webkit")
+          manifest.update(collect_seconds=config["collect_seconds"], source_transport="webkit")
           path.write_text(json.dumps(manifest, allow_nan=False))
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
-              output.write(f"request_rate={worker_rate}\n")
+              output.write(f"request_rate={manifest['request_rate']}\n")
           PY
           cp data/distributed-plan/manifest.json data/distributed-plan/shared/manifest.json
           if [[ -f data/raw/build-style-card-metadata.json ]]; then

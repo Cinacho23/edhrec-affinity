@@ -170,6 +170,35 @@ def test_scaling_preserves_partial_ownership_and_balances_unstarted_work(tmp_pat
     assert all(worker["source_rate"]["learned_rate"] == core.SEED_REQUEST_RATE for worker in manifest["workers"] if worker["id"] != "1")
 
 
+def test_plan_raises_only_rates_that_were_clamped_by_the_previous_configuration(tmp_path):
+    base, index, state = setup(tmp_path, totals={f"commander-{i}": 200 + i for i in range(16)})
+    prior_rate = 1 / 16
+    prior_generation = "shared-budget"
+    control = {"learned_rate": prior_rate, "throttles": 0, "observed_requests_per_second": .06}
+    workers = {str(i): {"generation": prior_generation, "source_rate": dict(control)} for i in range(16)}
+    workers["1"]["source_rate"].update(throttles=1, last_throttle={"rate_after": prior_rate})
+    workers["2"]["source_rate"]["learned_rate"] = .03
+    workers["3"].update(block_reason="rate_limit", blocked_until=(core.now() + timedelta(hours=1)).isoformat())
+    workers["4"]["generation"] = "older-budget"
+    state["distributed"] = {"generation": prior_generation, "workers": workers}
+    state["progress"] = {"capacity": {"configured_requests_per_second": 1, "independent_workers": 16,
+                                     "rate_scope": "aggregate_independent_workers"}}
+    write(base / core.STATE, state)
+
+    plan_dir = tmp_path / "per-runner-plan"
+    manifest = core.plan(base, index, plan_dir, 16, "per-runner-budget", requests_per_second=1.5)
+    assert manifest["request_rate"] == 1
+    rates = {worker["id"]: worker["source_rate"] for worker in manifest["workers"]}
+    assert sum(rate["learned_rate"] == 1 for rate in rates.values()) == 12
+    assert rates["0"] == {"learned_rate": 1, "throttles": 0}
+    for worker_id in ("1", "2", "3", "4"):
+        assert rates[worker_id] == workers[worker_id]["source_rate"]
+    with tarfile.open(plan_dir / "shard-3.tar.gz") as archive:
+        paused = json.load(archive.extractfile(core.STATE))
+    assert paused["blocked_until"] == workers["3"]["blocked_until"]
+    assert core.read_json(base / core.STATE) == state
+
+
 @pytest.mark.parametrize("completed_count", [16, 19])
 def test_completed_samples_balance_offline_work_independently_of_unequal_network_loads(tmp_path, completed_count):
     network = {"a-network": 10000, "b-network": 6000, "c-network": 3000, "d-network": 2500,
