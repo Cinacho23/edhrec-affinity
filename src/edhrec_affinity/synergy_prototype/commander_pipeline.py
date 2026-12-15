@@ -13,14 +13,14 @@ from ..build_styles.collection import deck_dataset_sha256
 from ..build_styles.official_checker import OfficialDeckChecker
 from ..build_styles.pipeline import atomic_json
 from ..synergy_decks.typed_ranker import TypedDeckRanker
-from . import miles, pantlaza, rog_silas, yshtola
+from . import lathril, miles, pantlaza, rog_silas, yshtola
 from .__main__ import report_for_deck, verify_report
 from .budgets import load_snapshot, playability_status
 from .catalog import load_catalog
 from .refinement import price_deck
 
 
-_COMMANDERS = {policy.COMMANDER_SLUG: policy for policy in (pantlaza, yshtola, rog_silas, miles)}
+_COMMANDERS = {policy.COMMANDER_SLUG: policy for policy in (pantlaza, yshtola, rog_silas, miles, lathril)}
 
 
 def _read_checkpoint(path, commander_slug):
@@ -114,7 +114,7 @@ def preference(report):
     price = report["pricing"]
     ratio = price["lands_cents"] / price["nonlands_cents"]
     general = mana["early_colored_land_sources_adjusted"]
-    preferred = mana.get("dinosaur_cast_sources_adjusted", general)
+    preferred = mana.get("dinosaur_cast_sources_adjusted", mana.get("elf_cast_sources_adjusted", general))
     return (report["deck"]["synergy_score"] + .010 * min(general.values())
             + .004 * min(preferred.values()) - .16 * abs(1 - ratio))
 

@@ -119,3 +119,25 @@ The first model with Miles lists selected numerous individually scaling Hydras a
 | Model without the Miles lists | 36 | $95.37 | $129.53 | 75.5% | 64.5% |
 
 All three finalists checked at estimated Bracket 1. The opening benchmark used 12,000 draws per list and modeled Castle Garenbrig’s creature-only burst. The land-only comparison kept Castle Garenbrig and Karn’s Bastion and gave essentially the same mana results. The published mana base keeps Boseiju for its channel interaction and costs about 74% of the nonland core. The exact list’s hash starts with `2b45b47cbf3d`. [Published Miles Morales deck](https://cinacho23.github.io/edhrec-affinity/#/synergy-deck?commander=spider-man-miles-morales)
+
+## Lathril, Blade of the Elves adaptation
+
+Lathril makes Elf Warriors when her combat damage reaches a player. The optimizer scores cheap Elf mana, effects that help her connect or deal more damage, repeatable Elf token production, and ways to convert the board into mana, cards, or a finish. It gives separate credit to effects that untap Lathril and effects that untap the team. A drain activation needs a ready Lathril and ten other untapped Elves, and fresh tokens can pay the other-Elf part of the cost. [Kaldheim release notes](https://magic.wizards.com/en/news/feature/kaldheim-release-notes-2021-01-22)
+
+Use the shared pipeline with `--commander lathril-blade-of-the-elves`. Train the two arms from the frozen collector checkpoint and historical Lathril previews, then compare the finalists with `generate --check` and `opening_benchmark`. The mana search values unrestricted fixing for support spells, Elf-only casting sources, and lands that can untap Lathril. It sizes the land budget against the priced nonland list for each candidate.
+
+### Lathril run record
+
+The December 14 checkpoint contained 1,874 preview files, including 6,402 parsed Lathril decks from her saved 36,461-ID index. Eight additional historical IDs produced a frozen target of 6,410 previews. One duplicate and one ineligible list left 6,408 distinct Lathril training lists. The two 51,841-parameter models trained on 974,716 and 968,308 decks, with 52.0% and 49.7% top-ten recall on the same 1,200 held-out inclusion queries. [Frozen collector run](https://github.com/Cinacho23/edhrec-affinity/actions/runs/49247165932)
+
+The first pass chose several overlapping team-pump effects and missed some repeatable untaps. The revised optimizer recognizes Elf-wide untaps such as Dionus and multi-sentence abilities such as Tyvar Kell’s +1. It favors ways to connect early, limits duplicate team-pump finishers, and gives Wirewood Lodge credit for untapping Lathril.
+
+| Checked finalist | Lands | Land subtotal | Nonland subtotal | EDHPowerLevel playability | Simulated Lathril by turn four |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Published deck | 35 | $212.27 | $203.22 | 76.5% | 78.8% |
+| Same spells with Swamp replacing Shizo | 35 | $193.48 | $203.22 | 76.5% | 79.0% |
+| Model without Lathril lists | 34 | $182.53 | $177.12 | 77.1% | 78.1% |
+
+The published list has 47 Elf creatures outside the command zone, ten sources of Elf tokens, and seven repeatable untaps. Its mana base keeps Shizo for combat access and Wirewood Lodge for another use of Lathril’s tap ability. Each opening benchmark used 12,000 draws. Prices use the December 14 Card Kingdom stock snapshot. The published list’s hash starts with `1e4c7dd0cde8`.
+
+The deck fits **Bracket 3 (Clash)** under Wizards’ December 14 guidance. Seedborn Muse is its sole Game Changer and appears in Resource Advantage. The list was reviewed for the new permanent fast mana and two-card combo expectations. EDHPowerLevel scored the exact list **7.01** with **76.5%** playability. [Wizards’ bracket update](https://magic.wizards.com/en/news/announcements/commander-brackets-beta-update-december-14-2026) · [Published Lathril deck](https://cinacho23.github.io/edhrec-affinity/#/synergy-deck?commander=lathril-blade-of-the-elves)

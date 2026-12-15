@@ -4,6 +4,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import BracketBadge from "../components/BracketBadge";
 import CommanderImageGallery from "../components/CommanderImageGallery";
 import doctorAndRose from "../generated/synergy-deck.json";
+import lathril from "../generated/synergy-deck-lathril.json";
 import miles from "../generated/synergy-deck-miles.json";
 import pantlaza from "../generated/synergy-deck-pantlaza.json";
 import rogSilas from "../generated/synergy-deck-rog-silas.json";
@@ -19,6 +20,7 @@ import { formatDecimal, formatNumber } from "../lib/formatters";
 import "./SynergyDeckPage.css";
 
 const optimizedReports = new Map([
+  ["lathril-blade-of-the-elves", lathril],
   ["the-tenth-doctor-rose-tyler", doctorAndRose],
   ["spider-man-miles-morales", miles],
   ["pantlaza-sun-favored", pantlaza],
@@ -158,7 +160,17 @@ function useGeneratedReport(entry, chosenColor) {
   return result?.selection === selection ? result : { loading: true };
 }
 
-function ExternalBracket({ rating, deckHash, externalUrl }) {
+function CommanderBracket({ review }) {
+  const source = safeExternalUrl(review.source_url);
+  return <section className="panel synergy-deck-rating" aria-labelledby="synergy-bracket-heading">
+    <h2 id="synergy-bracket-heading">Commander bracket</h2>
+    <BracketBadge bracketKey={review.bracket} label={review.label} />
+    <p className="muted">{review.summary}</p>
+    {source ? <a className="synergy-deck-link" href={source} target="_blank" rel="noreferrer">Wizards’ bracket guidance ↗</a> : null}
+  </section>;
+}
+
+function ExternalRating({ rating, deckHash, externalUrl, showBracket }) {
   const recorded = deckHash ? getExternalDeckRating(rating, undefined, deckHash) : null;
   const stale = recorded?.status === "stale";
   const link = safeExternalUrl(recorded?.source_url || externalUrl) || "https://edhpowerlevel.com/";
@@ -167,14 +179,14 @@ function ExternalBracket({ rating, deckHash, externalUrl }) {
   return <section className="panel synergy-deck-rating" aria-labelledby="synergy-rating-heading">
     <h2 id="synergy-rating-heading">EDHPowerLevel estimate</h2>
     {recorded?.reportedBracket ? <>
-      <BracketBadge bracketKey={recorded.reportedBracket} />
+      {showBracket ? <BracketBadge bracketKey={recorded.reportedBracket} /> : null}
       <p className="muted">{checked ? `Exact list checked ${checked}.` : "Exact list checked."}{stale ? " This estimate is historical." : ""}</p>
       <dl className="synergy-deck-rating__details">
         {recorded.power_level != null ? <div><dt>Power score</dt><dd>{recorded.power_level}</dd></div> : null}
         {recorded.playabilityKnown ? <div><dt>Playability</dt><dd>{formatDecimal(recorded.playability_pct, 1)}%</dd></div> : null}
       </dl>
       {recorded.playabilityKnown ? <p className="muted">{recorded.inTargetRange ? "Within" : "Outside"} the 72.5%–77.5% playability target.</p> : null}
-      {recorded.bracketMismatch ? <p className="muted">The power score corresponds to Bracket {recorded.scoreBracket}. The badge shows the site’s reported bracket.</p> : null}
+      {showBracket && recorded.bracketMismatch ? <p className="muted">The power score corresponds to Bracket {recorded.scoreBracket}. The badge shows the site’s reported bracket.</p> : null}
     </> : <p className="muted">{["failed", "blocked"].includes(rating?.status)
       ? "The exact-list check could not be completed."
       : "This exact list is ready to check on EDHPowerLevel."}</p>}
@@ -379,6 +391,9 @@ function CommanderDeck({ commander, selectedCommander, index, searchParams, setS
   const commanderTitle = deck ? commanderCards.map((card) => card.name).join(" + ")
     : selectedCommander?.name || "Synergy Deck";
   const generated = reportDate(report?.generated_at);
+  const deckHash = deck?.deck_sha256 ?? deck?.cardlist_sha256;
+  const bracketReview = report?.commander_bracket;
+  const reviewedBracket = deckHash && bracketReview?.deck_sha256 === deckHash ? bracketReview : null;
   let unavailableReason;
   if (!optimizedReport) {
     if (index.loading) unavailableReason = "Loading commander details…";
@@ -416,8 +431,9 @@ function CommanderDeck({ commander, selectedCommander, index, searchParams, setS
           <dl>{synergy.highlights.map(({ title, description }) => <div key={title}><dt>{title}</dt><dd>{description}</dd></div>)}</dl>
         </section> : null}
         <div className="synergy-deck-sidebar">
-          <ExternalBracket rating={report.external_rating ?? deck.validation?.external_rating}
-            deckHash={deck.deck_sha256 ?? deck.cardlist_sha256}
+          {reviewedBracket ? <CommanderBracket review={reviewedBracket} /> : null}
+          <ExternalRating rating={report.external_rating ?? deck.validation?.external_rating}
+            deckHash={deckHash} showBracket={!reviewedBracket}
             externalUrl={report.external_url ?? deck.validation?.external_url} />
           <ModelSummary synergy={synergy} deck={deck} generated={generated} />
         </div>
