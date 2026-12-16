@@ -11,9 +11,10 @@ import re
 
 from ..build_styles.deckbuilding import _is_land, _land_information, _oracle
 from ..build_styles.sources import card_key
-from . import lathril, miles, pantlaza, rog_silas, yshtola
+from . import lathril, miles, pantlaza, rog_silas, sita, yshtola
 from .catalog import card_faces, load_catalog
 from .mana_plan import land_option
+from .yshtola import _mana_value
 
 
 @dataclass(frozen=True)
@@ -137,7 +138,7 @@ def _fetch(library, current, *, basic, types):
                key=lambda row: _source_weight(row[1], current), default=None)
 
 
-def _draw_game(cards, rng, pips, commander_value, last_turn):
+def _draw_game(cards, rng, pips, mana_value, last_turn, *, commander_cast=True):
     library = list(cards)
     rng.shuffle(library)
     hand, library = library[:7], library[7:]
@@ -173,10 +174,10 @@ def _draw_game(cards, rng, pips, commander_value, last_turn):
                 mana.append(source)
                 if land.creature_burst:
                     burst_land = land
-        cast_cost = max(len(pips), commander_value - discount)
-        if _pays(mana, cast_cost, pips, commander_cast=True):
+        payment = max(len(pips), mana_value - discount) if commander_cast else mana_value
+        if _pays(mana, payment, pips, commander_cast=commander_cast):
             return turn
-        if burst_land and cast_cost <= 6 and all("G" in pip for pip in pips):
+        if commander_cast and burst_land and payment <= 6 and all("G" in pip for pip in pips):
             other_mana = list(mana)
             other_mana.remove((burst_land.colors, burst_land.restricted, True))
             if _pays(other_mana, 4, (frozenset({"G"}),) * 2):
@@ -202,8 +203,8 @@ def _draw_game(cards, rng, pips, commander_value, last_turn):
 
 
 def opening_turns(report, catalog, classify, *, creature_type=None, target_commander=None, trials=6000, seed=197,
-                  last_turn=5):
-    """Model land drops, casting colors, and one early ramp play per turn."""
+                  last_turn=5, activation_cost=None):
+    """Model land drops and early ramp for a cast or a separate ability payment."""
     deck = report["deck"]
     command_cards = {card_key(row["name"]): catalog[card_key(row["name"])] for row in deck["commanders"]}
     if not target_commander and len(command_cards) != 1:
@@ -212,7 +213,9 @@ def opening_turns(report, catalog, classify, *, creature_type=None, target_comma
     identity = {color for card in command_cards.values() for color in card["color_identity"]}
     free_colors = frozenset(color for card in command_cards.values() if card["mana_cost"] == "{0}"
                             for color in card.get("colors", ()))
-    pips = tuple(frozenset(pip.split("/")) & identity for pip in re.findall(r"\{([^}]+)\}", commander["mana_cost"])
+    mana_cost = commander["mana_cost"] if activation_cost is None else activation_cost
+    mana_value = int(commander["cmc"]) if activation_cost is None else _mana_value(mana_cost)
+    pips = tuple(frozenset(pip.split("/")) & identity for pip in re.findall(r"\{([^}]+)\}", mana_cost)
                  if any(color in pip for color in identity))
     cards = []
     for row in deck["cards"]:
@@ -228,19 +231,28 @@ def opening_turns(report, catalog, classify, *, creature_type=None, target_comma
     if len(cards) != 100 - len(command_cards):
         raise ValueError("The benchmark expects a complete deck outside the command zone")
     randomizer = random.Random(seed)
-    return Counter(_draw_game(cards, randomizer, pips, int(commander["cmc"]), last_turn) for _ in range(trials))
+    return Counter(_draw_game(cards, randomizer, pips, mana_value, last_turn, commander_cast=activation_cost is None)
+                   for _ in range(trials))
 
 
 def benchmark(report, catalog, *, trials=6000, seed=197):
     keys = frozenset(card_key(row["name"]) for row in report["deck"]["commanders"])
-    policy = {frozenset(mod.COMMANDER_KEYS): mod for mod in (pantlaza, yshtola, rog_silas, miles, lathril)}[keys]
+    policy = {frozenset(mod.COMMANDER_KEYS): mod for mod in (pantlaza, yshtola, rog_silas, miles, lathril, sita)}[keys]
     tribe = {pantlaza: "Dinosaur", lathril: "Elf"}.get(policy)
     target = rog_silas.SILAS if policy is rog_silas else None
     last_turn = 6 if policy is miles else 5
     turns = opening_turns(report, catalog, policy.classify_spell, creature_type=tribe, target_commander=target,
                           trials=trials, seed=seed, last_turn=last_turn)
-    return {"trials": trials, **{f"commander_by_turn_{turn}": round(
-        sum(turns[played] for played in range(1, turn + 1)) / trials * 100, 1) for turn in range(3, last_turn + 1)}}
+    first_turn = 2 if policy is sita else 3
+    result = {"trials": trials, **{f"commander_by_turn_{turn}": round(
+        sum(turns[played] for played in range(1, turn + 1)) / trials * 100, 1) for turn in range(first_turn, last_turn + 1)}}
+    if policy is sita:
+        for x, turn in ((2, 5), (4, 6)):
+            payments = opening_turns(report, catalog, policy.classify_spell, trials=trials, seed=seed, last_turn=turn,
+                                     activation_cost=f"{{{x}}}{{G}}{{G}}{{U}}")
+            result[f"x{x}_exhaust_mana_by_turn_{turn}"] = round(
+                sum(payments[played] for played in range(1, turn + 1)) / trials * 100, 1)
+    return result
 
 
 def main():

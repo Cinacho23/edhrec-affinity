@@ -8,6 +8,7 @@ import lathril from "../generated/synergy-deck-lathril.json";
 import miles from "../generated/synergy-deck-miles.json";
 import pantlaza from "../generated/synergy-deck-pantlaza.json";
 import rogSilas from "../generated/synergy-deck-rog-silas.json";
+import sita from "../generated/synergy-deck-sita.json";
 import yshtola from "../generated/synergy-deck-yshtola.json";
 import { loadCommanderIndex } from "../lib/api";
 import {
@@ -25,6 +26,7 @@ const optimizedReports = new Map([
   ["spider-man-miles-morales", miles],
   ["pantlaza-sun-favored", pantlaza],
   ["rograkh-son-of-rohgahh-silas-renn-seeker-adept", rogSilas],
+  ["sita-varma-masked-racer", sita],
   ["yshtola-nights-blessed", yshtola],
 ]);
 const catalogPageSize = 24;

@@ -143,3 +143,25 @@ The first pass chose several overlapping team-pump effects and missed some repea
 The published list has 47 Elf creatures outside the command zone, ten sources of Elf tokens, and seven repeatable untaps. Its mana base keeps Shizo for combat access and Wirewood Lodge for another use of Lathril’s tap ability. Each opening benchmark used 12,000 draws. Prices use the December 14 Card Kingdom stock snapshot. The published list’s hash starts with `1e4c7dd0cde8`.
 
 The deck fits **Bracket 3 (Clash)** under Wizards’ December 14 guidance. Seedborn Muse is its sole Game Changer and appears in Resource Advantage. The list was reviewed for the new permanent fast mana and two-card combo expectations. EDHPowerLevel scored the exact list **7.01** with **76.5%** playability. [Wizards’ bracket update](https://magic.wizards.com/en/news/announcements/commander-brackets-beta-update-december-14-2026) · [Published Lathril deck](https://cinacho23.github.io/edhrec-affinity/#/synergy-deck?commander=lathril-blade-of-the-elves)
+
+## Sita Varma, Masked Racer adaptation
+
+Sita adds counters to herself as exhaust resolves, then can give the other creatures her resulting power as their base power and toughness for that turn. Score early evasive bodies, repeatable token sources, mana that can pay for a larger X, and ways to increase Sita’s power before that resolution. Copy effects must work with an activated ability from a colored commander creature. Elvish Refueler can reopen an exhaust ability once on each of your turns. A blink can reset Sita’s exhaust by bringing her back as a new permanent. [Aetherdrift release notes](https://magic.wizards.com/en/news/feature/aetherdrift-release-notes)
+
+Use the shared pipeline with `--commander sita-varma-masked-racer` and pass the frozen Sita preview file to `train`. Compare the matched models’ exact lists with `generate --check`. The opening benchmark measures casting Sita with green and blue and, separately, reaching enough mana for X=2 or X=4 with Sita assumed to be on the battlefield.
+
+The first pass rewarded several subtype-specific bonuses as though they applied to Sita’s whole team. The revised search checks who actually receives the effect and favors repeatable board production and mana that scales with the creature count. Its mana candidates include price-matched land bases built from the completed spell core.
+
+### Sita run record
+
+The saved Sita gallery contained 608 indexed IDs and 608 parsed previews. All 608 produced distinct, eligible training lists. The matched 51,841-parameter models trained on 973,745 and 973,137 decks. On the same 1,200 held-out inclusion queries, top-ten recall was 54.4% with the Sita lists and 50.1% in the control. [Frozen collector run](https://github.com/Cinacho23/edhrec-affinity/actions/runs/49247165932)
+
+| Checked finalist | Lands | Land subtotal | Nonland subtotal | EDHPowerLevel playability | Sita by turn two | Mana for X=2 exhaust by turn five |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Published deck | 36 | $76.93 | $99.59 | 77.0% | 82.9% | 68.3% |
+| Same spells with Sodden Verdure and Windswept Heath | 36 | $94.16 | $99.59 | 77.2% | 80.8% | 67.5% |
+| Model without Sita lists | 36 | $147.24 | $152.07 | 76.3% | 80.8% | 70.3% |
+
+The selected mana base replaces two lands with a Forest and an Island, saving $17.23. Each opening benchmark used 12,000 draws. The exhaust column measures the mana payment assuming Sita is on the battlefield. Card Kingdom prices reflect the December 15 stock snapshot.
+
+The published list follows **Bracket 2 (Battlecruiser)** under Wizards’ December 14 guidance. It builds its creature board over several turns and closes through combat. EDHPowerLevel scored the exact list **4.31** with **77.0%** playability. Its hash starts with `02c7cbed28f4`. [Wizards’ bracket update](https://magic.wizards.com/en/news/announcements/commander-brackets-beta-update-december-14-2026) · [Published Sita deck](https://cinacho23.github.io/edhrec-affinity/#/synergy-deck?commander=sita-varma-masked-racer)
