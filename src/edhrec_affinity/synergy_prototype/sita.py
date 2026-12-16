@@ -26,8 +26,6 @@ MODEL_DESCRIPTION = (
     "and ways to reuse or copy the ability."
 )
 
-_SELF_EVASION = re.compile(r"\b(?:this creature|it) can't be blocked\b")
-_FLYING_TOKENS = re.compile(r"\bcreates?\b[^.\n]{0,100}\bcreature tokens? with (?:flying|trample|shadow|menace)\b")
 _TEAM_EVASION = re.compile(r"\bcreatures you control (?:have|gain) (?:trample|flying|menace)\b"
                            r"|\bcreatures you control can't be blocked\b"
                            r"|\bcreatures [^.\n]{0,105} can't block creatures you control\b")
@@ -59,7 +57,9 @@ _EARLY_RESPONSE = re.compile(r"\bcounter target (?:[a-z-]+ )?spell\b"
                              r"[^.\n]{0,50} to (?:its|their) owner's hand\b")
 _TRIBAL_OR_CONDITIONAL = re.compile(r"\b(?:land|illusion|artifact|enchantment|elf|modified) creatures you control\b"
                                     r"|\b(?:other )?(?:elves|illusions) you control\b"
-                                    r"|\b(?:bobbleheads|shrines|gates) you control\b"
+                                    r"|\b(?:bobbleheads|shrines|gates?) you control\b"
+                                    r"|\b(?:full party|loyalty abilit(?:y|ies)|planeswalkers you control)\b"
+                                    r"|\bcreatures you control with base power 0\b"
                                     r"|\bwhenever you scry\b|\byou get an emblem\b")
 _BOARD_MANA = re.compile(
     r'\b(?:creatures|tokens) you control have "\{t\}: add '
@@ -69,7 +69,8 @@ _BOARD_MANA = re.compile(
     r"|\bspend this mana only to [^.\n]{0,85}\bactivate abilities of creatures?\b"
 )
 _SETUP_MANA = re.compile(r"^\{t\}[^:\n]*sacrifice[^:\n]*: add\b"
-                         r"|^\{t\}: add\b[^.\n]{0,90}\b(?:for each|equal to)\b", re.M)
+                         r"|^\{t\}: add\b[^.\n]{0,90}\b(?:for each|equal to)\b"
+                         r"|^\{[^:\n]+, discard a card: (?:add |search your library\b)", re.M)
 _COST_REDUCTION = re.compile(r"\bcreature spells you cast cost \{\d+\} less\b")
 _PRODUCES_MANA = re.compile(r"\b(?:add|adds) (?:\{|\w+ mana)|\bonto the battlefield\b")
 _NARROW_EFFECT = re.compile(r"\byou get an emblem\b|\bspend this mana only to (?:cast|activate)\b"
@@ -106,7 +107,7 @@ _PRIORITIES = ((), ("Evasive body", "Wide board", "Team evasion"), ("Exhaust sup
 
 
 def classify_spell(card, price_cents=0):
-    baseline = classify_wide_board_spell(card)
+    baseline = classify_wide_board_spell(card, unsupported_lines=_TRIBAL_OR_CONDITIONAL)
     types, cost, value, text = next(spell_modes(card))
     roles = set(baseline.roles & _SHARED_ROLES)
     if _COST_REDUCTION.search(text) and not _PRODUCES_MANA.search(text):
@@ -124,10 +125,9 @@ def classify_spell(card, price_cents=0):
     if can_attack and cost and value <= 3 and "{X}" not in cost:
         roles.add("Early attackers")
     evasive = bool({"Flying", "Shadow", "Trample", "Menace", "Horsemanship"} & set(card.get("keywords", ())))
-    body_evasion = any(
-        (_SELF_EVASION.search(line) or f"{card['name'].casefold()} can't be blocked" in line)
-        and not re.search(r"\bgate\b", line) for line in text.splitlines()
-    )
+    name = card["name"].casefold().replace("’", "'")
+    unblocked = {"this creature can't be blocked.", f"{name} can't be blocked."}
+    body_evasion = any(line.strip() in unblocked for line in text.splitlines())
     if can_attack and (evasive or body_evasion):
         roles.add("Evasive body")
     for _, mode_cost, mode_value, mode_text in spell_modes(card):
@@ -135,12 +135,10 @@ def classify_spell(card, price_cents=0):
             continue
         lines = [line for line in mode_text.splitlines() if not _TRIBAL_OR_CONDITIONAL.search(line)]
         live = "\n".join(lines)
-        if "Wide board" in roles and _FLYING_TOKENS.search(live):
-            roles.add("Evasive body")
         if not slow_equipment and _TEAM_EVASION.search(live):
             roles.add("Team evasion")
         if (not slow_equipment and mode_value <= 4 and _POWER.search(live)
-                and not re.search(r"\b(?:nontoken artifact|nonlegendary creature)\b", live)):
+                and not re.search(r"\b(?:nontoken artifact|nonlegendary creature|it phases out)\b", live)):
             roles.add("Sita power")
         if _COUNTER_AMPLIFIER.search(live) and not re.search(r"\b(?:on this creature|opponent controls|on an artifact)\b", live):
             roles.add("Counter amplifier")

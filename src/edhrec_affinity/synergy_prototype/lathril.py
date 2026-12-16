@@ -37,6 +37,9 @@ _NARROW_SUPPORT = re.compile(r"\byou get an emblem\b|\b(?:where x is|for each) [
 _COMBAT_TARGET = r"\b(?:target (?:legendary )?creature|equipped creature|enchanted creature|(?:other )?elves you control|(?:other )?creatures you control)"
 _CONNECT = re.compile(rf"{_COMBAT_TARGET}[^.\n]{{0,65}}\b(?:can't be blocked|(?:gain|have|has|gains) (?:trample|haste))\b")
 _PUMP = re.compile(rf"{_COMBAT_TARGET}[^.\n]{{0,56}}\b(?:get|gets) \+(?:[1-9]\d*|x)/[+-]")
+_LURE = re.compile(r"\ball creatures able to block (?:this|enchanted|equipped) creature do so\b")
+_GATED_COMBAT = re.compile(r"\b(?:creatures?|elves) you control with \+1/\+1 counters?\b"
+                           r"|\b(?:creatures?|elves) you control with (?:base )?power (?:[3-9]|\d{2,}) or greater\b")
 _ELF_PUMP = re.compile(r"\b(?:other )?(?:elf creatures|elves)(?: you control)? (?:get|gets) \+[1-9]\d*/[+-]")
 _TEAM = r"(?:elves|elf creatures|creatures|permanents) you control"
 _PROTECT = re.compile(rf"\b{_TEAM}[^.\n]{{0,80}}\b(?:hexproof|indestructible|phase out)\b"
@@ -57,6 +60,9 @@ _ELF_ADVANTAGE = re.compile(r"\b(?:elf|elves)\b[^\n]{0,95}\b(?:draw|into your ha
                             r"|\bdraws? x cards\b[^.\n]{0,100}\bcreatures [^.]{0,60}of the chosen type\b")
 _EXTRA_CARDS = re.compile(r"\bdraw (?:two|three|four|five|[2-9]|x|that many) cards\b|\bdraw cards? equal to\b"
                           r"|\b(?:whenever|at the beginning)[^.\n]{0,95}\bdraw (?:a|one) card\b")
+_OFF_TRIBE_ENTRY = re.compile(r"\bwhenever (?:an? |another |one or more )(?:nontoken )?"
+                             r"(?!(?:elf|elves|creatures?|tokens?|permanents?)\b)[a-z-]+"
+                             r" (?:creatures? )?you control enters?\b")
 _INTERACTION = re.compile(r"\b(?:destroy|exile) (?:up to (?:one|two) )?target\b[^.\n]{0,55}"
                           r"\b(?:artifact|enchantment|creature|permanent|planeswalker)\b(?! you control)"
                           r"|\btarget (?:player|opponent) sacrifices? (?:a|an|one) (?:non-elf )?creature\b"
@@ -127,11 +133,14 @@ def classify_spell(card, price_cents=0):
                 roles.add("Multiple Elf tokens")
             if any(re.search(r"\b(?:whenever|at the beginning)\b|^\{[^:\n]+:", line) for line in token_lines):
                 roles.add("Repeatable Elf tokens")
-        if _CONNECT.search(mode_text) or _PUMP.search(mode_text):
+        combat = "\n".join(line for line in mode_text.splitlines() if not _GATED_COMBAT.search(line))
+        connects = _CONNECT.search(combat)
+        lure = _LURE.search(combat)
+        if connects or lure or _PUMP.search(combat):
             roles.add("Combat setup")
             if mode_cost and mode_value <= 3:
                 roles.add("Early combat setup")
-        if _CONNECT.search(mode_text) and re.search(r"\b(?:trample|can't be blocked)\b", mode_text):
+        if lure or connects and re.search(r"\b(?:trample|can't be blocked)\b", combat):
             roles.add("Evasion")
         if _ELF_PUMP.search(mode_text):
             roles.add("Elf anthem")
@@ -152,7 +161,9 @@ def classify_spell(card, price_cents=0):
             roles.add("Commander protection")
         if _ELF_ADVANTAGE.search(mode_text):
             roles.add("Elf cards")
-        if _EXTRA_CARDS.search(mode_text) or elf and re.search(r"\benters\b[^.\n]{0,75}\bdraw a card\b", mode_text):
+        draw_lines = [line for line in mode_text.splitlines() if not _OFF_TRIBE_ENTRY.search(line)]
+        if any(_EXTRA_CARDS.search(line) or elf and re.search(r"\benters\b[^.\n]{0,75}\bdraw a card\b", line)
+               for line in draw_lines):
             roles.add("Card advantage")
         if mode_value <= 4 and mode_cost and _INTERACTION.search(mode_text):
             roles.add("Interaction")

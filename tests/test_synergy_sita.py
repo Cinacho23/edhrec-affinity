@@ -50,6 +50,41 @@ def test_one_shot_tokens_and_discard_loops_earn_only_their_available_payoff():
     assert "Combat draw" not in loot.roles
 
 
+def test_sita_evasion_requires_an_evasive_attacker():
+    native = classify_spell(spell("This creature can't be blocked."))
+    paid = classify_spell(spell("{3}{U}: This creature can't be blocked this turn."))
+    loyalty = classify_spell(spell("Whenever you attack, if you've activated a loyalty ability this turn, "
+                                  "untap target attacking creature. It can't be blocked this turn.\n"
+                                  'Planeswalkers you control have "[-8]: Create a creature token."'))
+    tokens = classify_spell(spell("{T}: Create a 1/1 blue Faerie creature token with flying."))
+    assert "Evasive body" in native.roles
+    assert "Evasive body" not in paid.roles
+    assert not {"Evasive body", "Wide board"} & loyalty.roles
+    assert "Wide board" in tokens.roles and "Evasive body" not in tokens.roles
+
+
+def test_sita_board_roles_respect_the_recipient_and_exhaust_attack():
+    party = classify_spell(spell("At the beginning of combat on your turn, if you have a full party, "
+                                'creatures you control gain "Whenever this creature deals combat damage to a player, draw a card."'))
+    land_creatures = classify_spell(spell("When this creature enters, create a 1/1 green Forest Dryad land creature token.\n"
+                                         "At the beginning of each combat, land creatures you control get +X/+X until end of turn."))
+    zero_base_power = classify_spell(spell("Trample\nWhenever one or more creatures you control with base power 0 "
+                                          "deal combat damage to a player, create a 0/0 creature token.", keywords=("Trample",)))
+    phase = classify_spell(spell("Put a +1/+1 counter on target creature. It phases out.",
+                                 type_line="Instant", mana_cost="{U}", cmc=1))
+    assert not {"Combat draw", "Board draw", "Card advantage"} & party.roles
+    assert "Wide board" in land_creatures.roles and "Team finisher" not in land_creatures.roles
+    assert "Evasive body" in zero_base_power.roles and "Wide board" not in zero_base_power.roles
+    assert "Commander protection" in phase.roles and "Sita power" not in phase.roles
+
+
+def test_discard_for_land_is_not_efficient_mana():
+    repeatable = classify_spell(spell("{1}{G}, {T}, Discard a card: Search your library for a basic land card, "
+                                     "put that card onto the battlefield tapped, then shuffle."))
+    assert "Mana acceleration" in repeatable.roles
+    assert not {"Early ramp", "Efficient ramp", "Board ramp"} & repeatable.roles
+
+
 def test_published_sita_list_matches_exact_receipt_and_bracket_assessment():
     report = json.loads((Path(__file__).resolve().parents[1] / "frontend/src/generated/synergy-deck-sita.json").read_text())
     deck, rating, price = (report[key] for key in ("deck", "external_rating", "pricing"))
@@ -59,5 +94,10 @@ def test_published_sita_list_matches_exact_receipt_and_bracket_assessment():
     assert rating["status"] == "verified" and 72.5 <= rating["playability_pct"] <= 77.5
     digest = cardlist_hash(deck["cards"])
     assert digest == deck["deck_sha256"] == rating["deck_sha256"] == report["commander_bracket"]["deck_sha256"]
+    assert report["commander_bracket"]["bracket"] == 2 and not report["commander_bracket"]["game_changers"]
+    audit = report["false_positive_review"]
+    assert audit["deck_sha256"] == digest and audit["reviewed_cards"] == 100
+    names = {row["name"] for row in deck["cards"]}
+    assert all(change["removed"] not in names and change["added"] in names for change in audit["changes"])
     assert price["total_cents"] == price["lands_cents"] + price["nonlands_cents"]
     assert not price["unpriced"]

@@ -45,6 +45,23 @@ def test_actual_elf_tokens_and_life_loss_are_distinct_board_payoffs():
     assert "Elf finish" in drain.roles
 
 
+def test_other_tribes_do_not_supply_draw_for_lathrils_elf_board():
+    beasts = classify_spell(spell("Whenever a Beast you control enters, draw a card."))
+    elf_draw = classify_spell(spell("Whenever an Elf you control enters, draw a card."))
+    ordinary_draw = classify_spell(spell("When this creature enters, draw a card."))
+    assert beasts.roles == {"Early Elves", "Elf creatures"}
+    assert "Card advantage" in elf_draw.roles
+    assert "Card advantage" in ordinary_draw.roles
+
+
+def test_lathril_can_use_lure_and_checks_trample_requirements():
+    counters = classify_spell(spell("Creatures you control with +1/+1 counters on them have trample."))
+    power = classify_spell(spell("{T}: Target creature you control with power 4 or greater gains trample."))
+    lure = classify_spell(spell("All creatures able to block this creature do so."))
+    assert "Evasion" not in counters.roles and "Combat setup" not in power.roles
+    assert {"Combat setup", "Evasion", "Elf creatures"} <= lure.roles
+
+
 def test_published_lathril_list_matches_the_external_receipt_and_price_snapshot():
     report = json.loads((Path(__file__).resolve().parents[1] / "frontend/src/generated/synergy-deck-lathril.json").read_text())
     deck, rating, price = (report[key] for key in ("deck", "external_rating", "pricing"))
@@ -56,5 +73,9 @@ def test_published_lathril_list_matches_the_external_receipt_and_price_snapshot(
     review = report["commander_bracket"]
     assert review["deck_sha256"] == deck["deck_sha256"]
     assert review["bracket"] == 3 and review["game_changers"] == ["Seedborn Muse"]
+    audit = report["false_positive_review"]
+    assert audit["deck_sha256"] == deck["deck_sha256"] and audit["reviewed_cards"] == 100
+    names = {row["name"] for row in deck["cards"]}
+    assert all(change["removed"] not in names and change["added"] in names for change in audit["changes"])
     assert price["total_cents"] == price["lands_cents"] + price["nonlands_cents"]
     assert not price["unpriced"]

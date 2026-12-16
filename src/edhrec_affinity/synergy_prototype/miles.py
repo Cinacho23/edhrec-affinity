@@ -100,13 +100,15 @@ def _role_lines(text):
     return [line for line in text.splitlines() if "you get an emblem" not in line]
 
 
-def classify_spell(card, price_cents=0):
+def classify_spell(card, price_cents=0, *, unsupported_lines=None):
     """Evaluate cheap bodies, actual ramp, and support for the whole team."""
     baseline = _spell(card)
     front_types, front_cost, front_value, front_text = next(spell_modes(card))
     roles = set()
     for types, cost, value, text in spell_modes(card):
         live = _role_lines(text)
+        if unsupported_lines is not None:
+            live = [line for line in live if not unsupported_lines.search(line)]
         bodies = [line for line in live if _CREATURE_TOKEN.search(line) and not _UNSUPPORTED_TOKENS.search(line)]
         ramp = _LAND_RAMP.search(text) or _MANA_TAP.search(text) or _LAND_AURA.search(text) or _CREATURE_DISCOUNT.search(text)
         if ramp:
