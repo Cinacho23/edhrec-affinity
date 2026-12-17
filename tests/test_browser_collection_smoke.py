@@ -114,12 +114,12 @@ def test_runners_install_webkit_only_for_edhrec_source_jobs():
     assert 'python -m playwright install --with-deps "$browser"' in installer
     assert "BUILD_STYLE_EDHREC_TRANSPORT: webkit" in collect
     assert "install_playwright_browser.sh webkit" not in plan + following_jobs
-    assert "vars.BUILD_STYLE_BROWSER_REQUESTS_PER_SECOND || '1'" in distributed
+    assert "vars.BUILD_STYLE_BROWSER_REQUESTS_PER_SECOND || '0.8'" in distributed
     legacy = (ROOT / ".github/workflows/build-commander-styles.yml").read_text()
     install = legacy.split("      - name: Install the EDHREC document browser\n", 1)[1].split("      - name:", 1)[0]
     assert "inputs.power_only != true && inputs.validate_power != true && inputs.rebuild_only != true" in install
     assert "BUILD_STYLE_EDHREC_TRANSPORT: webkit" in legacy
-    assert "vars.BUILD_STYLE_BROWSER_REQUESTS_PER_SECOND || '1.5'" in legacy
+    assert "vars.BUILD_STYLE_BROWSER_REQUESTS_PER_SECOND || '0.8'" in legacy
     assert "BUILD_STYLE_EDHREC_RATE_APPROVAL: webkit-1.5rps-2026-11-14" in legacy
 
 

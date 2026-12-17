@@ -448,12 +448,14 @@ Only the coordinator updates shared queue state and publishes finished reports.
 The existing `--workers 1` option retains sequential queue behavior for local
 experiments; `--workers 2` enables opposite-end ownership.
 
-Production EDHREC collection has a ceiling of **one request per second per
-runner**. Each runner shares its limiter across all commander and preview
-threads and applies any lower configured or learned ceiling. The immutable
-plan records the per-runner ceiling, and published batch rates combine the
-runners. Earlier [browser rate tests](browser_rate_test_2026-11-14.md)
-measured short, single-runner stages under a previous configuration.
+Production EDHREC collection is configured for **0.8 requests per second per
+runner** through `BUILD_STYLE_BROWSER_REQUESTS_PER_SECOND`. Sixteen runners
+have a combined ceiling of **12.8 requests per second**. Each runner shares
+its limiter across all commander and preview threads and applies any lower
+learned ceiling. The plan fixes the per-runner ceiling when a batch starts,
+so configuration changes take effect with the next batch. Earlier
+[browser rate tests](browser_rate_test_2026-11-14.md) measured short,
+single-runner stages under a previous configuration.
 
 An HTTP 429 stops the batch and persists a ceiling 25% below the rate at the
 response. A confirmed HTTP 302 to the HTTPS EDHREC `/rate-limit` route also
