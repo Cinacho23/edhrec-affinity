@@ -24,7 +24,7 @@ import time
 from zoneinfo import ZoneInfo
 
 from edhrec_affinity.build_styles.capacity import plan_capacity
-from edhrec_affinity.build_styles.eligibility import commander_is_eligible, valid_deck_count
+from edhrec_affinity.build_styles.eligibility import commander_is_eligible, commander_popularity_key, valid_deck_count
 from edhrec_affinity.build_styles.sources import EDHREC_MAX_REQUESTS_PER_SECOND, edhrec_request_rate, edhrec_worker_rate
 from edhrec_affinity.build_styles.rate_events import confirmed_rate_stop
 
@@ -344,7 +344,7 @@ def plan(base, index, output_dir, runners, generation, *, pilot=False, requests_
             and not records.get(slug, {}).get("coverage_complete")
             and records.get(slug, {}).get("status") not in {"analysis_pending", "ineligible", "blocked"}
             and not ((retry := timestamp(records.get(slug, {}).get("retry_after"))) and retry > now())]
-        candidates.sort(key=lambda slug: (-remaining(rows[slug], records.get(slug, {})), slug))
+        candidates.sort(key=lambda slug: commander_popularity_key(rows[slug]))
         if len(candidates) < 2:
             raise ValueError("Pilot requires two network-ready commanders with at least 2,000 remaining previews each")
         selected = set(candidates[:2])
@@ -352,6 +352,12 @@ def plan(base, index, output_dir, runners, generation, *, pilot=False, requests_
         selected = set(rows)
     if len(selected) < runners:
         raise ValueError("Each distributed runner needs at least one eligible commander")
+    published = {slug for slug in selected if (base / f"{slug}.json").exists()}
+    due = selected
+    if not pilot:
+        with tempfile.TemporaryDirectory(prefix="distributed-queue-") as scratch:
+            planned = production_queue_plan({**state, "commanders": records}, list(rows.values()), published, Path(scratch))
+            due = set(planned["selected"])
     assignments = {str(i): [] for i in range(runners)}
     claimed = set()
     if not pilot:
@@ -371,15 +377,21 @@ def plan(base, index, output_dir, runners, generation, *, pilot=False, requests_
     # report to the same runner with the smallest unfinished network frame.
     offline_counts = {worker: sum(remaining(rows[s], records.get(s, {})) == 0 for s in slugs)
                       for worker, slugs in assignments.items()}
-    for slug in sorted(selected - claimed, key=lambda s: (-remaining(rows[s], records.get(s, {})), s)):
-        requests = remaining(rows[slug], records.get(slug, {}))
-        worker = min(assignments, key=lambda key: (
-            offline_counts[key] if requests == 0 else loads[key], len(assignments[key]), int(key)))
-        assignments[worker].append(slug)
-        loads[worker] += requests
-        if requests == 0:
-            offline_counts[worker] += 1
-    report_hashes = {slug: digest(base / f"{slug}.json") if (base / f"{slug}.json").exists() else None for slug in selected}
+    # Spread each group of highest-ranked due commanders across the pool.
+    # Estimated work decides which free runner gets each commander.
+    ranked = sorted(selected - claimed, key=lambda slug: (slug not in due, commander_popularity_key(rows[slug])))
+    for start in range(0, len(ranked), runners):
+        free_workers = set(assignments)
+        for slug in ranked[start:start + runners]:
+            requests = remaining(rows[slug], records.get(slug, {}))
+            worker = min(free_workers, key=lambda key: (
+                offline_counts[key] if requests == 0 else loads[key], len(assignments[key]), int(key)))
+            free_workers.remove(worker)
+            assignments[worker].append(slug)
+            loads[worker] += requests
+            if requests == 0:
+                offline_counts[worker] += 1
+    report_hashes = {slug: digest(base / f"{slug}.json") if slug in published else None for slug in selected}
     manifest = {"schema_version": 1, "generation": generation, "created_at": now().isoformat(),
         "runners": runners, "pilot": pilot, "min_total_decks": 200,
         "base_state_sha256": digest(state_path) if state_path.exists() else None,
@@ -399,6 +411,7 @@ def plan(base, index, output_dir, runners, generation, *, pilot=False, requests_
             and not (state.get("blocked_until") or state.get("block_reason") or state.get("source_stop"))):
         previous_rate = previous_total / previous_runners
     for worker, slugs in assignments.items():
+        slugs.sort(key=lambda slug: commander_popularity_key(rows[slug]))
         control = previous.get(worker) if isinstance(previous.get(worker), dict) else {}
         saved_rate = source_rate(control.get("source_rate", seed))
         # Older checkpoints stored the configured clamp as a learned rate even

@@ -25,6 +25,11 @@ def valid_deck_count(value: Any) -> int | None:
     return None
 
 
+def commander_popularity_key(row: dict) -> tuple[int, str]:
+    """Put the largest reported deck count first, with stable ties."""
+    return -(valid_deck_count(row.get("total_decks")) or 0), row["commander_slug"]
+
+
 def validate_minimum(value: Any) -> int:
     minimum = valid_deck_count(value)
     if minimum is None or minimum < MIN_COMMANDER_DECKS:

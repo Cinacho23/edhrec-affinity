@@ -627,14 +627,16 @@ def batch_args(tmp_path, *extra):
     ])
 
 
-def test_batch_prioritizes_unsampled_before_refresh_and_obeys_hard_limit(tmp_path):
+def test_batch_orders_stale_and_unsampled_commanders_by_popularity_within_limit(tmp_path):
     args = batch_args(tmp_path, "--max-commanders", "1")
     write_json(args.output_dir / "commander-a.json", report(date="2026-01-01T00:00:00+00:00"))
+    assert [row["commander_slug"] for row in batch.select_commanders(args)] == ["commander-a"]
+    write_json(args.output_dir / "commander-a.json", report(date="2026-10-18T00:00:00+00:00"))
     assert [row["commander_slug"] for row in batch.select_commanders(args)] == ["commander-b"]
     write_json(args.output_dir / "commander-b.json", report("commander-b", date="2026-10-18T00:00:00+00:00"))
     assert [row["commander_slug"] for row in batch.select_commanders(args)] == ["commander-c"]
     write_json(args.output_dir / "commander-c.json", report("commander-c", date="2026-10-18T00:00:00+00:00"))
-    assert [row["commander_slug"] for row in batch.select_commanders(args)] == ["commander-a"]
+    assert batch.select_commanders(args) == []
 
 
 def test_batch_supports_explicit_eligible_commander_and_offline_dry_run(tmp_path):
@@ -856,7 +858,7 @@ def test_capped_reports_expand_without_waiting_for_refresh_but_complete_report_s
     assert batch.select_commanders(args)[0]["commander_slug"] == "commander-b"
 
 
-def test_partial_collection_retains_durable_state_and_rotates_with_new_coverage(tmp_path):
+def test_partial_collection_retains_durable_state_and_popularity_order(tmp_path):
     args = batch_args(tmp_path, "--max-commanders", "1", "--prune-completed-cache")
     def partial(parsed):
         assert parsed.sample_decks is None
@@ -871,7 +873,7 @@ def test_partial_collection_retains_durable_state_and_rotates_with_new_coverage(
     assert (args.output_dir / "_collection/previews/commander-a.json.gz").exists()
     args.max_commanders = 0
     queue = [row["commander_slug"] for row in batch.select_commanders(args)]
-    assert "commander-a" in queue and "commander-b" in queue
+    assert queue == ["commander-a", "commander-b", "commander-c"]
 
 
 def test_export_removes_legacy_tags_from_all_models_without_changing_cards_primers_or_rating(tmp_path):

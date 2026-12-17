@@ -111,9 +111,11 @@ def test_complete_collection_is_saved_analyzed_and_published_separately(tmp_path
 
 
 @pytest.mark.parametrize("count", [1, 5, 6])
-def test_two_workers_claim_opposite_ends_and_meet_without_duplicates(tmp_path, count):
+def test_two_workers_claim_most_built_first_without_duplicates(tmp_path, count):
     args = options(tmp_path, workers=2, analysis_workers=2)
     inventory = rows(*[f"commander-{index:02}" for index in range(count)])
+    for index, row in enumerate(inventory):
+        row["total_decks"] += index
     barrier = threading.Barrier(min(2, count))
     active, calls, limiters = set(), [], []
     lock = threading.Lock()
@@ -134,18 +136,19 @@ def test_two_workers_claim_opposite_ends_and_meet_without_duplicates(tmp_path, c
 
     result = execute(args, inventory, collect, saved_analyzer([]))
     assignments = result["worker_assignments"]
-    assert assignments[0] == {"worker": 0, "direction": "top", "commander_slug": "commander-00"}
+    assert assignments[0] == {"worker": 0, "direction": "top", "commander_slug": f"commander-{count - 1:02}"}
     if count > 1:
-        assert assignments[1] == {"worker": 1, "direction": "bottom",
-                                  "commander_slug": f"commander-{count - 1:02}"}
+        assert assignments[1] == {"worker": 1, "direction": "top",
+                                  "commander_slug": f"commander-{count - 2:02}"}
+    assert [claim["commander_slug"] for claim in assignments] == [row["commander_slug"] for row in reversed(inventory)]
     assert len(calls) == len(set(calls)) == count
     assert set(result["completed"]) == {row["commander_slug"] for row in inventory}
     assert len({id(limiter) for limiter in limiters}) == 1
-    assert result["collection_strategy"] == "opposite_ends"
+    assert result["collection_strategy"] == "popularity_desc"
     assert checkpoint(args)["pipeline"]["collection_workers"] == {}
 
 
-def test_opposite_workers_complete_their_partial_frame_and_analysis_before_moving_on(tmp_path):
+def test_workers_complete_their_partial_frame_and_analysis_before_moving_on(tmp_path):
     args = options(tmp_path, workers=2, analysis_workers=2)
     visits, worker_current = {}, {}
     lock = threading.Lock()
@@ -170,7 +173,7 @@ def test_opposite_workers_complete_their_partial_frame_and_analysis_before_movin
     assert len(result["worker_assignments"]) == 5
 
 
-def test_opposite_worker_claims_resume_saved_partial_decks_after_a_run_budget(tmp_path):
+def test_saved_partial_claims_resume_in_popularity_order_after_a_run_budget(tmp_path):
     args = options(tmp_path, workers=2, analysis_workers=2, max_runtime_seconds=2)
     barrier, lock = threading.Barrier(2), threading.Lock()
     ticks = [0]
@@ -186,23 +189,24 @@ def test_opposite_worker_claims_resume_saved_partial_decks_after_a_run_budget(tm
     first = execute(args, rows("a", "b", "c", "z"), partial, saved_analyzer([]),
                     monotonic=lambda: ticks[0])
     assert first["time_budget_reached"]
-    assert checkpoint(args)["pipeline"]["collection_workers"] == {"0": "a", "1": "z"}
+    assert checkpoint(args)["pipeline"]["collection_workers"] == {"0": "a", "1": "b"}
     calls = []
 
     def resumed(settings, **_):
         calls.append((settings.collection_worker, settings.commander))
-        if settings.commander in {"a", "z"}:
+        if settings.commander in {"a", "b"}:
             assert settings.collection_state.read_bytes() == settings.commander.encode()
         return evidence(settings.commander, frame=200, loaded=200, new_attempts=150)
 
-    second = execute(options(tmp_path, workers=2, analysis_workers=2), rows("a", "b", "c", "z"),
+    inventory = [*rows("a", "b", "c", "z"), {"commander_slug": "new-high", "total_decks": 9000}]
+    second = execute(options(tmp_path, workers=2, analysis_workers=2), inventory,
                      resumed, saved_analyzer([]))
-    assert set(calls[:2]) == {(0, "a"), (1, "z")}
-    assert set(second["completed"]) == {"a", "b", "c", "z"}
+    assert set(calls[:2]) == {(0, "a"), (1, "new-high")}
+    assert set(second["completed"]) == {"a", "b", "c", "z", "new-high"}
     assert checkpoint(args)["pipeline"]["collection_workers"] == {}
 
 
-def test_bottom_worker_uses_the_unfinished_priority_phase_before_completed_refreshes(tmp_path):
+def test_equal_popularity_uses_slug_order_for_new_and_stale_commanders(tmp_path):
     args = options(tmp_path, workers=2, analysis_workers=2)
     old = NOW - timedelta(days=args.refresh_after_days)
     atomic_json(args.output_dir / "_collection/state.json", {"schema_version": 1, "commanders": {
@@ -212,7 +216,7 @@ def test_bottom_worker_uses_the_unfinished_priority_phase_before_completed_refre
     atomic_json(args.output_dir / "z-refresh.json", {"commander_slug": "z-refresh"})
     result = execute(args, rows("a", "b", "c", "z-refresh"),
                      lambda settings, **_: evidence(settings.commander), saved_analyzer([]))
-    assert [assignment["commander_slug"] for assignment in result["worker_assignments"][:2]] == ["a", "c"]
+    assert [assignment["commander_slug"] for assignment in result["worker_assignments"]] == ["a", "b", "c", "z-refresh"]
 
 
 def test_saved_claims_outside_a_scoped_batch_cannot_reserve_all_worker_slots(tmp_path):
@@ -230,7 +234,7 @@ def test_saved_claims_outside_a_scoped_batch_cannot_reserve_all_worker_slots(tmp
     assert result["completed"] == calls == ["a"]
 
 
-def test_rate_block_from_one_end_stops_both_and_preserves_claims_for_cooldown(tmp_path):
+def test_rate_block_stops_both_workers_and_preserves_claims_for_cooldown(tmp_path):
     args = options(tmp_path, workers=2)
     barrier, blocked_event = threading.Barrier(2), threading.Event()
     calls = []
@@ -249,14 +253,14 @@ def test_rate_block_from_one_end_stops_both_and_preserves_claims_for_cooldown(tm
         pytest.fail("A blocked shared limiter cannot issue another source request")
 
     first = execute(args, rows("a", "b", "c", "z"), blocked, saved_analyzer([]))
-    assert set(calls) == {"a", "z"}
+    assert set(calls) == {"a", "b"}
     assert first["blocked"] and not first["continuation_needed"]
     assert first["source_rate"]["throttles"] == 1
-    assert checkpoint(args)["pipeline"]["collection_workers"] == {"0": "a", "1": "z"}
+    assert checkpoint(args)["pipeline"]["collection_workers"] == {"0": "a", "1": "b"}
     execute(args, rows("a", "b", "c", "z"),
             lambda *_, **__: pytest.fail("The shared cooldown must stop both workers"),
             saved_analyzer([]), checked=NOW + timedelta(minutes=30))
-    assert checkpoint(args)["pipeline"]["collection_workers"] == {"0": "a", "1": "z"}
+    assert checkpoint(args)["pipeline"]["collection_workers"] == {"0": "a", "1": "b"}
 
 
 def chunked_collector(ticks, progress, calls, *, frames=None):
@@ -291,7 +295,7 @@ def test_time_sliced_full_frames_finish_before_visiting_the_entire_catalog(tmp_p
         assert report["collection"]["target_mode"] == "all"
 
 
-def test_saved_partial_finishes_before_a_new_equal_sized_frame_on_the_next_job(tmp_path):
+def test_saved_partial_finishes_when_it_still_has_the_highest_popularity(tmp_path):
     args = options(tmp_path, max_runtime_seconds=2, max_preview_seconds=1)
     ticks, progress, calls, analyzed = [0], {}, [], []
     collect = chunked_collector(ticks, progress, calls)
@@ -300,7 +304,8 @@ def test_saved_partial_finishes_before_a_new_equal_sized_frame_on_the_next_job(t
     assert checkpoint(args)["commanders"]["partial"]["current_previews"] == 100
     calls.clear()
     ticks[0] = 0
-    second = execute(args, rows("a-new", "partial"), collect, saved_analyzer(analyzed),
+    inventory = [*rows("a-new"), {"commander_slug": "partial", "total_decks": 4000}]
+    second = execute(args, inventory, collect, saved_analyzer(analyzed),
                      checked=NOW + timedelta(minutes=31), monotonic=lambda: ticks[0])
     assert second["completed"] == []
     assert second["deferred_analyses"] == ["partial"]
@@ -312,24 +317,19 @@ def test_saved_partial_finishes_before_a_new_equal_sized_frame_on_the_next_job(t
     assert third["completed"] == ["partial"]
 
 
-def test_two_large_frames_do_not_monopolize_a_small_queued_commander(tmp_path):
+def test_popular_commanders_keep_priority_over_smaller_remaining_frames(tmp_path):
     args = options(tmp_path, max_runtime_seconds=8, max_preview_seconds=1)
     ticks, progress, calls, analyzed = [0], {}, [], []
-    # Catalog counts may initially underestimate the actual available index.
-    # Once each large frame is discovered, its continuation must yield to the
-    # smaller remaining frame instead of trading priority with the other giant.
-    frames = {"a-giant": 100_000, "b-giant": 100_000, "c-small": 200}
-    result = execute(args, rows(*frames), chunked_collector(ticks, progress, calls, frames=frames),
+    frames = {"a-giant": 100_000, "b-giant": 60_000, "c-small": 200}
+    inventory = [{"commander_slug": slug, "total_decks": total} for slug, total in frames.items()]
+    result = execute(args, inventory, chunked_collector(ticks, progress, calls, frames=frames),
                      saved_analyzer(analyzed), monotonic=lambda: ticks[0])
-    assert "c-small" in result["completed"]
-    assert set(calls[:2]) == {"a-giant", "b-giant"}
-    assert progress["a-giant"] < frames["a-giant"] and progress["b-giant"] < frames["b-giant"]
-    report = json.loads((args.output_dir / "c-small.json").read_text())
-    assert report["collection"]["complete"] is True
-    assert report["collection"]["previews_loaded"] == 200
+    assert result["time_budget_reached"] and result["completed"] == []
+    assert calls == ["a-giant"] * 8
+    assert checkpoint(args)["commanders"]["a-giant"]["current_previews"] == 400
 
 
-def test_completed_report_refresh_waits_for_the_unfinished_backlog(tmp_path):
+def test_popular_stale_report_is_refreshed_before_less_popular_new_work(tmp_path):
     args = options(tmp_path, max_runtime_seconds=4, max_preview_seconds=1)
     old = NOW - timedelta(days=args.refresh_after_days)
     atomic_json(args.output_dir / "_collection/state.json", {"schema_version": 1, "commanders": {
@@ -338,13 +338,14 @@ def test_completed_report_refresh_waits_for_the_unfinished_backlog(tmp_path):
                       "model_policy": model_policy(args),
                       "current_previews": 200, "verified_at": old.isoformat()},
     }})
-    atomic_json(args.output_dir / "a-refresh.json", {"commander_slug": "a-refresh"})
+    atomic_json(args.output_dir / "a-refresh.json", {"commander_slug": "a-refresh", "collection": {}})
     ticks, progress, calls, analyzed = [0], {}, [], []
-    result = execute(args, rows("a-refresh", "new"), chunked_collector(ticks, progress, calls),
+    inventory = [{"commander_slug": "a-refresh", "total_decks": 9000}, *rows("new")]
+    result = execute(args, inventory, chunked_collector(ticks, progress, calls),
                      saved_analyzer(analyzed), monotonic=lambda: ticks[0])
     assert result["completed"] == []
-    assert result["deferred_analyses"] == ["new"]
-    assert "a-refresh" not in calls
+    assert result["deferred_analyses"] == ["a-refresh"]
+    assert "new" not in calls
 
 
 def test_sixty_day_refresh_keeps_the_last_complete_report_until_a_new_fit(tmp_path):
@@ -848,7 +849,8 @@ def test_short_identity_repair_preserves_both_sticky_frames_and_their_parsed_dec
             ticks[0] += 1
         return evidence(slug, frame=200, loaded=100, new_attempts=50, complete=False)
 
-    inventory = rows("a-partial", "m-dfc", "z-partial")
+    inventory = [{"commander_slug": slug, "total_decks": total}
+                 for slug, total in (("a-partial", 3000), ("m-dfc", 1000), ("z-partial", 2500))]
     result = execute(args, inventory, collect, saved_analyzer(analyzed), monotonic=lambda: ticks[0])
     assert calls[0] == (0, "m-dfc")
     assert set(calls[1:]) == {(0, "a-partial"), (1, "z-partial")}

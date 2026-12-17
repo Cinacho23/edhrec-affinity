@@ -106,6 +106,29 @@ def test_plan_is_disjoint_balanced_and_enforces_population_minimum(tmp_path):
     assert core.load_manifest(inputs / "manifest.json") == manifest
 
 
+def test_plan_spreads_the_most_built_due_commanders_across_16_workers(tmp_path):
+    totals = {f"due-{index:02d}": 40_000 - 700 * index for index in range(32)}
+    totals.update({f"current-{index:02d}": 50_000 for index in range(10)})
+    base, index, state = setup(tmp_path, totals=totals)
+    policy = core.production_queue_plan(state, list(core.inventory(index).values()), set(totals), tmp_path / "policy")
+    for slug, total in totals.items():
+        if slug.startswith("current-"):
+            state["commanders"][slug] = {"status": "fitted", "coverage_complete": True,
+                "frame_decks": total, "current_previews": total, "verified_at": core.now().isoformat(),
+                "model_policy": policy["model_policy"], "tag_label_policy": policy["tag_label_policy"]}
+    state["commanders"]["due-00"] = {"status": "collecting", "frame_decks": 40_000, "current_previews": 39_900}
+    write(base / core.STATE, state)
+
+    manifest = core.plan(base, index, tmp_path / "ranked-plan", 16, "popularity-order", requests_per_second=0.8)
+
+    first_due = set()
+    for worker in manifest["workers"]:
+        due = [slug for slug in worker["commanders"] if slug.startswith("due-")]
+        assert due == sorted(due)
+        first_due.add(due[0])
+    assert first_due == {f"due-{index:02d}" for index in range(16)}
+
+
 def test_checkpoint_and_merge_preserve_original_provider_stop_diagnostics(tmp_path):
     base, inputs, manifest = planned(tmp_path)
     stop = {"provider": "scryfall", "endpoint": "https://api.scryfall.com/cards/collection",

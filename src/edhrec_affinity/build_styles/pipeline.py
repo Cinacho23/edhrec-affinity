@@ -21,7 +21,7 @@ import httpx
 
 from .capacity import plan_capacity
 from .analysis import tag_label_policy
-from .eligibility import CommanderBelowMinimum, commander_is_eligible, valid_deck_count, validate_minimum
+from .eligibility import CommanderBelowMinimum, commander_is_eligible, commander_popularity_key, validate_minimum
 from .sources import (
     BudgetExpired, CommanderAliasCatalog, PreviewTransport, RequestLimiter, SourceBlocked,
     commander_names, source_time, edhrec_request_rate,
@@ -309,44 +309,32 @@ def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monot
                 or not deck_data_current(record, now()))
 
     def collection_priority(slug):
-        record = state["commanders"].get(slug, {})
-        published = (args.output_dir / f"{slug}.json").exists()
-        # Finish queued models and upgrade existing reports before expanding
-        # the catalog. Policy upgrades reuse their saved preview checkpoints.
-        phase = (0 if record.get("status") == "analysis_pending" else
-                 1 if record.get("coverage_complete") and published and
-                     (record.get("tag_label_policy") != label_policy
-                      or record.get("model_policy") != current_model_policy
-                      or slug in identity_upgrades) else
-                 3 if record.get("coverage_complete") and published else 2)
-        frame = valid_deck_count(record.get("frame_decks")) or valid_deck_count(rows_by_slug[slug].get("total_decks"))
-        loaded = valid_deck_count(record.get("current_previews")) or 0
-        remaining = max(0, frame - loaded)
-        return (phase, remaining, not bool(loaded), record.get("attempted_at", ""), slug)
+        return commander_popularity_key(rows_by_slug[slug])
 
     queue = sorted((slug for slug in rows_by_slug if eligible(slug)), key=collection_priority)
     if args.max_commanders:
         queue = queue[:args.max_commanders]
     summary["selected"] = list(queue)
-    # A single coordinator owns this queue and its durable claims. Opposite
-    # ends apply within the current priority phase: refreshing a completed
-    # report must not jump ahead of unfinished collection or model upgrades.
-    two_ended = args.workers > 1
-    directions = {worker: "top" if worker % 2 == 0 else "bottom" for worker in range(args.workers)}
+    workers = range(args.workers)
+    track_claims = args.workers > 1
     assignments = {}
     saved_assignments = cycle.get("collection_workers", {})
     saved_cooldown = source_time(state.get("blocked_until"))
-    if two_ended and isinstance(saved_assignments, dict):
-        for worker in directions:
+    paused = state.get("block_reason") == "access_restriction" or saved_cooldown and saved_cooldown > observed_at
+    # Only the highest-ranked work gets a worker slot after a restart. The
+    # saved previews of a lower-ranked partial frame stay with its commander.
+    first_claims = set(queue[:args.workers])
+    if track_claims and isinstance(saved_assignments, dict):
+        for worker in workers:
             slug = saved_assignments.get(str(worker))
             if (isinstance(slug, str) and slug in rows_by_slug and slug not in assignments.values()
-                    and (slug in queue or saved_cooldown is not None and saved_cooldown > now())
+                    and (slug in first_claims or paused)
                     and state["commanders"].get(slug, {}).get("status")
                     in {"collecting", "blocked", "analysis_pending"}):
                 assignments[worker] = slug
-    summary["worker_assignments"] = [{"worker": worker, "direction": directions[worker],
+    summary["worker_assignments"] = [{"worker": worker, "direction": "top",
         "commander_slug": slug, "resumed": True} for worker, slug in assignments.items()]
-    summary["collection_strategy"] = "opposite_ends" if two_ended else "priority_queue"
+    summary["collection_strategy"] = "popularity_desc"
 
     def release_assignment(slug):
         for worker, assigned in list(assignments.items()):
@@ -356,41 +344,36 @@ def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monot
     def next_commander(worker):
         # A short, source-free repair may run before a sticky partial frame.
         # Keep that frame's durable claim so its worker resumes it afterward.
-        repairs = [slug for slug in queue if slug in identity_upgrades
-                   and slug not in assignments.values()
-                   and not args.refresh
-                   and state["commanders"].get(slug, {}).get("tag_label_policy") == label_policy
-                   and not state["commanders"].get(slug, {}).get("model_upgrade_needs_collection")]
-        if repairs:
-            slug = repairs[-1] if two_ended and directions[worker] == "bottom" else repairs[0]
-            queue.remove(slug)
-            return slug
+        repair = next((slug for slug in queue if slug in identity_upgrades
+                       and slug not in assignments.values()
+                       and not args.refresh
+                       and state["commanders"].get(slug, {}).get("tag_label_policy") == label_policy
+                       and not state["commanders"].get(slug, {}).get("model_upgrade_needs_collection")), None)
+        if repair is not None:
+            queue.remove(repair)
+            return repair
         if worker in assignments:
             # A partial frame retains its worker, including while its durable
-            # evidence is being analyzed. It cannot be claimed from the other
-            # end, and its worker cannot skip to a different commander.
+            # evidence is being analyzed.
             slug = assignments[worker]
             if slug not in queue:
                 return None
             queue.remove(slug)
             return slug
-        available = [slug for slug in queue if slug not in assignments.values()]
-        if not available:
+        slug = next((slug for slug in queue if slug not in assignments.values()), None)
+        if slug is None:
             return None
-        phase = collection_priority(available[0])[0]
-        candidates = [slug for slug in available if collection_priority(slug)[0] == phase]
-        slug = candidates[-1] if two_ended and directions[worker] == "bottom" else candidates[0]
         queue.remove(slug)
-        if two_ended:
+        if track_claims:
             assignments[worker] = slug
-        summary["worker_assignments"].append({"worker": worker, "direction": directions[worker],
+        summary["worker_assignments"].append({"worker": worker, "direction": "top",
                                                "commander_slug": slug})
         return slug
 
     def checkpoint():
         cycle["collection_workers"] = {str(worker): slug for worker, slug in assignments.items()}
-        summary["collection_workers"] = [{"worker": worker, "direction": directions[worker],
-            "commander_slug": assignments.get(worker)} for worker in directions]
+        summary["collection_workers"] = [{"worker": worker, "direction": "top",
+            "commander_slug": assignments.get(worker)} for worker in workers]
         elapsed = max(0.0, monotonic() - started)
         planning_rows = [row for row in rows if not (
             state["commanders"].get(row["commander_slug"], {}).get("status") == "ineligible"
@@ -571,7 +554,7 @@ def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monot
                     summary["time_budget_reached"] = True
                 active_collection_workers = {getattr(context, "collection_worker", 0)
                     for _, context in network_jobs.values()}
-                for worker in directions:
+                for worker in workers:
                     if (not accepting or not queue or len(network_jobs) >= args.workers or limiter.blocked
                             or (deadline is not None and monotonic() >= deadline)):
                         break
@@ -588,7 +571,7 @@ def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monot
                     visits[slug] = visits.get(slug, 0) + 1
                     options = collection_options(args, slug, remaining_time)
                     options.collection_worker = worker
-                    options.collection_direction = directions[worker]
+                    options.collection_direction = "top"
                     previous = state["commanders"].get(slug, {})
                     if not previous.get("published_collection") and previous.get("analysis_version"):
                         # Retain the last completed evidence before this visit can
@@ -715,10 +698,7 @@ def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monot
                                         atomic_json(destination, report)
                                         summary["publish_needed"] = True
                                 if new_attempts:
-                                    # A finite visit must not send useful partial
-                                    # work behind thousands of untouched frames.
-                                    # Reapply the same remaining-work priority;
-                                    # other small frames can still outrank a giant.
+                                    # Continue a partial frame at its popularity rank.
                                     queue.append(slug)
                                     queue.sort(key=collection_priority)
                                 elif limiter.budget_expired:

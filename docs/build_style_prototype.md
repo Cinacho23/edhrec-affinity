@@ -430,23 +430,20 @@ The October 2026 catalog contains 6,750 commanders; 3,374 currently have at leas
 
 The **Update commander build styles** workflow uses `--pipeline`: rolling
 30-minute batches use two commander collection workers, preview downloads, and
-two independent model processes. The commander queue retains its existing
-priority phases: saved model work and upgrades, unfinished collection, then
-finished reports due for refresh. Within the highest available phase, the first
-worker claims from the front and the second from the back of the ordering by
-estimated remaining work. A near-complete commander and a larger unfinished
-commander can therefore advance together without making routine refreshes jump
-ahead of unfinished collection.
+two independent model processes. Eligible commanders that are due for collection
+are ordered from highest to lowest by the current EDHREC index's total deck
+count. Equal counts are ordered by commander slug. New commanders, partial
+collections, and commanders due for refresh use this order.
+
+The distributed planner spreads successive groups of the most popular unclaimed
+commanders due across the runners. Estimated remaining work helps distribute
+each group. Each runner takes the highest-ranked available work in its shard.
 
 A worker keeps its commander through partial collection slices and final
-analysis publication before claiming another. Claims are saved in
-`_collection/state.json` alongside parsed deck checkpoints, so a restart resumes
-unfinished work rather than duplicating another worker's commander. Once the
-two ends meet, active collection and model work must still finish before the
-queue is complete. Model fitting can overlap the other worker's collection.
-Only the coordinator updates shared queue state and publishes finished reports.
-The existing `--workers 1` option retains sequential queue behavior for local
-experiments; `--workers 2` enables opposite-end ownership.
+analysis publication during a batch. A new batch ranks the queue again and uses
+the saved previews when it reaches each partial collection. Cached model work
+can run alongside collection. Only the coordinator updates shared queue state
+and publishes finished reports.
 
 Production EDHREC collection is configured for **0.8 requests per second per
 runner** through `BUILD_STYLE_BROWSER_REQUESTS_PER_SECOND`. Sixteen runners
@@ -519,7 +516,7 @@ access block.
 
 Collection has no fixed completion deadline by default. Build Discovery and capacity summaries distinguish the configured ceiling, learned operating ceiling, completed HTTP requests, remaining work, fastest request-only collection time, measured projection, pending analysis and unavailable previews. The fastest estimate assumes the learned rate can be sustained and includes known cooldown time; latency, retries, model fitting and runner gaps can extend it. Until a source rate has been learned, the configured ceiling supplies only a provisional lower bound. Neither the first throttled response nor that provisional bound establishes an exact permanent source limit. A later weekly snapshot date starts a new collection cycle without resetting learned rates or source ages.
 
-Source freshness remains independent of completion estimates. `--freshness-target-hours` controls the age used to classify verification checks; it does not create a completion deadline. Existing deck lists, report dates, source ages, retries, learned limits and cooldowns survive collector restarts. The four-day source-check indicator describes recent verification. After 60 days since the oldest relevant deck or index check, the website warns that the deck data is stale and the rolling queue makes the commander eligible for a routine refresh after unfinished collection. The last completed report and its saved decks remain available through partial refreshes. The report only gains a newer verification date when the source checks support it. Build Discovery lists eligible commanders with saved previews under Collection in progress. Commander name and total deck count filters find those rows while they await a completed report. The last published checkpoint supplies the saved, verified and indexed counts.
+Source freshness remains independent of completion estimates. `--freshness-target-hours` controls the age used to classify verification checks; it does not create a completion deadline. Existing deck lists, report dates, source ages, retries, learned limits and cooldowns survive collector restarts. The four-day source-check indicator describes recent verification. After 60 days since the oldest relevant deck or index check, the website warns that the deck data is stale and the commander joins the collection queue at its popularity rank. The last completed report and its saved decks remain available through partial refreshes. The report only gains a newer verification date when the source checks support it. Build Discovery lists eligible commanders with saved previews under Collection in progress. Commander name and total deck count filters find those rows while they await a completed report. The last published checkpoint supplies the saved, verified and indexed counts.
 
 The per-run 30-minute budget limits both collection and submission of new model work. Already running models have a 120-second grace period; unfinished CPU processes are then stopped and their saved inputs remain `analysis_pending`. Subsequent runs prioritize those inputs without downloading their decks again. EDHREC and Scryfall request streams stop starting new requests at the same deadline. A run-budget pause is not a source rate limit or a failed deck, and does not create a retry cooldown. Completed results remain publishable even when other analyses are deferred.
 

@@ -25,7 +25,7 @@ from edhrec_affinity.build_styles.analysis import tag_label_policy
 from edhrec_affinity.build_styles.__main__ import parse_max_components
 from edhrec_affinity.build_styles.collection import parse_sample_decks
 from edhrec_affinity.build_styles.eligibility import (
-    MIN_COMMANDER_DECKS, commander_is_eligible, valid_deck_count, validate_minimum,
+    MIN_COMMANDER_DECKS, commander_is_eligible, commander_popularity_key, validate_minimum,
 )
 
 
@@ -144,9 +144,9 @@ def select_commanders(args: argparse.Namespace) -> list[dict]:
     if requested - known:
         raise ValueError(f"Commanders not in the index: {', '.join(sorted(requested - known))}")
     state = read_checkpoint(args)
-    selected, expanding, upgrades, refreshable = [], [], [], []
+    selected = []
     snapshot = datetime.strptime(args.snapshot_date, "%Y-%m-%d").replace(tzinfo=timezone.utc)
-    for row in sorted(rows, key=lambda row: (-(valid_deck_count(row.get("total_decks")) or 0), row["commander_slug"])):
+    for row in sorted(rows, key=commander_popularity_key):
         slug = row["commander_slug"]
         if requested and slug not in requested:
             continue
@@ -156,31 +156,16 @@ def select_commanders(args: argparse.Namespace) -> list[dict]:
         if not args.refresh and future_date(attempt.get("retry_after")):
             continue
         if not args.refresh and (attempt.get("status") == "collecting" or preview_expansion_needed(args, slug)):
-            expanding.append(row)
+            selected.append(row)
             continue
         if not args.refresh and label_policy_upgrade_needed(args, slug):
-            upgrades.append(row)
+            selected.append(row)
             continue
         existing_dates = [date for directory in [args.output_dir, args.seed_dir]
                           if (date := sample_date(directory / f"{slug}.json", slug)) is not None]
-        if not args.refresh and existing_dates:
-            most_recent = max(existing_dates)
-            if (snapshot - most_recent).days >= args.refresh_after_days:
-                refreshable.append((most_recent, row))
+        if not args.refresh and existing_dates and (snapshot - max(existing_dates)).days < args.refresh_after_days:
             continue
         selected.append(row)
-    # Alternate new coverage and expansion; rotate unfinished commanders so one
-    # very large index cannot monopolize every scheduled run.
-    expanding.sort(key=lambda row: (state["commanders"].get(row["commander_slug"], {}).get("attempted_at", ""),
-                                   -float(row.get("total_decks") or 0), row["commander_slug"]))
-    queue = []
-    for index in range(max(len(selected), len(expanding))):
-        if index < len(expanding):
-            queue.append(expanding[index])
-        if index < len(selected):
-            queue.append(selected[index])
-    selected = upgrades + queue
-    selected.extend(row for _, row in sorted(refreshable, key=lambda item: (item[0], item[1]["commander_slug"])))
     return selected[:args.max_commanders] if args.max_commanders else selected
 
 
