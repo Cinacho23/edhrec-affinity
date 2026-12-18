@@ -164,7 +164,7 @@ def shutdown_executor(executor, *, terminate: bool = False) -> None:
         process.join(timeout=1)
 
 
-def collection_options(args, slug: str, remaining_seconds: float):
+def collection_options(args, slug: str, remaining_seconds: float, *, watchlisted=False):
     from .__main__ import parser
 
     options = parser().parse_args(["--commander", slug, "--no-html"])
@@ -181,6 +181,7 @@ def collection_options(args, slug: str, remaining_seconds: float):
                                              options.max_tags, min_tag_fraction=options.min_tag_fraction,
                                              main_tag_fraction=options.main_tag_fraction)["main_minimum_decks"]
     options.min_total_decks = validate_minimum(args.min_total_decks)
+    options.watchlisted = watchlisted
     options.request_delay, options.preview_workers = args.request_delay, args.preview_workers
     options.source_max_age_hours, options.index_max_age_hours = args.source_max_age_hours, args.index_max_age_hours
     options.target_completion_hours = args.target_completion_hours
@@ -191,7 +192,7 @@ def collection_options(args, slug: str, remaining_seconds: float):
 
 
 def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monotonic=time.monotonic,
-                 analysis_executor_factory=None, now=None) -> dict:
+                 analysis_executor_factory=None, now=None, watched_slugs=None) -> dict:
     from .__main__ import collect_evidence
     from .card_metadata import MetadataRepository
 
@@ -221,6 +222,9 @@ def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monot
     prior_throttles = source_rate.get("throttles", 0)
     if isinstance(prior_throttles, bool) or not isinstance(prior_throttles, int) or prior_throttles < 0:
         raise ValueError("Invalid source throttle count")
+    watchlisted = watched_slugs is not None
+    if watchlisted:
+        rows = [row for row in rows if row["commander_slug"] in watched_slugs]
     requested = set(args.commanders or [])
     known = {row["commander_slug"] for row in rows}
     if requested - known:
@@ -229,11 +233,11 @@ def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monot
     label_policy = tag_label_policy(args.min_tag_decks, getattr(args, "main_tag_decks", None), args.max_tags,
                                    min_tag_fraction=getattr(args, "min_tag_fraction", 0.01),
                                    main_tag_fraction=getattr(args, "main_tag_fraction", 0.03))
-    if any(row["commander_slug"] in requested and not commander_is_eligible(row.get("total_decks"), minimum)
-           for row in rows):
+    if not watchlisted and any(row["commander_slug"] in requested and not commander_is_eligible(row.get("total_decks"), minimum)
+                               for row in rows):
         raise ValueError(f"Requested commanders must each have at least {minimum} total decks")
     rows = [row for row in rows if (not requested or row["commander_slug"] in requested)
-            and commander_is_eligible(row.get("total_decks"), minimum)]
+            and (watchlisted or commander_is_eligible(row.get("total_decks"), minimum))]
     rows_by_slug = {row["commander_slug"]: row for row in rows}
     # Only affected saved inputs need this repair. Ordinary commanders keep
     # their fitted models and the shared source queue keeps its current work.
@@ -283,7 +287,7 @@ def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monot
                          "sample_decks": args.sample_decks, "refresh": args.refresh},
                "automatic_continuation_allowed": (not args.commanders and not args.max_commanders
                                                    and args.sample_decks is None and not args.refresh),
-               "min_total_decks": minimum, "tag_label_policy": label_policy,
+               "min_total_decks": 0 if watchlisted else minimum, "tag_label_policy": label_policy,
                "model_policy": current_model_policy, "model_upgrades_deferred": [],
                "commander_identity_upgrades": sorted(identity_upgrades),
                "reanalyzed_from_cache": [], "skipped": [],
@@ -298,7 +302,7 @@ def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monot
     def eligible(slug):
         record = state["commanders"].get(slug, {})
         retry = source_time(record.get("retry_after"))
-        if retry and retry > now() and not args.refresh:
+        if retry and retry > now() and not args.refresh and not (watchlisted and record.get("status") == "ineligible"):
             return False
         return (args.refresh or record.get("status") not in {"fitted", "insufficient_data"}
                 or record.get("tag_label_policy") != label_policy
@@ -511,7 +515,7 @@ def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monot
             except (OSError, EOFError, ValueError, KeyError, TypeError, AttributeError):
                 pending_policy = None
             if pending_policy == label_policy:
-                options = collection_options(args, slug, args.max_preview_seconds)
+                options = collection_options(args, slug, args.max_preview_seconds, watchlisted=watchlisted)
                 pending["analysis_version"] = evidence_version(pending, options)
                 save_evidence(evidence_path, pending)
                 analysis_queue.append((slug, evidence_path, options))
@@ -569,7 +573,7 @@ def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monot
                     if slug not in visits:
                         visited_count += 1
                     visits[slug] = visits.get(slug, 0) + 1
-                    options = collection_options(args, slug, remaining_time)
+                    options = collection_options(args, slug, remaining_time, watchlisted=watchlisted)
                     options.collection_worker = worker
                     options.collection_direction = "top"
                     previous = state["commanders"].get(slug, {})

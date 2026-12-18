@@ -135,11 +135,13 @@ def validate_review(state, *, now, source_run_id, restored_run_id=None, summary=
     return stop_controls(state)
 
 
-def known_preview(root, commander):
+def known_preview(root, commander, watchlist=None):
     sources = root / "_collection/sources"
     candidates = [sources / commander / "decks.json"]
     candidates.extend(path for path in sorted(sources.glob("*/decks.json")) if path not in candidates)
     for path in candidates:
+        if watchlist is not None and path.parent.name not in watchlist:
+            continue
         if path.is_symlink():
             raise ValueError("Review source inputs cannot be symlinks")
         try:
@@ -204,10 +206,12 @@ class Recorder:
         pass  # The caller owns the single shared HTTP client.
 
 
-def check_services(root, commander, rate, *, client=None, now=utcnow, transport="http"):
+def check_services(root, commander, rate, *, client=None, now=utcnow, transport="http", watchlist=None):
     """Check the exact collection routes once, with no alternate-route fallback."""
     rate = edhrec_request_rate(rate)
-    checks, preview = [], known_preview(root, commander)
+    if watchlist is not None and commander not in watchlist:
+        raise ValueError("The review commander is outside the collection watchlist")
+    checks, preview = [], known_preview(root, commander, watchlist)
     if transport not in {"http", "webkit"}:
         raise ValueError("Unknown review transport")
     if transport == "webkit" and preview is None:
@@ -328,7 +332,7 @@ def release_controls(state, proof, *, now):
 
 
 def review(root, source_run_id, output, *, restored_run_id, summary_file=None, expected_state_sha256=None,
-           commander=DEFAULT_COMMANDER, client=None, now=utcnow, transport=None):
+           commander=DEFAULT_COMMANDER, client=None, now=utcnow, transport=None, watchlist=None):
     root, output = Path(root), Path(output)
     state_path = root / STATE
     if root.resolve() in output.resolve().parents or output.resolve() == root.resolve():
@@ -354,7 +358,7 @@ def review(root, source_run_id, output, *, restored_run_id, summary_file=None, e
         rate = min([1.0, *[value for value in rates if value is not None]])
         if transport == "webkit":
             rate = min(rate, edhrec_request_rate(float(os.environ.get("REQUESTS_PER_SECOND", "0.1"))))
-        proof.update(check_services(root, commander, rate, client=client, now=now, transport=transport))
+        proof.update(check_services(root, commander, rate, client=client, now=now, transport=transport, watchlist=watchlist))
         proof["completed_at"] = now().isoformat()
         if proof["passed"]:
             if state_path.read_bytes() != state_bytes:
@@ -380,11 +384,15 @@ def main():
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--summary-file", type=Path)
     parser.add_argument("--expected-state-sha256")
-    parser.add_argument("--commander", default=DEFAULT_COMMANDER)
+    parser.add_argument("--commander")
+    parser.add_argument("--watchlist", type=Path)
     args = parser.parse_args()
+    from edhrec_affinity.build_styles.watchlist import load_watchlist
+    watchlist = load_watchlist(args.watchlist) if args.watchlist else None
+    commander = args.commander or (next(iter(watchlist)) if watchlist is not None else DEFAULT_COMMANDER)
     result = review(args.build_styles_dir, args.source_run_id, args.output, restored_run_id=args.restored_run_id,
                     summary_file=args.summary_file,
-                    expected_state_sha256=args.expected_state_sha256, commander=args.commander)
+                    expected_state_sha256=args.expected_state_sha256, commander=commander, watchlist=watchlist)
     print(json.dumps(result, allow_nan=False))
     return 0 if result["released"] else 1
 

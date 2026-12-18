@@ -5,6 +5,7 @@ import Layout from "./components/Layout";
 import HomePage from "./pages/HomePage";
 import CommanderSearchPage from "./pages/CommanderSearchPage";
 import CommanderDetailPage from "./pages/CommanderDetailPage";
+import CommanderWatchPage from "./pages/CommanderWatchPage";
 import BuildDiscoveryPage from "./pages/BuildDiscoveryPage";
 import GlobalLeaderboardPage from "./pages/GlobalLeaderboardPage";
 import TagExplorerPage from "./pages/TagExplorerPage";
@@ -26,6 +27,7 @@ export default function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/commanders" element={<CommanderSearchPage />} />
         <Route path="/commanders/:commanderSlug" element={<CommanderDetailPage />} />
+        <Route path="/commander-watch" element={<CommanderWatchPage />} />
         <Route path="/build-discovery" element={<BuildDiscoveryPage />} />
         <Route path="/synergy-deck" element={<Suspense fallback={<p className="page" role="status">Loading Synergy Deck…</p>}><SynergyDeckPage /></Suspense>} />
         <Route path="/leaderboard" element={<GlobalLeaderboardPage />} />

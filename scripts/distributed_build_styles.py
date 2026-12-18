@@ -27,6 +27,7 @@ from edhrec_affinity.build_styles.capacity import plan_capacity
 from edhrec_affinity.build_styles.eligibility import commander_is_eligible, commander_popularity_key, valid_deck_count
 from edhrec_affinity.build_styles.sources import EDHREC_MAX_REQUESTS_PER_SECOND, edhrec_request_rate, edhrec_worker_rate
 from edhrec_affinity.build_styles.rate_events import confirmed_rate_stop
+from edhrec_affinity.build_styles.watchlist import load_watchlist, watch_index
 
 SCHEMA_VERSION = 1
 SEED_REQUEST_RATE = EDHREC_MAX_REQUESTS_PER_SECOND
@@ -120,7 +121,7 @@ def checked_state(value, owned=None):
     return value
 
 
-def inventory(path):
+def inventory(path, watchlist=None):
     rows = read_json(path)
     if not isinstance(rows, list):
         raise ValueError("Commander index must be a list")
@@ -131,8 +132,11 @@ def inventory(path):
         slug = identifier(row.get("commander_slug"))
         if slug in found:
             raise ValueError("Duplicate commander index identity")
-        if commander_is_eligible(row.get("total_decks")):
+        included = slug in watchlist if watchlist is not None else commander_is_eligible(row.get("total_decks"))
+        if included:
             found[slug] = deepcopy(row)
+    if watchlist is not None:
+        return {row["commander_slug"]: row for row in watch_index(found.values(), watchlist)}
     return found
 
 
@@ -293,6 +297,10 @@ def load_manifest(path):
             raise ValueError("Invalid shard archive identity")
         if not re.fullmatch(r"[0-9a-f]{64}", worker.get("archive_sha256", "")):
             raise ValueError("Invalid shard archive hash")
+    if "watchlist" in manifest:
+        watchlist = manifest["watchlist"]
+        if not isinstance(watchlist, list) or not watchlist or not owned <= {identifier(slug) for slug in watchlist}:
+            raise ValueError("Worker assignment exceeds the recorded watchlist")
     return manifest
 
 
@@ -309,13 +317,13 @@ def marker(manifest, worker):
             "commanders": worker["commanders"]}
 
 
-def plan(base, index, output_dir, runners, generation, *, pilot=False, requests_per_second=None):
+def plan(base, index, output_dir, runners, generation, *, pilot=False, requests_per_second=None, watchlist=None):
     base, output_dir = Path(base), Path(output_dir)
     if type(runners) is not int or not 2 <= runners <= 16 or pilot and runners != 2:
         raise ValueError("Use 2 to 16 runners; a pilot requires exactly two")
     configured_rate = edhrec_worker_rate(requests_per_second) if requests_per_second is not None else None
     generation = generation_id(generation)
-    rows = inventory(index)
+    rows = inventory(index, watchlist)
     state_path = base / STATE
     state = checked_state(read_json(state_path)) if state_path.exists() else {"schema_version": 1, "commanders": {}}
     distributed = state.get("distributed", {})
@@ -356,7 +364,8 @@ def plan(base, index, output_dir, runners, generation, *, pilot=False, requests_
     due = selected
     if not pilot:
         with tempfile.TemporaryDirectory(prefix="distributed-queue-") as scratch:
-            planned = production_queue_plan({**state, "commanders": records}, list(rows.values()), published, Path(scratch))
+            planned = production_queue_plan({**state, "commanders": records}, list(rows.values()), published,
+                                            Path(scratch), watched_slugs=watchlist)
             due = set(planned["selected"])
     assignments = {str(i): [] for i in range(runners)}
     claimed = set()
@@ -393,11 +402,13 @@ def plan(base, index, output_dir, runners, generation, *, pilot=False, requests_
                 offline_counts[worker] += 1
     report_hashes = {slug: digest(base / f"{slug}.json") if slug in published else None for slug in selected}
     manifest = {"schema_version": 1, "generation": generation, "created_at": now().isoformat(),
-        "runners": runners, "pilot": pilot, "min_total_decks": 200,
+        "runners": runners, "pilot": pilot, "min_total_decks": 0 if watchlist is not None else 200,
         "base_state_sha256": digest(state_path) if state_path.exists() else None,
         "base_report_sha256": report_hashes, "inventory": list(rows.values()), "workers": []}
     if configured_rate is not None:
         manifest["request_rate"] = configured_rate
+    if watchlist is not None:
+        manifest["watchlist"] = list(watchlist)
     output_dir.mkdir(parents=True, exist_ok=True)
     seed = source_rate(state.get("source_rate", {}))
     global_cooldown = timestamp(state.get("blocked_until")) if not previous else None
@@ -564,7 +575,7 @@ def expected_worker_pause(summary, checked_at):
             and (stop.get("retry_at") is None or retry is not None and observed <= retry <= until))
 
 
-def production_queue_plan(state, rows, published, scratch):
+def production_queue_plan(state, rows, published, scratch, *, watched_slugs=None):
     """Reuse the production dry-run queue for freshness and policy decisions.
 
     Only existence receipts are needed: the pipeline returns before loading
@@ -583,7 +594,7 @@ def production_queue_plan(state, rows, published, scratch):
     atomic_json(scratch / STATE, state)
     for slug in published:
         (scratch / f"{slug}.json").touch()
-    return run_pipeline(args, rows, now=now)
+    return run_pipeline(args, rows, now=now, watched_slugs=watched_slugs)
 
 
 def merge(base, manifest_path, results, inputs, output_summary, *, generation=None):
@@ -726,7 +737,8 @@ def merge(base, manifest_path, results, inputs, output_summary, *, generation=No
         rows = manifest["inventory"]
         published = {r["commander_slug"] for r in rows if (base / f"{r['commander_slug']}.json").exists()}
         published.update(name[:-5] for _, name, _ in pending_copies if "/" not in name and name.endswith(".json"))
-        due = production_queue_plan(merged, rows, published, Path(temporary) / "due-plan")
+        due = production_queue_plan(merged, rows, published, Path(temporary) / "due-plan",
+                                    watched_slugs=manifest.get("watchlist"))
         selected = set(due["selected"])
         planning_rows = [r for r in rows if not (merged["commanders"].get(r["commander_slug"], {}).get("status") == "ineligible"
                                                 and r["commander_slug"] not in selected)]
@@ -806,7 +818,7 @@ def merge(base, manifest_path, results, inputs, output_summary, *, generation=No
             "capacity": capacity, "measured_request_rate": measured,
             "new_previews_attempted": sum(int(s.get("pipeline_summary", {}).get("new_previews_attempted") or 0) for s in actual_summaries),
             "deck_rebuild": deck_rebuild,
-            "min_total_decks": 200, "no_fixed_completion_deadline": True,
+            "min_total_decks": manifest.get("min_total_decks", 200), "no_fixed_completion_deadline": True,
             "model_policy": due["model_policy"], "tag_label_policy": due["tag_label_policy"]}
         sizes, growth, delta = archive_sizes, 0, 0
         for archive_path, name, target in pending_copies:
@@ -866,6 +878,7 @@ def main():
     p.add_argument("--generation", required=True)
     p.add_argument("--pilot", action="store_true")
     p.add_argument("--requests-per-second", type=float)
+    p.add_argument("--watchlist", type=Path)
     p = sub.add_parser("extract")
     p.add_argument("--archive", type=Path, required=True)
     p.add_argument("--destination", type=Path, required=True)
@@ -887,7 +900,8 @@ def main():
     args = parser.parse_args()
     if args.command == "plan":
         result = plan(args.build_styles_dir, args.commander_index, args.output_dir, args.runners, args.generation,
-                      pilot=args.pilot, requests_per_second=args.requests_per_second)
+                      pilot=args.pilot, requests_per_second=args.requests_per_second,
+                      watchlist=load_watchlist(args.watchlist) if args.watchlist else None)
     elif args.command == "extract":
         owned = None
         if bool(args.manifest) != (args.worker is not None):

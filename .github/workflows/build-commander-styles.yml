@@ -199,6 +199,7 @@ jobs:
           state_hash="$(sha256sum "${STYLES_DIR}/_collection/state.json" | cut -d ' ' -f 1)"
           python scripts/review_build_style_access.py --build-styles-dir "${STYLES_DIR}" \
             --source-run-id "${ACCESS_REVIEW_RUN_ID}" --restored-run-id "${RESTORED_RUN_ID}" \
+            --watchlist frontend/src/config/commander-watchlist.json \
             --summary-file data/build-style-artifact/access-review-source/build_style_batch.json \
             --expected-state-sha256 "${state_hash}" \
             --output data/build-style-artifact/access-review.json
@@ -225,6 +226,9 @@ jobs:
           mkdir -p data/build-style-artifact
           curl --fail --silent --show-error --retry 2 \
             https://cinacho23.github.io/edhrec-affinity/data/latest/commanders/index.json \
+            --output data/build-style-artifact/commander_index.json
+          python scripts/update_commander_watch.py --watchlist frontend/src/config/commander-watchlist.json \
+            --from-index data/build-style-artifact/commander_index.json \
             --output data/build-style-artifact/commander_index.json
           if curl --fail --silent --show-error --retry 2 \
             https://cinacho23.github.io/edhrec-affinity/data/latest/site_manifest.json \
@@ -282,6 +286,7 @@ jobs:
             analysis_workers=1
           fi
           args=(--fetch --commander-index data/build-style-artifact/commander_index.json
+                --watchlist frontend/src/config/commander-watchlist.json
                 --output-dir "${STYLES_DIR}" --snapshot-date "${SAMPLE_DATE}"
                 --max-commanders "${MAX_COMMANDERS}" --sample-decks "${SAMPLE_DECKS}"
                 --max-components "${MAX_COMPONENTS}" --min-total-decks 200

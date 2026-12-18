@@ -89,6 +89,21 @@ def checkpoint(args):
     return json.loads((args.output_dir / "_collection/state.json").read_text())
 
 
+def test_watched_pipeline_calls_source_only_for_the_tracked_commander(tmp_path):
+    args = options(tmp_path)
+    inventory = [{"commander_slug": "untracked", "total_decks": 2000},
+                 {"commander_slug": "watched", "total_decks": 6}]
+    calls = []
+
+    def collect(settings, **_):
+        assert settings.watchlisted
+        calls.append(settings.commander)
+        return evidence(settings.commander)
+
+    result = execute(args, inventory, collect, saved_analyzer([]), watched_slugs={"watched"})
+    assert result["selected"] == result["completed"] == calls == ["watched"]
+
+
 def test_complete_collection_is_saved_analyzed_and_published_separately(tmp_path):
     args = options(tmp_path)
     collected, analyzed = [], []

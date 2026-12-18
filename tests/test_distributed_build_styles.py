@@ -129,6 +129,25 @@ def test_plan_spreads_the_most_built_due_commanders_across_16_workers(tmp_path):
     assert first_due == {f"due-{index:02d}" for index in range(16)}
 
 
+def test_watched_batch_keeps_untracked_checkpoint_and_collects_small_commander(tmp_path):
+    base, index, state = setup(tmp_path, totals={"untracked": 20_000, "watched": 500, "small": 6})
+    state["commanders"]["untracked"] = {"status": "collecting", "current_previews": 20}
+    write(base / core.STATE, state)
+    untracked = (base / "untracked.json").read_bytes()
+    previews = base / "_collection/previews/untracked.json.gz"
+    untracked_previews = previews.read_bytes()
+    inputs = tmp_path / "plan"
+    plan = core.plan(base, index, inputs, 2, "run-123", watchlist={"watched": "Watched", "small": "Small"})
+    assert {slug for worker in plan["workers"] for slug in worker["commanders"]} == {"watched", "small"}
+    assert plan["min_total_decks"] == 0
+    for worker in plan["workers"]:
+        run_worker(tmp_path, inputs, plan, worker["id"])
+    assert merge(tmp_path, base, inputs)["min_total_decks"] == 0
+    assert (base / "untracked.json").read_bytes() == untracked
+    assert previews.read_bytes() == untracked_previews
+    assert core.read_json(base / core.STATE)["commanders"]["untracked"] == state["commanders"]["untracked"]
+
+
 def test_checkpoint_and_merge_preserve_original_provider_stop_diagnostics(tmp_path):
     base, inputs, manifest = planned(tmp_path)
     stop = {"provider": "scryfall", "endpoint": "https://api.scryfall.com/cards/collection",

@@ -27,6 +27,7 @@ from edhrec_affinity.build_styles.collection import parse_sample_decks
 from edhrec_affinity.build_styles.eligibility import (
     MIN_COMMANDER_DECKS, commander_is_eligible, commander_popularity_key, validate_minimum,
 )
+from edhrec_affinity.build_styles.watchlist import load_watchlist
 
 
 def read_index(path: Path) -> list[dict]:
@@ -139,6 +140,9 @@ def select_commanders(args: argparse.Namespace) -> list[dict]:
     tag_label_policy(args.min_tag_decks, args.main_tag_decks, args.max_tags,
                      min_tag_fraction=args.min_tag_fraction, main_tag_fraction=args.main_tag_fraction)
     rows = read_index(args.commander_index)
+    watchlist = load_watchlist(args.watchlist) if getattr(args, "watchlist", None) else None
+    if watchlist is not None:
+        rows = [row for row in rows if row["commander_slug"] in watchlist]
     requested = set(args.commanders or [])
     known = {row["commander_slug"] for row in rows}
     if requested - known:
@@ -150,10 +154,11 @@ def select_commanders(args: argparse.Namespace) -> list[dict]:
         slug = row["commander_slug"]
         if requested and slug not in requested:
             continue
-        if not commander_is_eligible(row.get("total_decks"), minimum):
+        if watchlist is None and not commander_is_eligible(row.get("total_decks"), minimum):
             continue
         attempt = state["commanders"].get(slug, {})
-        if not args.refresh and future_date(attempt.get("retry_after")):
+        if (not args.refresh and future_date(attempt.get("retry_after"))
+                and not (watchlist is not None and attempt.get("status") == "ineligible")):
             continue
         if not args.refresh and (attempt.get("status") == "collecting" or preview_expansion_needed(args, slug)):
             selected.append(row)
@@ -173,7 +178,8 @@ def run_batch(args: argparse.Namespace, *, runner: Callable | None = None, monot
     if args.pipeline:
         from edhrec_affinity.build_styles.pipeline import run_pipeline
 
-        return run_pipeline(args, read_index(args.commander_index), monotonic=monotonic)
+        watchlist = load_watchlist(args.watchlist) if getattr(args, "watchlist", None) else None
+        return run_pipeline(args, read_index(args.commander_index), monotonic=monotonic, watched_slugs=watchlist)
     from edhrec_affinity.build_styles.__main__ import parser as build_parser, run
     from edhrec_affinity.build_styles.sources import SourceBlocked
 
@@ -242,7 +248,9 @@ def run_batch(args: argparse.Namespace, *, runner: Callable | None = None, monot
         if args.fetch:
             argv.append("--fetch")
         try:
-            report = runner(build_parser().parse_args(argv))
+            parsed = build_parser().parse_args(argv)
+            parsed.watchlisted = bool(getattr(args, "watchlist", None))
+            report = runner(parsed)
             if report.get("collection", {}).get("blocked"):
                 raise SourceBlocked("EDHREC collection blocked; batch stopped")
             if report.get("commander_slug") != slug:
@@ -347,7 +355,8 @@ def parser() -> argparse.ArgumentParser:
     cli.add_argument("--snapshot-date", default=datetime.now(ZoneInfo("America/Toronto")).date().isoformat(),
                      help="YYYY-MM-DD cache snapshot; reuse the date to resume without refetching")
     cli.add_argument("--fetch", action="store_true", help="Fetch missing public EDHREC pages; otherwise cache only")
-    cli.add_argument("--pipeline", action="store_true", help="Overlap full-catalog collection and model workers with rate-based completion estimates")
+    cli.add_argument("--pipeline", action="store_true", help="Overlap commander collection and model workers with rate-based completion estimates")
+    cli.add_argument("--watchlist", type=Path, help="Restrict decklist collection to these commander slugs")
     cli.add_argument("--workers", type=int, default=6, help="Concurrent commander collectors sharing one source request budget")
     cli.add_argument("--preview-workers", type=int, default=16, help="Concurrent preview downloads per commander")
     cli.add_argument("--analysis-workers", type=int, default=2, help="Independent CPU model processes")

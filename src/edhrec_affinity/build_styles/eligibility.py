@@ -52,8 +52,8 @@ def commander_is_eligible(value: Any, minimum: int = MIN_COMMANDER_DECKS) -> boo
     return count is not None and count >= minimum
 
 
-def require_eligible_commander(value: Any, minimum: int = MIN_COMMANDER_DECKS) -> int:
-    minimum = validate_minimum(minimum)
+def require_eligible_commander(value: Any, minimum: int = MIN_COMMANDER_DECKS, *, watchlisted: bool = False) -> int:
+    minimum = 0 if watchlisted else validate_minimum(minimum)
     count = valid_deck_count(value)
     if count is None:
         raise ValueError("Commander page must report a nonnegative whole deck count")

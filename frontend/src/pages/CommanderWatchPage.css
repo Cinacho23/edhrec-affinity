@@ -1,0 +1,33 @@
+.commander-watch > p {
+  margin-top: 0;
+}
+
+.commander-watch__table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.commander-watch__table th,
+.commander-watch__table td {
+  padding: .75rem .5rem;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.commander-watch__table th:nth-child(n+2),
+.commander-watch__table td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.commander-watch__table td {
+  white-space: nowrap;
+}
+
+.commander-watch__table tbody th {
+  font-weight: 500;
+}
+
+.commander-watch__table tbody tr:last-child > * {
+  border-bottom: 0;
+}

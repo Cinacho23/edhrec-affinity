@@ -116,6 +116,9 @@ jobs:
           curl --fail --silent --show-error --retry 2 \
             https://cinacho23.github.io/edhrec-affinity/data/latest/commanders/index.json \
             --output data/distributed-plan/shared/commander_index.json
+          python scripts/update_commander_watch.py --watchlist frontend/src/config/commander-watchlist.json \
+            --from-index data/distributed-plan/shared/commander_index.json \
+            --output data/distributed-plan/shared/commander_index.json
           if ! curl --fail --silent --show-error --retry 2 \
             https://cinacho23.github.io/edhrec-affinity/data/latest/site_manifest.json \
             --output data/distributed-plan/shared/site_manifest.json; then
@@ -153,6 +156,7 @@ jobs:
           PY
           args=(plan --build-styles-dir "${STYLES_DIR}"
                 --commander-index data/distributed-plan/shared/commander_index.json
+                --watchlist frontend/src/config/commander-watchlist.json
                 --output-dir data/distributed-plan --generation "${GITHUB_RUN_ID}"
                 --requests-per-second "${REQUESTS_PER_SECOND}")
           runners="$(python -c 'import json; print(json.load(open("data/distributed-plan/shared/config.json"))["runners"])')"
@@ -446,6 +450,7 @@ jobs:
           timeout --signal=INT --kill-after=30s "$((COLLECT_SECONDS + 180))s" \
             python scripts/build_site_build_styles.py --fetch --pipeline \
               --commander-index data/distributed-shared/owned-commander-index.json \
+              --watchlist frontend/src/config/commander-watchlist.json \
               --output-dir "${STYLES_DIR}" --snapshot-date "${sample_date}" \
               --max-runtime-seconds "${COLLECT_SECONDS}" --worker-grace-seconds 120 \
               --workers 2 --preview-workers 16 --analysis-workers 2 \

@@ -1,0 +1,51 @@
+name: Refresh Commander Watch
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+      timezone: "America/Toronto"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: commander-watch-refresh
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Fetch counts and ranks for the watchlist
+        env:
+          PYTHONPATH: src
+        run: |
+          python scripts/update_commander_watch.py --watchlist frontend/src/config/commander-watchlist.json \
+            --output "$RUNNER_TEMP/commander-watch.json"
+      - name: Publish the daily snapshot
+        run: |
+          set -euo pipefail
+          ref=refs/heads/codex/commander-watch-data
+          directory="$RUNNER_TEMP/commander-watch-data"
+          if git ls-remote --exit-code --heads origin "$ref" > /dev/null; then
+            git fetch --no-tags origin "$ref"
+            git worktree add --detach "$directory" FETCH_HEAD
+          else
+            [[ $? == 2 ]]
+            git worktree add --detach "$directory" HEAD
+            git -C "$directory" switch --orphan commander-watch-snapshot
+          fi
+          cp "$RUNNER_TEMP/commander-watch.json" "$directory/commander-watch.json"
+          git -C "$directory" add commander-watch.json
+          if git -C "$directory" diff --cached --quiet; then exit 0; fi
+          git -C "$directory" -c user.name=github-actions[bot] \
+            -c user.email=41898282+github-actions[bot]@users.noreply.github.com \
+            commit -m "Refresh Commander Watch counts"
+          git -C "$directory" push origin "HEAD:$ref"

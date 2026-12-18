@@ -40,7 +40,8 @@ def collect_evidence(args: argparse.Namespace, *, limiter=None, preview_transpor
         card = payload["container"]["json_dict"]["card"]
         if card.get("url") and card["url"] != f"/commanders/{slug}":
             raise ValueError("The cache contains a different commander; select a separate cache directory")
-        require_eligible_commander(card.get("num_decks", payload.get("num_decks_avg")), minimum)
+        require_eligible_commander(card.get("num_decks", payload.get("num_decks_avg")), minimum,
+                                   watchlisted=getattr(args, "watchlisted", False))
         # A valid commander page can contain no mature card measurements. Deck
         # analysis can still proceed, or record an honest insufficient sample.
         base = parse_profile(payload, "all", "All builds", allow_empty=True)
@@ -169,7 +170,8 @@ def analyze_evidence(args: argparse.Namespace, evidence: dict) -> dict:
     """CPU work over a saved input; no EDHREC or Scryfall requests in this phase."""
     normalize_commander_evidence(evidence)
     slug, card, base = evidence["slug"], evidence["card"], evidence["base"]
-    require_eligible_commander(base.get("deck_count"), getattr(args, "min_total_decks", MIN_COMMANDER_DECKS))
+    require_eligible_commander(base.get("deck_count"), getattr(args, "min_total_decks", MIN_COMMANDER_DECKS),
+                               watchlisted=getattr(args, "watchlisted", False))
     label_policy = tag_label_policy(args.min_tag_decks, args.main_tag_decks, args.max_tags,
                                    min_tag_fraction=args.min_tag_fraction, main_tag_fraction=args.main_tag_fraction)
     profiles, decks, collection = evidence["profiles"], evidence["decks"], evidence["collection"]
