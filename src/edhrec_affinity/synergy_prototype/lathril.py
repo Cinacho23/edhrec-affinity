@@ -68,10 +68,11 @@ _INTERACTION = re.compile(r"\b(?:destroy|exile) (?:up to (?:one|two) )?target\b[
                           r"|\bdestroy all (?:artifacts|enchantments|non-elf creatures)\b"
                           r"|\bexile all creatures with (?:mana value|power)\b")
 _BOARD_DRAIN = re.compile(r"\b(?:target opponent|each opponent) loses (?:life equal to|x life, where x is)"
-                          r"\b[^.\n]{0,130}\b(?:elf|elves|creatures|greatest number)\b")
+                          r"\b[^.\n]{0,130}\b(?:elf|elves|creatures|greatest number)\b|"
+                          r"\bwhenever another creature dies, each opponent loses 1 life\b")
 _TEAM_FINISH = re.compile(r"\bcreatures you control (?:gain trample and )?get \+(?:[3-9]\d*|x)/[+-]"
                            r"|\bcreatures you control get \+\d{2,}/[+-]")
-_ELF_RECOVERY = re.compile(r"\breturn\b[^.\n]{0,70}\b(?:elf|elves|creature cards)\b[^.\n]{0,75}"
+_ELF_RECOVERY = re.compile(r"\breturn\b[^.\n]{0,70}\b(?:elf|elves|creature cards?)\b[^.\n]{0,75}"
                            r"\bfrom your graveyard\b[^.\n]{0,55}\b(?:to your hand|to the battlefield)\b")
 
 _NOTES = {
@@ -109,7 +110,10 @@ def classify_spell(card, price_cents=0):
         roles.add("Early Elves")
     mana = _MANA.search(text)
     forest_untap = bool(re.search(r"(?m)^\{t\}: untap target forest\.", text))
-    land_ramp = _LAND_RAMP.search(text) and ("Creature" not in types or "enters" in text)
+    first_level = "level up {1}{g}" in text and "level 1-4\n" in text and "{t}: add {g}{g}." in text
+    land_ramp = ((_LAND_RAMP.search(text) and ("Creature" not in types or "enters" in text))
+                 or "enters, look at the top five cards of your library" in text
+                 and "put a land card from among them onto the battlefield" in text)
     elf_mana = elf and (mana or " you control: add " in text) and (
         _ELF_MANA.search(text) or "spend this mana only to cast elf spells" in text)
     if mana or land_ramp or elf_mana or forest_untap:
@@ -119,7 +123,7 @@ def classify_spell(card, price_cents=0):
     if re.search(r'\belves you control have "\{t\}: add \{[bg]\}', text):
         roles.update(("Elf mana", "Mana acceleration"))
     if (cost and 0 < value <= 3 and "{X}" not in cost
-            and (land_ramp or forest_untap or mana and not (_MANA_GATE.search(mana[1]) or "level up" in text))):
+            and (land_ramp or forest_untap or first_level or mana and not (_MANA_GATE.search(mana[1]) or "level up" in text))):
         roles.add("Early ramp")
         if elf and (mana or forest_untap) and value <= 2:
             roles.add("Early Elf mana")
@@ -148,7 +152,8 @@ def classify_spell(card, price_cents=0):
         if _ELF_PUMP.search(mode_text):
             roles.add("Elf anthem")
         team_untap = _ELVES_UNTAP_THEMSELVES.search(mode_text)
-        if team_untap or _UNTAP.search(mode_text):
+        upkeep_lock = "doesn't untap during its controller's untap step" in mode_text
+        if team_untap or _UNTAP.search(mode_text) and not upkeep_lock:
             roles.add("Untap support")
             if team_untap or _UNTAP_TEAM.search(mode_text):
                 roles.add("Team untap")
@@ -219,10 +224,11 @@ def _policy(ramp):
                               "The search pairs Elf density with combat access, token production, untaps, and payoffs.")
 
 
-def build_candidates(catalog, rank, prices, *, profiles=PROFILES):
+def build_candidates(catalog, rank, prices, *, profiles=PROFILES, bracket_plan=None):
     return build_solo_candidates(
         catalog, rank, prices, commander=COMMANDER_KEYS, profiles=profiles, policy_for_ramp=_policy,
         priorities=_PRIORITIES, strategy_bonus=_strategy_bonus, tribe="Elf", land_utility=land_utility, utility_slots=2,
+        bracket_plan=bracket_plan,
         extra_roles=("Early Elves", "Repeatable Elf tokens", "Elf mana", "Team untap", "Elf recovery", "Ability haste", "Combat setup"))
 
 

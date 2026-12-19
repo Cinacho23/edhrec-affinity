@@ -1,6 +1,6 @@
 {
     "schema_version": 1,
-    "generated_at": "2026-12-19T16:27:39.605706+00:00",
+    "generated_at": "2026-12-19T20:39:20.432414+00:00",
     "deck": {
         "status": "generated",
         "name": "Yuna, Grand Summoner",
@@ -69,6 +69,21 @@
                 "synergy_score": null,
                 "synergy_signal": null,
                 "scryfall_uri": "https://scryfall.com/card/otj/267/botanical-sanctum?utm_source=api"
+            },
+            {
+                "name": "Bountiful Promenade",
+                "quantity": 1,
+                "type_line": "Land",
+                "mana_cost": "",
+                "mana_value": 0.0,
+                "roles": [
+                    "Lands"
+                ],
+                "primary_role": "Lands",
+                "oracle_id": "761cb262-f83b-4a99-9345-b773182a7671",
+                "synergy_score": null,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/msc/226/bountiful-promenade?utm_source=api"
             },
             {
                 "name": "Branchloft Pathway // Boulderloft Pathway",
@@ -266,23 +281,8 @@
                 "scryfall_uri": "https://scryfall.com/card/ima/240/horizon-canopy?utm_source=api"
             },
             {
-                "name": "Idyllic Grange",
-                "quantity": 1,
-                "type_line": "Land — Plains",
-                "mana_cost": "",
-                "mana_value": 0.0,
-                "roles": [
-                    "Lands"
-                ],
-                "primary_role": "Lands",
-                "oracle_id": "23d349a0-e441-40b8-b634-13e61440a7c8",
-                "synergy_score": null,
-                "synergy_signal": null,
-                "scryfall_uri": "https://scryfall.com/card/eld/246/idyllic-grange?utm_source=api"
-            },
-            {
                 "name": "Island",
-                "quantity": 4,
+                "quantity": 5,
                 "type_line": "Basic Land — Island",
                 "mana_cost": "",
                 "mana_value": 0.0,
@@ -297,7 +297,7 @@
             },
             {
                 "name": "Plains",
-                "quantity": 3,
+                "quantity": 4,
                 "type_line": "Basic Land — Plains",
                 "mana_cost": "",
                 "mana_value": 0.0,
@@ -339,21 +339,6 @@
                 "synergy_score": null,
                 "synergy_signal": null,
                 "scryfall_uri": "https://scryfall.com/card/msc/260/rejuvenating-springs?utm_source=api"
-            },
-            {
-                "name": "Sea of Clouds",
-                "quantity": 1,
-                "type_line": "Land",
-                "mana_cost": "",
-                "mana_value": 0.0,
-                "roles": [
-                    "Lands"
-                ],
-                "primary_role": "Lands",
-                "oracle_id": "672e190d-8ea0-4a2e-b74f-5d35304631e4",
-                "synergy_score": null,
-                "synergy_signal": null,
-                "scryfall_uri": "https://scryfall.com/card/clb/360/sea-of-clouds?utm_source=api"
             },
             {
                 "name": "Seachrome Coast",
@@ -431,21 +416,6 @@
                 "scryfall_uri": "https://scryfall.com/card/mh3/235/windswept-heath?utm_source=api"
             },
             {
-                "name": "Wooded Foothills",
-                "quantity": 1,
-                "type_line": "Land",
-                "mana_cost": "",
-                "mana_value": 0.0,
-                "roles": [
-                    "Lands"
-                ],
-                "primary_role": "Lands",
-                "oracle_id": "6587a463-a108-4854-b6d1-944e89b8c8a4",
-                "synergy_score": null,
-                "synergy_signal": null,
-                "scryfall_uri": "https://scryfall.com/card/mh3/236/wooded-foothills?utm_source=api"
-            },
-            {
                 "name": "Yavimaya Coast",
                 "quantity": 1,
                 "type_line": "Land",
@@ -473,7 +443,7 @@
                 ],
                 "primary_role": "Counter donor",
                 "oracle_id": "1b44fe0a-4a99-4166-b0b3-102b36b54ffa",
-                "synergy_score": 1.9123,
+                "synergy_score": 1.9041,
                 "synergy_signal": "Can carry counters before going to the graveyard. Yuna needs to see it leave.",
                 "scryfall_uri": "https://scryfall.com/card/moc/164/abzan-battle-priest?utm_source=api"
             },
@@ -491,7 +461,7 @@
                 ],
                 "primary_role": "Counter donor",
                 "oracle_id": "8b972819-507a-40a9-ab1f-1a674ea56083",
-                "synergy_score": 2.0345,
+                "synergy_score": 2.0397,
                 "synergy_signal": "Can carry counters before going to the graveyard. Yuna needs to see it leave.",
                 "scryfall_uri": "https://scryfall.com/card/moc/165/abzan-falconer?utm_source=api"
             },
@@ -508,7 +478,7 @@
                 ],
                 "primary_role": "Departure payoff",
                 "oracle_id": "2579e9e0-b00f-4a1b-8fce-15d06bb7fe5a",
-                "synergy_score": 1.6464,
+                "synergy_score": 1.7214,
                 "synergy_signal": "Benefits from a permanent with counters leaving the battlefield.",
                 "scryfall_uri": "https://scryfall.com/card/ncc/12/angelic-sleuth?utm_source=api"
             },
@@ -526,7 +496,7 @@
                 ],
                 "primary_role": "Counter donor",
                 "oracle_id": "0d3a4db2-df79-4946-8f87-b174cf9c293c",
-                "synergy_score": 1.7089,
+                "synergy_score": 1.7119,
                 "synergy_signal": "Can carry counters before going to the graveyard. Yuna needs to see it leave.",
                 "scryfall_uri": "https://scryfall.com/card/one/158/armored-scrapgorger?utm_source=api"
             },
@@ -543,7 +513,7 @@
                 ],
                 "primary_role": "Counter donor",
                 "oracle_id": "01dbf1bc-ca62-4fb6-959c-ef7c0dc03bb0",
-                "synergy_score": 1.8926,
+                "synergy_score": 1.8674,
                 "synergy_signal": "Can carry counters before going to the graveyard. Yuna needs to see it leave.",
                 "scryfall_uri": "https://scryfall.com/card/soc/124/benevolent-hydra?utm_source=api"
             },
@@ -561,7 +531,7 @@
                 ],
                 "primary_role": "Counter recipient",
                 "oracle_id": "d3a0b660-358c-41bd-9cd2-41fbf3491b1a",
-                "synergy_score": 1.874,
+                "synergy_score": 1.8889,
                 "synergy_signal": "Can carry counters into combat using its built-in keywords.",
                 "scryfall_uri": "https://scryfall.com/card/msc/170/birds-of-paradise?utm_source=api"
             },
@@ -578,7 +548,7 @@
                 ],
                 "primary_role": "Counter donor",
                 "oracle_id": "d8d5d0a4-9a56-404c-b459-a37dc5ae6bc1",
-                "synergy_score": 1.7386,
+                "synergy_score": 1.7387,
                 "synergy_signal": "Can carry counters before going to the graveyard. Yuna needs to see it leave.",
                 "scryfall_uri": "https://scryfall.com/card/mom/220/botanical-brawler?utm_source=api"
             },
@@ -595,7 +565,7 @@
                 ],
                 "primary_role": "Counter placement",
                 "oracle_id": "bcd56fbf-fde3-41c2-83f5-9636e92d2893",
-                "synergy_score": 1.9206,
+                "synergy_score": 1.9409,
                 "synergy_signal": null,
                 "scryfall_uri": "https://scryfall.com/card/dft/7/bulwark-ox?utm_source=api"
             },
@@ -613,7 +583,7 @@
                 ],
                 "primary_role": "Counter donor",
                 "oracle_id": "c549b0fd-1e08-4873-952e-a14dc45a0fd2",
-                "synergy_score": 1.7799,
+                "synergy_score": 1.7694,
                 "synergy_signal": "Can carry counters before going to the graveyard. Yuna needs to see it leave.",
                 "scryfall_uri": "https://scryfall.com/card/moc/293/champion-of-lambholt?utm_source=api"
             },
@@ -629,7 +599,7 @@
                 ],
                 "primary_role": "Counter multiplier",
                 "oracle_id": "a2fe5937-212c-4e71-8d6e-f408b38100aa",
-                "synergy_score": 1.5953,
+                "synergy_score": 1.5483,
                 "synergy_signal": "Increases the number of +1/+1 counters placed on eligible permanents.",
                 "scryfall_uri": "https://scryfall.com/card/moc/320/conclave-mentor?utm_source=api"
             },
@@ -647,7 +617,7 @@
                 ],
                 "primary_role": "Counter donor",
                 "oracle_id": "42b03dd7-e796-47c3-b596-87960d72818b",
-                "synergy_score": 1.8632,
+                "synergy_score": 1.8953,
                 "synergy_signal": "Can carry counters before going to the graveyard. Yuna needs to see it leave.",
                 "scryfall_uri": "https://scryfall.com/card/2xm/246/culling-dais?utm_source=api"
             },
@@ -664,7 +634,7 @@
                 ],
                 "primary_role": "Yuna untap",
                 "oracle_id": "afa49a09-146f-4439-850e-dd1938c93cef",
-                "synergy_score": 1.5817,
+                "synergy_score": 1.6252,
                 "synergy_signal": "Can ready Yuna for another Grand Summon before the next creature spell.",
                 "scryfall_uri": "https://scryfall.com/card/cma/176/derevi-empyrial-tactician?utm_source=api"
             },
@@ -681,9 +651,26 @@
                 ],
                 "primary_role": "Counter donor",
                 "oracle_id": "c650f497-92d6-48cf-8b59-5d61eb184dc0",
-                "synergy_score": 1.7139,
+                "synergy_score": 1.7204,
                 "synergy_signal": "Can carry counters before going to the graveyard. Yuna needs to see it leave.",
                 "scryfall_uri": "https://scryfall.com/card/snc/182/disciplined-duelist?utm_source=api"
+            },
+            {
+                "name": "Dusk Legion Duelist",
+                "quantity": 1,
+                "type_line": "Creature — Vampire Soldier",
+                "mana_cost": "{1}{W}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Counter payoff",
+                    "Card advantage",
+                    "Early creature"
+                ],
+                "primary_role": "Counter payoff",
+                "oracle_id": "30367a59-a812-41d4-a451-80d9071dd4a4",
+                "synergy_score": 1.4118,
+                "synergy_signal": "Can turn placed counters into cards, mana, protection, or another payoff.",
+                "scryfall_uri": "https://scryfall.com/card/mom/11/dusk-legion-duelist?utm_source=api"
             },
             {
                 "name": "Duskshell Crawler",
@@ -699,9 +686,25 @@
                 ],
                 "primary_role": "Counter payoff",
                 "oracle_id": "e54ad5a1-e79d-42db-a3e9-5caecae62c9f",
-                "synergy_score": 2.3123,
+                "synergy_score": 2.3057,
                 "synergy_signal": "Can turn placed counters into cards, mana, protection, or another payoff.",
                 "scryfall_uri": "https://scryfall.com/card/j25/653/duskshell-crawler?utm_source=api"
+            },
+            {
+                "name": "Elspeth Conquers Death",
+                "quantity": 1,
+                "type_line": "Enchantment — Saga",
+                "mana_cost": "{3}{W}{W}",
+                "mana_value": 5.0,
+                "roles": [
+                    "Sacrificing Saga",
+                    "Counter donor"
+                ],
+                "primary_role": "Sacrificing Saga",
+                "oracle_id": "40c88392-2aa7-4e12-86a4-8d680219e670",
+                "synergy_score": 0.6915,
+                "synergy_signal": "Accumulates lore counters and can go to the graveyard after its final chapter.",
+                "scryfall_uri": "https://scryfall.com/card/thb/13/elspeth-conquers-death?utm_source=api"
             },
             {
                 "name": "Evolution Sage",
@@ -715,7 +718,7 @@
                 ],
                 "primary_role": "Counter placement",
                 "oracle_id": "b45fdeab-00cc-4422-af9f-66f30a880a7c",
-                "synergy_score": 1.0532,
+                "synergy_score": 1.0163,
                 "synergy_signal": null,
                 "scryfall_uri": "https://scryfall.com/card/ecc/105/evolution-sage?utm_source=api"
             },
@@ -730,7 +733,7 @@
                 ],
                 "primary_role": "Sacrifice outlet",
                 "oracle_id": "44cf5ef4-2b0f-4d9d-bf87-8835424721d0",
-                "synergy_score": 0.6106,
+                "synergy_score": 0.6529,
                 "synergy_signal": "Can send one of your eligible permanents to the graveyard while Yuna and a recipient are available.",
                 "scryfall_uri": "https://scryfall.com/card/ncc/288/evolutionary-leap?utm_source=api"
             },
@@ -747,7 +750,7 @@
                 ],
                 "primary_role": "Counter donor",
                 "oracle_id": "93d0e129-e3b5-4aff-9e50-f34771ed00ff",
-                "synergy_score": 1.7581,
+                "synergy_score": 1.7252,
                 "synergy_signal": "Can carry counters before going to the graveyard. Yuna needs to see it leave.",
                 "scryfall_uri": "https://scryfall.com/card/ncc/339/fathom-mage?utm_source=api"
             },
@@ -765,7 +768,7 @@
                 ],
                 "primary_role": "Counter donor",
                 "oracle_id": "9148f2cb-5594-463c-a21b-a67706ec46d1",
-                "synergy_score": 1.9519,
+                "synergy_score": 1.9407,
                 "synergy_signal": "Can carry counters before going to the graveyard. Yuna needs to see it leave.",
                 "scryfall_uri": "https://scryfall.com/card/ecl/48/flitterwing-nuisance?utm_source=api"
             },
@@ -783,25 +786,9 @@
                 ],
                 "primary_role": "Counter donor",
                 "oracle_id": "97febf6b-302c-4c41-8838-eef7c7353bdc",
-                "synergy_score": 1.6738,
+                "synergy_score": 1.6884,
                 "synergy_signal": "Can carry counters before going to the graveyard. Yuna needs to see it leave.",
                 "scryfall_uri": "https://scryfall.com/card/ecl/51/glen-elendra-guardian?utm_source=api"
-            },
-            {
-                "name": "Greater Good",
-                "quantity": 1,
-                "type_line": "Enchantment",
-                "mana_cost": "{2}{G}{G}",
-                "mana_value": 4.0,
-                "roles": [
-                    "Sacrifice outlet",
-                    "Card advantage"
-                ],
-                "primary_role": "Sacrifice outlet",
-                "oracle_id": "dc0593c2-ccb4-4648-a592-c5bcd121dc72",
-                "synergy_score": 0.6323,
-                "synergy_signal": "Can send one of your eligible permanents to the graveyard while Yuna and a recipient are available.",
-                "scryfall_uri": "https://scryfall.com/card/msc/174/greater-good?utm_source=api"
             },
             {
                 "name": "H.E.R.B.I.E., Lovable Robot",
@@ -817,7 +804,7 @@
                 ],
                 "primary_role": "Counter recipient",
                 "oracle_id": "064a2f4a-ff3f-4622-8727-24b22965416d",
-                "synergy_score": 1.5373,
+                "synergy_score": 1.5609,
                 "synergy_signal": "Can carry counters into combat using its built-in keywords.",
                 "scryfall_uri": "https://scryfall.com/card/msc/106/herbie-lovable-robot?utm_source=api"
             },
@@ -832,7 +819,7 @@
                 ],
                 "primary_role": "Counter donor",
                 "oracle_id": "dde55256-5259-44e7-a267-fca45a7f0d04",
-                "synergy_score": 0.8904,
+                "synergy_score": 0.9097,
                 "synergy_signal": "Can carry counters before going to the graveyard. Yuna needs to see it leave.",
                 "scryfall_uri": "https://scryfall.com/card/soc/348/hangarback-walker?utm_source=api"
             },
@@ -847,7 +834,7 @@
                 ],
                 "primary_role": "Team protection",
                 "oracle_id": "24882fa2-3fe9-4c1b-aa3d-0e6488b9db27",
-                "synergy_score": 1.0882,
+                "synergy_score": 1.0534,
                 "synergy_signal": null,
                 "scryfall_uri": "https://scryfall.com/card/cmm/295/heroic-intervention?utm_source=api"
             },
@@ -865,7 +852,7 @@
                 ],
                 "primary_role": "Counter donor",
                 "oracle_id": "e3e255e0-ab04-4488-bdc1-bb1542f51e16",
-                "synergy_score": 1.6533,
+                "synergy_score": 1.6466,
                 "synergy_signal": "Can carry counters before going to the graveyard. Yuna needs to see it leave.",
                 "scryfall_uri": "https://scryfall.com/card/mic/26/heronblade-elite?utm_source=api"
             },
@@ -884,7 +871,7 @@
                 ],
                 "primary_role": "Counter donor",
                 "oracle_id": "34428f42-03ac-4795-8286-6cbea796df2b",
-                "synergy_score": 2.2876,
+                "synergy_score": 2.259,
                 "synergy_signal": "Can carry counters before going to the graveyard. Yuna needs to see it leave.",
                 "scryfall_uri": "https://scryfall.com/card/moc/302/incubation-druid?utm_source=api"
             },
@@ -901,7 +888,7 @@
                 ],
                 "primary_role": "Counter payoff",
                 "oracle_id": "9b9a10ff-5a5d-4df8-88aa-18d84ff9117c",
-                "synergy_score": 2.3796,
+                "synergy_score": 2.3083,
                 "synergy_signal": "Can turn placed counters into cards, mana, protection, or another payoff.",
                 "scryfall_uri": "https://scryfall.com/card/tle/168/inspiring-call?utm_source=api"
             },
@@ -918,7 +905,7 @@
                 ],
                 "primary_role": "Counter donor",
                 "oracle_id": "cd0c8db0-67ee-483b-8298-455cce35fef7",
-                "synergy_score": 1.8102,
+                "synergy_score": 1.8817,
                 "synergy_signal": "Can carry counters before going to the graveyard. Yuna needs to see it leave.",
                 "scryfall_uri": "https://scryfall.com/card/neo/248/iron-apprentice?utm_source=api"
             },
@@ -936,26 +923,9 @@
                 ],
                 "primary_role": "Counter multiplier",
                 "oracle_id": "f122624f-f30d-444e-a62a-939829241045",
-                "synergy_score": 2.2652,
+                "synergy_score": 2.2055,
                 "synergy_signal": "Increases the number of +1/+1 counters placed on eligible permanents.",
                 "scryfall_uri": "https://scryfall.com/card/soc/273/kami-of-whispered-hopes?utm_source=api"
-            },
-            {
-                "name": "Kelpie Guide",
-                "quantity": 1,
-                "type_line": "Creature — Beast",
-                "mana_cost": "{2}{U}",
-                "mana_value": 3.0,
-                "roles": [
-                    "Yuna untap",
-                    "Early creature",
-                    "Repeatable Yuna untap"
-                ],
-                "primary_role": "Yuna untap",
-                "oracle_id": "8fc1e8b1-3afc-4e9d-a3ae-7bd9bcdcb465",
-                "synergy_score": 1.4748,
-                "synergy_signal": "Can ready Yuna for another Grand Summon before the next creature spell.",
-                "scryfall_uri": "https://scryfall.com/card/stx/45/kelpie-guide?utm_source=api"
             },
             {
                 "name": "Kiora's Follower",
@@ -970,7 +940,7 @@
                 ],
                 "primary_role": "Yuna untap",
                 "oracle_id": "22c044ad-77d7-4c93-953d-e2daa9686ff7",
-                "synergy_score": 1.6082,
+                "synergy_score": 1.6362,
                 "synergy_signal": "Can ready Yuna for another Grand Summon before the next creature spell.",
                 "scryfall_uri": "https://scryfall.com/card/lcc/273/kioras-follower?utm_source=api"
             },
@@ -988,7 +958,7 @@
                 ],
                 "primary_role": "Counter recipient",
                 "oracle_id": "013e4281-4e3e-47c2-ac9a-f570668bcb16",
-                "synergy_score": 1.5925,
+                "synergy_score": 1.6007,
                 "synergy_signal": "Can carry counters into combat using its built-in keywords.",
                 "scryfall_uri": "https://scryfall.com/card/eld/196/maraleaf-pixie?utm_source=api"
             },
@@ -1005,7 +975,7 @@
                 ],
                 "primary_role": "Counter recipient",
                 "oracle_id": "5d2ccaa4-4815-4987-889f-d08c4d1e7a8e",
-                "synergy_score": 1.853,
+                "synergy_score": 1.866,
                 "synergy_signal": "Can carry counters into combat using its built-in keywords.",
                 "scryfall_uri": "https://scryfall.com/card/lcc/277/merfolk-skydiver?utm_source=api"
             },
@@ -1023,7 +993,7 @@
                 ],
                 "primary_role": "Yuna untap",
                 "oracle_id": "a1230e78-0bfa-489e-a1b9-3c227bceb6fb",
-                "synergy_score": 1.5153,
+                "synergy_score": 1.5829,
                 "synergy_signal": "Can ready Yuna for another Grand Summon before the next creature spell.",
                 "scryfall_uri": "https://scryfall.com/card/tla/65/north-pole-patrol?utm_source=api"
             },
@@ -1041,9 +1011,24 @@
                 ],
                 "primary_role": "Counter recipient",
                 "oracle_id": "3a940dfa-a026-4969-8981-ef90cdfbe9ef",
-                "synergy_score": 1.6138,
+                "synergy_score": 1.6367,
                 "synergy_signal": "Can carry counters into combat using its built-in keywords.",
                 "scryfall_uri": "https://scryfall.com/card/j25/153/ornithopter-of-paradise?utm_source=api"
+            },
+            {
+                "name": "Ozolith, the Shattered Spire",
+                "quantity": 1,
+                "type_line": "Legendary Artifact",
+                "mana_cost": "{1}{G}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Counter multiplier"
+                ],
+                "primary_role": "Counter multiplier",
+                "oracle_id": "41fed659-237c-4d8e-ad31-d17fa0d3f764",
+                "synergy_score": 1.2476,
+                "synergy_signal": "Increases the number of +1/+1 counters placed on eligible permanents.",
+                "scryfall_uri": "https://scryfall.com/card/soc/281/ozolith-the-shattered-spire?utm_source=api"
             },
             {
                 "name": "Pridemalkin",
@@ -1059,7 +1044,7 @@
                 ],
                 "primary_role": "Counter payoff",
                 "oracle_id": "f9672b63-415a-448b-a3da-140df63a0f0c",
-                "synergy_score": 2.322,
+                "synergy_score": 2.3088,
                 "synergy_signal": "Can turn placed counters into cards, mana, protection, or another payoff.",
                 "scryfall_uri": "https://scryfall.com/card/j25/700/pridemalkin?utm_source=api"
             },
@@ -1077,7 +1062,7 @@
                 ],
                 "primary_role": "Counter donor",
                 "oracle_id": "14f55fc9-ec19-4b4a-b3de-d75898c19edf",
-                "synergy_score": 1.6795,
+                "synergy_score": 1.6807,
                 "synergy_signal": "Can carry counters before going to the graveyard. Yuna needs to see it leave.",
                 "scryfall_uri": "https://scryfall.com/card/ltc/43/prize-pig?utm_source=api"
             },
@@ -1094,7 +1079,7 @@
                 ],
                 "primary_role": "Counter donor",
                 "oracle_id": "87424e20-00ab-4f6d-a905-1955897b358e",
-                "synergy_score": 1.4556,
+                "synergy_score": 1.5049,
                 "synergy_signal": "Can carry counters before going to the graveyard. Yuna needs to see it leave.",
                 "scryfall_uri": "https://scryfall.com/card/fdn/131/ravenous-amulet?utm_source=api"
             },
@@ -1112,7 +1097,7 @@
                 ],
                 "primary_role": "Counter donor",
                 "oracle_id": "206913aa-4d73-4465-8311-8054a22c0743",
-                "synergy_score": 2.0632,
+                "synergy_score": 2.0464,
                 "synergy_signal": "Can carry counters before going to the graveyard. Yuna needs to see it leave.",
                 "scryfall_uri": "https://scryfall.com/card/tmc/14/ray-fillet-wave-warrior?utm_source=api"
             },
@@ -1129,7 +1114,7 @@
                 ],
                 "primary_role": "Counter preservation",
                 "oracle_id": "8d24c12a-a300-4199-b2a9-3d5ead8df617",
-                "synergy_score": 2.1761,
+                "synergy_score": 2.2591,
                 "synergy_signal": "Can preserve counters from eligible departing permanents. Check what types of permanents it can see.",
                 "scryfall_uri": "https://scryfall.com/card/dsk/26/reluctant-role-model?utm_source=api"
             },
@@ -1145,9 +1130,42 @@
                 ],
                 "primary_role": "Counter preservation",
                 "oracle_id": "83e78565-e61f-4bbc-b834-f47941f7e3ec",
-                "synergy_score": 2.0203,
+                "synergy_score": 2.1088,
                 "synergy_signal": "Can preserve counters from eligible departing permanents. Check what types of permanents it can see.",
                 "scryfall_uri": "https://scryfall.com/card/eoc/67/resourceful-defense?utm_source=api"
+            },
+            {
+                "name": "Satsuki, the Living Lore",
+                "quantity": 1,
+                "type_line": "Legendary Creature — Human Druid",
+                "mana_cost": "{G}{W}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Saga timing",
+                    "Early creature"
+                ],
+                "primary_role": "Saga timing",
+                "oracle_id": "e41be9ad-3717-4f25-a8e0-c9947a2a0227",
+                "synergy_score": 1.6543,
+                "synergy_signal": "Can choose when a Saga reaches a chapter or recover a Saga to cast again.",
+                "scryfall_uri": "https://scryfall.com/card/neo/235/satsuki-the-living-lore?utm_source=api"
+            },
+            {
+                "name": "Scholar of New Horizons",
+                "quantity": 1,
+                "type_line": "Creature — Human Scout",
+                "mana_cost": "{1}{W}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Counter donor",
+                    "Saga timing",
+                    "Early creature"
+                ],
+                "primary_role": "Counter donor",
+                "oracle_id": "3c7ea603-c985-4107-806b-a467b5fcca36",
+                "synergy_score": 2.0185,
+                "synergy_signal": "Can carry counters before going to the graveyard. Yuna needs to see it leave.",
+                "scryfall_uri": "https://scryfall.com/card/brc/6/scholar-of-new-horizons?utm_source=api"
             },
             {
                 "name": "Scourge of Skola Vale",
@@ -1163,7 +1181,7 @@
                 ],
                 "primary_role": "Counter donor",
                 "oracle_id": "725d7374-4ea8-4aef-ac09-8dcb5d8dcad1",
-                "synergy_score": 1.8273,
+                "synergy_score": 1.9138,
                 "synergy_signal": "Can carry counters before going to the graveyard. Yuna needs to see it leave.",
                 "scryfall_uri": "https://scryfall.com/card/bng/137/scourge-of-skola-vale?utm_source=api"
             },
@@ -1181,7 +1199,7 @@
                 ],
                 "primary_role": "Yuna untap",
                 "oracle_id": "d1961110-575b-4a1b-9cee-db0e1f0fdbc1",
-                "synergy_score": 1.5906,
+                "synergy_score": 1.6568,
                 "synergy_signal": "Can ready Yuna for another Grand Summon before the next creature spell.",
                 "scryfall_uri": "https://scryfall.com/card/tsr/227/scryb-ranger?utm_source=api"
             },
@@ -1199,27 +1217,9 @@
                 ],
                 "primary_role": "Counter donor",
                 "oracle_id": "8b3c4a6c-44ac-4718-ac1e-9d503523e89d",
-                "synergy_score": 1.6047,
+                "synergy_score": 1.6468,
                 "synergy_signal": "Can carry counters before going to the graveyard. Yuna needs to see it leave.",
                 "scryfall_uri": "https://scryfall.com/card/mor/23/shinewend?utm_source=api"
-            },
-            {
-                "name": "Summon: Choco/Mog",
-                "quantity": 1,
-                "type_line": "Enchantment Creature — Saga Bird Moogle",
-                "mana_cost": "{2}{W}",
-                "mana_value": 3.0,
-                "roles": [
-                    "Sacrificing Saga",
-                    "Counter donor",
-                    "Early creature",
-                    "Saga creature"
-                ],
-                "primary_role": "Sacrificing Saga",
-                "oracle_id": "8b4bfdc5-8c0a-40c3-abbf-ada4a536dc34",
-                "synergy_score": 1.7716,
-                "synergy_signal": "Accumulates lore counters and can go to the graveyard after its final chapter.",
-                "scryfall_uri": "https://scryfall.com/card/fin/35/summon:-chocomog?utm_source=api"
             },
             {
                 "name": "Summon: Fenrir",
@@ -1237,7 +1237,7 @@
                 ],
                 "primary_role": "Sacrificing Saga",
                 "oracle_id": "3509171e-8d7d-4e9e-97a1-58e6c7d225ed",
-                "synergy_score": 2.3521,
+                "synergy_score": 2.3777,
                 "synergy_signal": "Accumulates lore counters and can go to the graveyard after its final chapter.",
                 "scryfall_uri": "https://scryfall.com/card/fin/203/summon:-fenrir?utm_source=api"
             },
@@ -1255,7 +1255,7 @@
                 ],
                 "primary_role": "Sacrificing Saga",
                 "oracle_id": "2148820c-85b6-4598-adf2-10873001a779",
-                "synergy_score": 1.7926,
+                "synergy_score": 1.8262,
                 "synergy_signal": "Accumulates lore counters and can go to the graveyard after its final chapter.",
                 "scryfall_uri": "https://scryfall.com/card/fic/26/summon:-good-king-mog-xii?utm_source=api"
             },
@@ -1275,7 +1275,7 @@
                 ],
                 "primary_role": "Sacrificing Saga",
                 "oracle_id": "1ccb8122-9135-4b8d-b1d1-18997fd7e9d2",
-                "synergy_score": 2.5375,
+                "synergy_score": 2.5965,
                 "synergy_signal": "Accumulates lore counters and can go to the graveyard after its final chapter.",
                 "scryfall_uri": "https://scryfall.com/card/fic/27/summon:-ixion?utm_source=api"
             },
@@ -1293,7 +1293,7 @@
                 ],
                 "primary_role": "Sacrificing Saga",
                 "oracle_id": "aaf9e711-94e1-4869-81b0-baa6380ee873",
-                "synergy_score": 1.8093,
+                "synergy_score": 1.8414,
                 "synergy_signal": "Accumulates lore counters and can go to the graveyard after its final chapter.",
                 "scryfall_uri": "https://scryfall.com/card/fin/37/summon:-primal-garuda?utm_source=api"
             },
@@ -1311,7 +1311,7 @@
                 ],
                 "primary_role": "Sacrificing Saga",
                 "oracle_id": "5846718c-7d31-4d2c-80a2-b1534e2aebc1",
-                "synergy_score": 1.8897,
+                "synergy_score": 1.903,
                 "synergy_signal": "Accumulates lore counters and can go to the graveyard after its final chapter.",
                 "scryfall_uri": "https://scryfall.com/card/fin/78/summon:-shiva?utm_source=api"
             },
@@ -1329,7 +1329,7 @@
                 ],
                 "primary_role": "Sacrificing Saga",
                 "oracle_id": "66ce0c60-f406-4ece-915f-675da4e8b16d",
-                "synergy_score": 1.6719,
+                "synergy_score": 1.7184,
                 "synergy_signal": "Accumulates lore counters and can go to the graveyard after its final chapter.",
                 "scryfall_uri": "https://scryfall.com/card/fin/204/summon:-titan?utm_source=api"
             },
@@ -1347,7 +1347,7 @@
                 ],
                 "primary_role": "Sacrificing Saga",
                 "oracle_id": "67d29e56-9ca8-46bc-9ee0-20184e867ce4",
-                "synergy_score": 1.8873,
+                "synergy_score": 1.9262,
                 "synergy_signal": "Accumulates lore counters and can go to the graveyard after its final chapter.",
                 "scryfall_uri": "https://scryfall.com/card/fic/42/summon:-valefor?utm_source=api"
             },
@@ -1366,7 +1366,7 @@
                 ],
                 "primary_role": "Sacrificing Saga",
                 "oracle_id": "ff70d743-280e-476f-a3b8-92026419419d",
-                "synergy_score": 2.0555,
+                "synergy_score": 2.0615,
                 "synergy_signal": "Accumulates lore counters and can go to the graveyard after its final chapter.",
                 "scryfall_uri": "https://scryfall.com/card/fic/28/summon:-yojimbo?utm_source=api"
             },
@@ -1381,26 +1381,9 @@
                 ],
                 "primary_role": "Interaction",
                 "oracle_id": "b1544f21-7e98-461b-aed5-e748b0168c52",
-                "synergy_score": 1.4099,
+                "synergy_score": 1.4089,
                 "synergy_signal": null,
                 "scryfall_uri": "https://scryfall.com/card/frc/37/swords-to-plowshares?utm_source=api"
-            },
-            {
-                "name": "Tainted Observer",
-                "quantity": 1,
-                "type_line": "Creature — Phyrexian Bird",
-                "mana_cost": "{1}{G}{U}",
-                "mana_value": 3.0,
-                "roles": [
-                    "Counter recipient",
-                    "Counter placement",
-                    "Early creature"
-                ],
-                "primary_role": "Counter recipient",
-                "oracle_id": "420aaa77-f429-4f3d-a73e-91dc25cb38db",
-                "synergy_score": 1.8021,
-                "synergy_signal": "Can carry counters into combat using its built-in keywords.",
-                "scryfall_uri": "https://scryfall.com/card/one/217/tainted-observer?utm_source=api"
             },
             {
                 "name": "Teyo, Lightshield Expert",
@@ -1415,41 +1398,27 @@
                 ],
                 "primary_role": "Commander protection",
                 "oracle_id": "77a9fac6-3c26-4456-9e0b-f5839a3dcae2",
-                "synergy_score": 2.0049,
+                "synergy_score": 2.0183,
                 "synergy_signal": null,
                 "scryfall_uri": "https://scryfall.com/card/fra/204/teyo-lightshield-expert?utm_source=api"
             },
             {
-                "name": "The Huntsman's Redemption",
+                "name": "The First Iroan Games",
                 "quantity": 1,
                 "type_line": "Enchantment — Saga",
                 "mana_cost": "{2}{G}",
                 "mana_value": 3.0,
                 "roles": [
                     "Sacrificing Saga",
-                    "Counter donor"
+                    "Counter donor",
+                    "Card advantage",
+                    "Counter placement"
                 ],
                 "primary_role": "Sacrificing Saga",
-                "oracle_id": "ae63fd5c-46ff-41fb-a1f6-6259336525c1",
-                "synergy_score": 0.7133,
+                "oracle_id": "58934f6d-1aa2-414c-85c6-955a1e26d675",
+                "synergy_score": 1.6347,
                 "synergy_signal": "Accumulates lore counters and can go to the graveyard after its final chapter.",
-                "scryfall_uri": "https://scryfall.com/card/woe/176/the-huntsmans-redemption?utm_source=api"
-            },
-            {
-                "name": "The Ozolith",
-                "quantity": 1,
-                "type_line": "Legendary Artifact",
-                "mana_cost": "{1}",
-                "mana_value": 1.0,
-                "roles": [
-                    "Counter preservation",
-                    "Departure payoff"
-                ],
-                "primary_role": "Counter preservation",
-                "oracle_id": "1946ded1-5f53-409f-b0a6-5433bb0357d2",
-                "synergy_score": 1.4159,
-                "synergy_signal": "Can preserve counters from eligible departing permanents. Check what types of permanents it can see.",
-                "scryfall_uri": "https://scryfall.com/card/iko/237/the-ozolith?utm_source=api"
+                "scryfall_uri": "https://scryfall.com/card/thb/170/the-first-iroan-games?utm_source=api"
             },
             {
                 "name": "Thousand-Year Elixir",
@@ -1464,7 +1433,7 @@
                 ],
                 "primary_role": "Yuna untap",
                 "oracle_id": "4dc5726e-2f7e-4c2b-9616-c3301d212f78",
-                "synergy_score": 1.5222,
+                "synergy_score": 1.5744,
                 "synergy_signal": "Can ready Yuna for another Grand Summon before the next creature spell.",
                 "scryfall_uri": "https://scryfall.com/card/c21/271/thousand-year-elixir?utm_source=api"
             },
@@ -1482,7 +1451,7 @@
                 ],
                 "primary_role": "Counter donor",
                 "oracle_id": "aa149597-087a-4e1f-953c-2cd04e90a93b",
-                "synergy_score": 2.1286,
+                "synergy_score": 2.1069,
                 "synergy_signal": "Can carry counters before going to the graveyard. Yuna needs to see it leave.",
                 "scryfall_uri": "https://scryfall.com/card/cmm/328/tuskguard-captain?utm_source=api"
             },
@@ -1500,27 +1469,9 @@
                 ],
                 "primary_role": "Counter donor",
                 "oracle_id": "fd6e1967-237a-41f6-bbf4-2c869f9447c8",
-                "synergy_score": 1.6194,
+                "synergy_score": 1.6394,
                 "synergy_signal": "Can carry counters before going to the graveyard. Yuna needs to see it leave.",
                 "scryfall_uri": "https://scryfall.com/card/dsk/201/twitching-doll?utm_source=api"
-            },
-            {
-                "name": "Vault 87: Forced Evolution",
-                "quantity": 1,
-                "type_line": "Enchantment — Saga",
-                "mana_cost": "{3}{G}{U}",
-                "mana_value": 5.0,
-                "roles": [
-                    "Sacrificing Saga",
-                    "Counter donor",
-                    "Card advantage",
-                    "Counter placement"
-                ],
-                "primary_role": "Sacrificing Saga",
-                "oracle_id": "1eb22223-edd4-42bf-a127-e16191cbd1c1",
-                "synergy_score": 1.7046,
-                "synergy_signal": "Accumulates lore counters and can go to the graveyard after its final chapter.",
-                "scryfall_uri": "https://scryfall.com/card/pip/122/vault-87:-forced-evolution?utm_source=api"
             },
             {
                 "name": "Vigorbloom Charm",
@@ -1535,7 +1486,7 @@
                 ],
                 "primary_role": "Commander protection",
                 "oracle_id": "826f17d1-3806-4579-8b1b-2082b7b03d69",
-                "synergy_score": 1.9529,
+                "synergy_score": 1.9686,
                 "synergy_signal": null,
                 "scryfall_uri": "https://scryfall.com/card/fra/160/vigorbloom-charm?utm_source=api"
             },
@@ -1551,9 +1502,24 @@
                 ],
                 "primary_role": "Counter multiplier",
                 "oracle_id": "c00a0be5-d9a9-4263-a87e-7bf2d128ab3a",
-                "synergy_score": 1.7907,
+                "synergy_score": 1.7448,
                 "synergy_signal": "Increases the number of +1/+1 counters placed on eligible permanents.",
                 "scryfall_uri": "https://scryfall.com/card/fra/209/yoshimaru-beloved-companion?utm_source=api"
+            },
+            {
+                "name": "Yuna's Decision",
+                "quantity": 1,
+                "type_line": "Sorcery",
+                "mana_cost": "{3}{G}",
+                "mana_value": 4.0,
+                "roles": [
+                    "Card advantage"
+                ],
+                "primary_role": "Card advantage",
+                "oracle_id": "77dd6ce0-91fc-4e71-99ff-47cdf3359067",
+                "synergy_score": 0.5223,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/fic/74/yunas-decision?utm_source=api"
             },
             {
                 "name": "Zegana, Utopian Speaker",
@@ -1569,14 +1535,14 @@
                 ],
                 "primary_role": "Counter donor",
                 "oracle_id": "04260930-ff38-4b35-9ec4-e89196a4f2c7",
-                "synergy_score": 2.439,
+                "synergy_score": 2.3997,
                 "synergy_signal": "Can carry counters before going to the graveyard. Yuna needs to see it leave.",
                 "scryfall_uri": "https://scryfall.com/card/lcc/298/zegana-utopian-speaker?utm_source=api"
             }
         ],
-        "deck_text": "1 Yuna, Grand Summoner *CMDR*\n1 Adarkar Wastes\n1 Botanical Sanctum\n1 Branchloft Pathway // Boulderloft Pathway\n1 Breeding Pool\n1 Brushland\n1 City of Brass\n1 Command Tower\n1 Exotic Orchard\n1 Flooded Strand\n3 Forest\n1 Glacial Fortress\n1 Hallowed Fountain\n1 High Market\n1 Hinterland Harbor\n1 Horizon Canopy\n1 Idyllic Grange\n4 Island\n3 Plains\n1 Razorverge Thicket\n1 Rejuvenating Springs\n1 Sea of Clouds\n1 Seachrome Coast\n1 Sunpetal Grove\n1 Temple Garden\n1 Waterlogged Grove\n1 Windswept Heath\n1 Wooded Foothills\n1 Yavimaya Coast\n1 Abzan Battle Priest\n1 Abzan Falconer\n1 Angelic Sleuth\n1 Armored Scrapgorger\n1 Benevolent Hydra\n1 Birds of Paradise\n1 Botanical Brawler\n1 Bulwark Ox\n1 Champion of Lambholt\n1 Conclave Mentor\n1 Culling Dais\n1 Derevi, Empyrial Tactician\n1 Disciplined Duelist\n1 Duskshell Crawler\n1 Evolution Sage\n1 Evolutionary Leap\n1 Fathom Mage\n1 Flitterwing Nuisance\n1 Glen Elendra Guardian\n1 Greater Good\n1 H.E.R.B.I.E., Lovable Robot\n1 Hangarback Walker\n1 Heroic Intervention\n1 Heronblade Elite\n1 Incubation Druid\n1 Inspiring Call\n1 Iron Apprentice\n1 Kami of Whispered Hopes\n1 Kelpie Guide\n1 Kiora's Follower\n1 Maraleaf Pixie\n1 Merfolk Skydiver\n1 North Pole Patrol\n1 Ornithopter of Paradise\n1 Pridemalkin\n1 Prize Pig\n1 Ravenous Amulet\n1 Ray Fillet, Wave Warrior\n1 Reluctant Role Model\n1 Resourceful Defense\n1 Scourge of Skola Vale\n1 Scryb Ranger\n1 Shinewend\n1 Summon: Choco/Mog\n1 Summon: Fenrir\n1 Summon: Good King Mog XII\n1 Summon: Ixion\n1 Summon: Primal Garuda\n1 Summon: Shiva\n1 Summon: Titan\n1 Summon: Valefor\n1 Summon: Yojimbo\n1 Swords to Plowshares\n1 Tainted Observer\n1 Teyo, Lightshield Expert\n1 The Huntsman's Redemption\n1 The Ozolith\n1 Thousand-Year Elixir\n1 Tuskguard Captain\n1 Twitching Doll\n1 Vault 87: Forced Evolution\n1 Vigorbloom Charm\n1 Yoshimaru, Beloved Companion\n1 Zegana, Utopian Speaker\n",
-        "export_text": "1 Yuna, Grand Summoner *CMDR*\n1 Adarkar Wastes\n1 Botanical Sanctum\n1 Branchloft Pathway // Boulderloft Pathway\n1 Breeding Pool\n1 Brushland\n1 City of Brass\n1 Command Tower\n1 Exotic Orchard\n1 Flooded Strand\n3 Forest\n1 Glacial Fortress\n1 Hallowed Fountain\n1 High Market\n1 Hinterland Harbor\n1 Horizon Canopy\n1 Idyllic Grange\n4 Island\n3 Plains\n1 Razorverge Thicket\n1 Rejuvenating Springs\n1 Sea of Clouds\n1 Seachrome Coast\n1 Sunpetal Grove\n1 Temple Garden\n1 Waterlogged Grove\n1 Windswept Heath\n1 Wooded Foothills\n1 Yavimaya Coast\n1 Abzan Battle Priest\n1 Abzan Falconer\n1 Angelic Sleuth\n1 Armored Scrapgorger\n1 Benevolent Hydra\n1 Birds of Paradise\n1 Botanical Brawler\n1 Bulwark Ox\n1 Champion of Lambholt\n1 Conclave Mentor\n1 Culling Dais\n1 Derevi, Empyrial Tactician\n1 Disciplined Duelist\n1 Duskshell Crawler\n1 Evolution Sage\n1 Evolutionary Leap\n1 Fathom Mage\n1 Flitterwing Nuisance\n1 Glen Elendra Guardian\n1 Greater Good\n1 H.E.R.B.I.E., Lovable Robot\n1 Hangarback Walker\n1 Heroic Intervention\n1 Heronblade Elite\n1 Incubation Druid\n1 Inspiring Call\n1 Iron Apprentice\n1 Kami of Whispered Hopes\n1 Kelpie Guide\n1 Kiora's Follower\n1 Maraleaf Pixie\n1 Merfolk Skydiver\n1 North Pole Patrol\n1 Ornithopter of Paradise\n1 Pridemalkin\n1 Prize Pig\n1 Ravenous Amulet\n1 Ray Fillet, Wave Warrior\n1 Reluctant Role Model\n1 Resourceful Defense\n1 Scourge of Skola Vale\n1 Scryb Ranger\n1 Shinewend\n1 Summon: Choco/Mog\n1 Summon: Fenrir\n1 Summon: Good King Mog XII\n1 Summon: Ixion\n1 Summon: Primal Garuda\n1 Summon: Shiva\n1 Summon: Titan\n1 Summon: Valefor\n1 Summon: Yojimbo\n1 Swords to Plowshares\n1 Tainted Observer\n1 Teyo, Lightshield Expert\n1 The Huntsman's Redemption\n1 The Ozolith\n1 Thousand-Year Elixir\n1 Tuskguard Captain\n1 Twitching Doll\n1 Vault 87: Forced Evolution\n1 Vigorbloom Charm\n1 Yoshimaru, Beloved Companion\n1 Zegana, Utopian Speaker\n",
-        "synergy_score": 1.8907,
+        "deck_text": "1 Yuna, Grand Summoner *CMDR*\n1 Adarkar Wastes\n1 Botanical Sanctum\n1 Bountiful Promenade\n1 Branchloft Pathway // Boulderloft Pathway\n1 Breeding Pool\n1 Brushland\n1 City of Brass\n1 Command Tower\n1 Exotic Orchard\n1 Flooded Strand\n3 Forest\n1 Glacial Fortress\n1 Hallowed Fountain\n1 High Market\n1 Hinterland Harbor\n1 Horizon Canopy\n5 Island\n4 Plains\n1 Razorverge Thicket\n1 Rejuvenating Springs\n1 Seachrome Coast\n1 Sunpetal Grove\n1 Temple Garden\n1 Waterlogged Grove\n1 Windswept Heath\n1 Yavimaya Coast\n1 Abzan Battle Priest\n1 Abzan Falconer\n1 Angelic Sleuth\n1 Armored Scrapgorger\n1 Benevolent Hydra\n1 Birds of Paradise\n1 Botanical Brawler\n1 Bulwark Ox\n1 Champion of Lambholt\n1 Conclave Mentor\n1 Culling Dais\n1 Derevi, Empyrial Tactician\n1 Disciplined Duelist\n1 Dusk Legion Duelist\n1 Duskshell Crawler\n1 Elspeth Conquers Death\n1 Evolution Sage\n1 Evolutionary Leap\n1 Fathom Mage\n1 Flitterwing Nuisance\n1 Glen Elendra Guardian\n1 H.E.R.B.I.E., Lovable Robot\n1 Hangarback Walker\n1 Heroic Intervention\n1 Heronblade Elite\n1 Incubation Druid\n1 Inspiring Call\n1 Iron Apprentice\n1 Kami of Whispered Hopes\n1 Kiora's Follower\n1 Maraleaf Pixie\n1 Merfolk Skydiver\n1 North Pole Patrol\n1 Ornithopter of Paradise\n1 Ozolith, the Shattered Spire\n1 Pridemalkin\n1 Prize Pig\n1 Ravenous Amulet\n1 Ray Fillet, Wave Warrior\n1 Reluctant Role Model\n1 Resourceful Defense\n1 Satsuki, the Living Lore\n1 Scholar of New Horizons\n1 Scourge of Skola Vale\n1 Scryb Ranger\n1 Shinewend\n1 Summon: Fenrir\n1 Summon: Good King Mog XII\n1 Summon: Ixion\n1 Summon: Primal Garuda\n1 Summon: Shiva\n1 Summon: Titan\n1 Summon: Valefor\n1 Summon: Yojimbo\n1 Swords to Plowshares\n1 Teyo, Lightshield Expert\n1 The First Iroan Games\n1 Thousand-Year Elixir\n1 Tuskguard Captain\n1 Twitching Doll\n1 Vigorbloom Charm\n1 Yoshimaru, Beloved Companion\n1 Yuna's Decision\n1 Zegana, Utopian Speaker\n",
+        "export_text": "1 Yuna, Grand Summoner *CMDR*\n1 Adarkar Wastes\n1 Botanical Sanctum\n1 Bountiful Promenade\n1 Branchloft Pathway // Boulderloft Pathway\n1 Breeding Pool\n1 Brushland\n1 City of Brass\n1 Command Tower\n1 Exotic Orchard\n1 Flooded Strand\n3 Forest\n1 Glacial Fortress\n1 Hallowed Fountain\n1 High Market\n1 Hinterland Harbor\n1 Horizon Canopy\n5 Island\n4 Plains\n1 Razorverge Thicket\n1 Rejuvenating Springs\n1 Seachrome Coast\n1 Sunpetal Grove\n1 Temple Garden\n1 Waterlogged Grove\n1 Windswept Heath\n1 Yavimaya Coast\n1 Abzan Battle Priest\n1 Abzan Falconer\n1 Angelic Sleuth\n1 Armored Scrapgorger\n1 Benevolent Hydra\n1 Birds of Paradise\n1 Botanical Brawler\n1 Bulwark Ox\n1 Champion of Lambholt\n1 Conclave Mentor\n1 Culling Dais\n1 Derevi, Empyrial Tactician\n1 Disciplined Duelist\n1 Dusk Legion Duelist\n1 Duskshell Crawler\n1 Elspeth Conquers Death\n1 Evolution Sage\n1 Evolutionary Leap\n1 Fathom Mage\n1 Flitterwing Nuisance\n1 Glen Elendra Guardian\n1 H.E.R.B.I.E., Lovable Robot\n1 Hangarback Walker\n1 Heroic Intervention\n1 Heronblade Elite\n1 Incubation Druid\n1 Inspiring Call\n1 Iron Apprentice\n1 Kami of Whispered Hopes\n1 Kiora's Follower\n1 Maraleaf Pixie\n1 Merfolk Skydiver\n1 North Pole Patrol\n1 Ornithopter of Paradise\n1 Ozolith, the Shattered Spire\n1 Pridemalkin\n1 Prize Pig\n1 Ravenous Amulet\n1 Ray Fillet, Wave Warrior\n1 Reluctant Role Model\n1 Resourceful Defense\n1 Satsuki, the Living Lore\n1 Scholar of New Horizons\n1 Scourge of Skola Vale\n1 Scryb Ranger\n1 Shinewend\n1 Summon: Fenrir\n1 Summon: Good King Mog XII\n1 Summon: Ixion\n1 Summon: Primal Garuda\n1 Summon: Shiva\n1 Summon: Titan\n1 Summon: Valefor\n1 Summon: Yojimbo\n1 Swords to Plowshares\n1 Teyo, Lightshield Expert\n1 The First Iroan Games\n1 Thousand-Year Elixir\n1 Tuskguard Captain\n1 Twitching Doll\n1 Vigorbloom Charm\n1 Yoshimaru, Beloved Companion\n1 Yuna's Decision\n1 Zegana, Utopian Speaker\n",
+        "synergy_score": 1.8885,
         "validation": {
             "valid": true,
             "checks": {
@@ -1591,14 +1557,14 @@
             "errors": [],
             "external_rating": {
                 "schema_version": 1,
-                "deck_sha256": "f0e2d6147349db9467dbc06a5eaf8e032638dac83cd6c71e460406b9160b4971",
+                "deck_sha256": "ff73eee93efb4c11a3068bfc7918921305a43f9bb7bc9ad11e0e847d209881df",
                 "source": "edhpowerlevel.com",
-                "checked_at": "2026-12-19T16:28:26.749518+00:00",
+                "checked_at": "2026-12-19T20:34:47.831183+00:00",
                 "card_count": 100,
-                "playability_pct": 76.2,
+                "playability_pct": 76.8,
                 "bracket": 2,
-                "source_url": "https://edhpowerlevel.com/?d=1+Adarkar+Wastes~1+Botanical+Sanctum~1+Branchloft+Pathway+%2F%2F+Boulderloft+Pathway~1+Breeding+Pool~1+Brushland~1+City+of+Brass~1+Command+Tower~1+Exotic+Orchard~1+Flooded+Strand~3+Forest~1+Glacial+Fortress~1+Hallowed+Fountain~1+High+Market~1+Hinterland+Harbor~1+Horizon+Canopy~1+Idyllic+Grange~4+Island~3+Plains~1+Razorverge+Thicket~1+Rejuvenating+Springs~1+Sea+of+Clouds~1+Seachrome+Coast~1+Sunpetal+Grove~1+Temple+Garden~1+Waterlogged+Grove~1+Windswept+Heath~1+Wooded+Foothills~1+Yavimaya+Coast~1+Abzan+Battle+Priest~1+Abzan+Falconer~1+Angelic+Sleuth~1+Armored+Scrapgorger~1+Benevolent+Hydra~1+Birds+of+Paradise~1+Botanical+Brawler~1+Bulwark+Ox~1+Champion+of+Lambholt~1+Conclave+Mentor~1+Culling+Dais~1+Derevi%2C+Empyrial+Tactician~1+Disciplined+Duelist~1+Duskshell+Crawler~1+Evolution+Sage~1+Evolutionary+Leap~1+Fathom+Mage~1+Flitterwing+Nuisance~1+Glen+Elendra+Guardian~1+Greater+Good~1+H.E.R.B.I.E.%2C+Lovable+Robot~1+Hangarback+Walker~1+Heroic+Intervention~1+Heronblade+Elite~1+Incubation+Druid~1+Inspiring+Call~1+Iron+Apprentice~1+Kami+of+Whispered+Hopes~1+Kelpie+Guide~1+Kiora%27s+Follower~1+Maraleaf+Pixie~1+Merfolk+Skydiver~1+North+Pole+Patrol~1+Ornithopter+of+Paradise~1+Pridemalkin~1+Prize+Pig~1+Ravenous+Amulet~1+Ray+Fillet%2C+Wave+Warrior~1+Reluctant+Role+Model~1+Resourceful+Defense~1+Scourge+of+Skola+Vale~1+Scryb+Ranger~1+Shinewend~1+Summon%3A+Choco%2FMog~1+Summon%3A+Fenrir~1+Summon%3A+Good+King+Mog+XII~1+Summon%3A+Ixion~1+Summon%3A+Primal+Garuda~1+Summon%3A+Shiva~1+Summon%3A+Titan~1+Summon%3A+Valefor~1+Summon%3A+Yojimbo~1+Swords+to+Plowshares~1+Tainted+Observer~1+Teyo%2C+Lightshield+Expert~1+The+Huntsman%27s+Redemption~1+The+Ozolith~1+Thousand-Year+Elixir~1+Tuskguard+Captain~1+Twitching+Doll~1+Vault+87%3A+Forced+Evolution~1+Vigorbloom+Charm~1+Yoshimaru%2C+Beloved+Companion~1+Zegana%2C+Utopian+Speaker~~1+Yuna%2C+Grand+Summoner~Z~",
-                "power_level": "6.67",
+                "source_url": "https://edhpowerlevel.com/?d=1+Adarkar+Wastes~1+Botanical+Sanctum~1+Bountiful+Promenade~1+Branchloft+Pathway+%2F%2F+Boulderloft+Pathway~1+Breeding+Pool~1+Brushland~1+City+of+Brass~1+Command+Tower~1+Exotic+Orchard~1+Flooded+Strand~3+Forest~1+Glacial+Fortress~1+Hallowed+Fountain~1+High+Market~1+Hinterland+Harbor~1+Horizon+Canopy~5+Island~4+Plains~1+Razorverge+Thicket~1+Rejuvenating+Springs~1+Seachrome+Coast~1+Sunpetal+Grove~1+Temple+Garden~1+Waterlogged+Grove~1+Windswept+Heath~1+Yavimaya+Coast~1+Abzan+Battle+Priest~1+Abzan+Falconer~1+Angelic+Sleuth~1+Armored+Scrapgorger~1+Benevolent+Hydra~1+Birds+of+Paradise~1+Botanical+Brawler~1+Bulwark+Ox~1+Champion+of+Lambholt~1+Conclave+Mentor~1+Culling+Dais~1+Derevi%2C+Empyrial+Tactician~1+Disciplined+Duelist~1+Dusk+Legion+Duelist~1+Duskshell+Crawler~1+Elspeth+Conquers+Death~1+Evolution+Sage~1+Evolutionary+Leap~1+Fathom+Mage~1+Flitterwing+Nuisance~1+Glen+Elendra+Guardian~1+H.E.R.B.I.E.%2C+Lovable+Robot~1+Hangarback+Walker~1+Heroic+Intervention~1+Heronblade+Elite~1+Incubation+Druid~1+Inspiring+Call~1+Iron+Apprentice~1+Kami+of+Whispered+Hopes~1+Kiora%27s+Follower~1+Maraleaf+Pixie~1+Merfolk+Skydiver~1+North+Pole+Patrol~1+Ornithopter+of+Paradise~1+Ozolith%2C+the+Shattered+Spire~1+Pridemalkin~1+Prize+Pig~1+Ravenous+Amulet~1+Ray+Fillet%2C+Wave+Warrior~1+Reluctant+Role+Model~1+Resourceful+Defense~1+Satsuki%2C+the+Living+Lore~1+Scholar+of+New+Horizons~1+Scourge+of+Skola+Vale~1+Scryb+Ranger~1+Shinewend~1+Summon%3A+Fenrir~1+Summon%3A+Good+King+Mog+XII~1+Summon%3A+Ixion~1+Summon%3A+Primal+Garuda~1+Summon%3A+Shiva~1+Summon%3A+Titan~1+Summon%3A+Valefor~1+Summon%3A+Yojimbo~1+Swords+to+Plowshares~1+Teyo%2C+Lightshield+Expert~1+The+First+Iroan+Games~1+Thousand-Year+Elixir~1+Tuskguard+Captain~1+Twitching+Doll~1+Vigorbloom+Charm~1+Yoshimaru%2C+Beloved+Companion~1+Yuna%27s+Decision~1+Zegana%2C+Utopian+Speaker~~1+Yuna%2C+Grand+Summoner~Z~",
+                "power_level": "6.55",
                 "score_bracket": 2,
                 "bracket_restrictions": {
                     "extra_turns": [],
@@ -1623,60 +1589,60 @@
         "mana_diagnostics": {
             "land_count": 35,
             "suggested_land_count": 35,
-            "average_nonland_mana_value": 2.6875,
+            "average_nonland_mana_value": 2.65625,
             "role_counts": {
-                "Leftover": 32,
-                "Card Advantage": 14,
-                "Ramp": 10,
-                "Removal": 6,
+                "Leftover": 29,
+                "Card Advantage": 16,
+                "Ramp": 11,
+                "Removal": 7,
                 "Protection": 7,
-                "Tutor": 1,
-                "Recursion": 1
+                "Recursion": 4
             },
             "colored_land_sources": {
-                "W": 21,
-                "U": 21,
+                "U": 20,
+                "W": 20,
                 "G": 21
             },
             "colored_source_targets": {
                 "G": 29,
                 "U": 29,
-                "W": 25
+                "W": 29
             },
-            "mana_base_risk": 6.57,
-            "structural_risk_score": 6.57,
+            "mana_base_risk": 9.760000000000002,
+            "structural_risk_score": 9.760000000000002,
             "interpretation": "Native construction heuristic; lower risk is preferred. This is not an EDHPowerLevel percentage or a playtest result.",
             "early_colored_land_sources_adjusted": {
                 "G": 18.5,
-                "U": 18.8,
-                "W": 18.3
+                "U": 17.9,
+                "W": 17.7
             }
         },
         "construction": {
-            "candidate_spell_count": 18085,
+            "candidate_spell_count": 18035,
             "spell_role_counts": {
                 "Early ramp": 10,
                 "Early creature": 40,
-                "Sacrificing Saga": 11,
+                "Sacrificing Saga": 10,
                 "Counter donor": 34,
-                "Sacrifice outlet": 5,
-                "Yuna untap": 6,
-                "Counter recipient": 21,
-                "Counter payoff": 10,
-                "Counter preservation": 4,
-                "Card advantage": 9,
+                "Sacrifice outlet": 4,
+                "Yuna untap": 5,
+                "Counter recipient": 20,
+                "Counter payoff": 11,
+                "Counter preservation": 3,
+                "Card advantage": 10,
                 "Interaction": 7,
                 "Commander protection": 2,
                 "Team protection": 3,
                 "Mana acceleration": 12,
-                "Counter multiplier": 4,
+                "Counter multiplier": 5,
+                "Game Changer": 0,
                 "Time counters": 0,
                 "Library setup": 0,
                 "Attack setup": 0,
-                "Saga creature": 9,
+                "Saga creature": 8,
                 "Self-sacrificing donor": 3,
-                "Counter placement": 11,
-                "Repeatable Yuna untap": 5,
+                "Counter placement": 10,
+                "Repeatable Yuna untap": 4,
                 "Ability haste": 1,
                 "Team access": 7
             },
@@ -1698,7 +1664,8 @@
             "spell_role_limits": {
                 "Mana acceleration": 15,
                 "Counter multiplier": 5,
-                "Yuna untap": 7
+                "Yuna untap": 7,
+                "Game Changer": 0
             },
             "color_identity": [
                 "G",
@@ -1707,44 +1674,46 @@
             ],
             "search_starts": 3,
             "candidate_fit_scores": [
-                1.9708,
-                1.9647,
-                1.9634
+                1.972,
+                1.9648,
+                1.9638
             ],
             "accepted_refinements": 3,
             "failed_starts": [],
             "score_explanation": "The search rewards native counter reserves, ways to sacrifice them, and productive places to put the recovered counters.",
+            "target_bracket": 2,
+            "legal_spell_count": 18085,
             "land_allocation": {
-                "share_of_nonland_price": 0.78,
-                "estimated_cents": 15310,
-                "nonland_estimated_cents": 19628
+                "share_of_nonland_price": 0.965,
+                "estimated_cents": 12232,
+                "nonland_estimated_cents": 12681
             }
         },
-        "deck_sha256": "f0e2d6147349db9467dbc06a5eaf8e032638dac83cd6c71e460406b9160b4971"
+        "deck_sha256": "ff73eee93efb4c11a3068bfc7918921305a43f9bb7bc9ad11e0e847d209881df"
     },
     "synergy": {
-        "summary": "Cast creatures with Grand Summon, then recover the counters from your finished Sagas and sacrificed creatures for the threats still in play.",
+        "summary": "Build counters with Grand Summon and Sagas, choose when to cash in those permanents, and carry their counters forward into combat.",
         "highlights": [
             {
-                "title": "Fix all three colors first",
-                "description": "Use Birds of Paradise, Incubation Druid, or Summon: Fenrir to reach Yuna. Once Yuna can tap, activate Grand Summon before the creature spell you want to grow. Kiora’s Follower or Kelpie Guide can ready her for another activation before that same cast."
+                "title": "Set up Grand Summon",
+                "description": "Develop all three colors early with Birds of Paradise or Incubation Druid. Tap Yuna before the creature spell you want to grow. Untap her with Kiora’s Follower before casting if you can spend another activation on that same creature."
             },
             {
-                "title": "Put counters on a creature that can use them",
-                "description": "Fathom Mage can turn each +1/+1 counter into a card. A marked Incubation Druid makes three mana, and Champion of Lambholt can turn a growing counter total into a way through blockers."
+                "title": "Choose when a Saga finishes",
+                "description": "Satsuki advances your Sagas at sorcery speed. Scholar of New Horizons can spend a lore counter to repeat a chapter. When a Saga finishes and reaches your graveyard, have a creature ready to receive Yuna’s +1/+1 counters."
             },
             {
-                "title": "Choose when to cash in a permanent",
-                "description": "Keep a creature in play to receive counters from a finished Saga. Yuna counts lore, nest, charge, and other counters when a permanent goes to the graveyard. High Market, Evolutionary Leap, and Greater Good let you sacrifice a creature before some kinds of removal or after its last useful chapter."
+                "title": "Make the recipient count",
+                "description": "Use Fathom Mage or Dusk Legion Duelist to turn counters into cards. Champion of Lambholt helps your creatures attack past smaller blockers, and Disciplined Duelist turns additional power into double-strike damage."
             },
             {
-                "title": "Keep a way to rebuild",
-                "description": "Save counters from a departing creature on The Ozolith and move them onto a surviving or newly cast creature at your next combat. Resourceful Defense can also save the original counter types on another permanent. Abzan Falconer and Champion of Lambholt help the rebuilt board get through."
+                "title": "Recover and reuse the board",
+                "description": "Resourceful Defense can preserve the original counter types on another permanent. Elspeth Conquers Death can bring a creature back before its final chapter leaves you another counter transfer. High Market and Evolutionary Leap let you choose when to sacrifice a creature."
             }
         ],
         "model": "The neural ranker scores Oracle text, card types, mana costs, color identity, power, toughness, and collected decklists. The optimizer matches counters on actual permanents to graveyard transitions, extra Grand Summon activations, and recipients that can convert counters into cards, mana, or damage.",
-        "objective_score": 1.8907,
-        "evaluated_decks": 15,
+        "objective_score": 1.8885,
+        "evaluated_decks": 9,
         "catalog_cards": 32654,
         "catalog_updated_at": "2026-12-19T10:02:06.732+00:00",
         "seed": 42,
@@ -1786,9 +1755,9 @@
         "training_arm": "with-yuna",
         "opening_benchmark": {
             "trials": 12000,
-            "commander_by_turn_3": 32.3,
-            "commander_by_turn_4": 73.3,
-            "commander_by_turn_5": 82.2
+            "commander_by_turn_3": 31.2,
+            "commander_by_turn_4": 72.4,
+            "commander_by_turn_5": 81.1
         },
         "training_comparison": {
             "collector_run_id": 50433894534,
@@ -1800,18 +1769,104 @@
             "control_deck_sha256": "6a31ffd8e86019ca900dee97bc1613b94101cee6a659860bfce44a2225fc12ed",
             "control_power_level": "5.17",
             "control_playability_pct": 76.4
+        },
+        "pressure_benchmark": {
+            "deck_sha256": "ff73eee93efb4c11a3068bfc7918921305a43f9bb7bc9ad11e0e847d209881df",
+            "trials": 12000,
+            "seed": 197,
+            "minimum_land_cards": 4,
+            "requirements": [
+                {
+                    "role": "Sagas that sacrifice after their last chapter",
+                    "minimum": 1,
+                    "cards": [
+                        "Elspeth Conquers Death",
+                        "Summon: Fenrir",
+                        "Summon: Good King Mog XII",
+                        "Summon: Ixion",
+                        "Summon: Primal Garuda",
+                        "Summon: Shiva",
+                        "Summon: Titan",
+                        "Summon: Valefor",
+                        "Summon: Yojimbo",
+                        "The First Iroan Games"
+                    ],
+                    "copies_in_deck": 10
+                },
+                {
+                    "role": "Control over counter-transfer timing",
+                    "minimum": 1,
+                    "cards": [
+                        "Culling Dais",
+                        "Evolutionary Leap",
+                        "High Market",
+                        "Ravenous Amulet",
+                        "Satsuki, the Living Lore",
+                        "Scholar of New Horizons",
+                        "Scourge of Skola Vale",
+                        "Yuna's Decision"
+                    ],
+                    "copies_in_deck": 8
+                },
+                {
+                    "role": "Creature payoffs for counters",
+                    "minimum": 1,
+                    "cards": [
+                        "Abzan Falconer",
+                        "Botanical Brawler",
+                        "Champion of Lambholt",
+                        "Disciplined Duelist",
+                        "Dusk Legion Duelist",
+                        "Fathom Mage",
+                        "Hangarback Walker",
+                        "Tuskguard Captain"
+                    ],
+                    "copies_in_deck": 8
+                }
+            ],
+            "draw_access_by_turn_pct": {
+                "5": 16.4,
+                "6": 22.7,
+                "7": 29.1,
+                "8": 35.4
+            },
+            "scripted_line": {
+                "milestone": "Cumulative combat damage sufficient to knock out one 40-life player",
+                "first_turn": 6,
+                "timing": "Turn six combat against the same player with attackers through smaller blockers",
+                "required_cards": [
+                    "Forest",
+                    "Island",
+                    "Plains",
+                    "Birds of Paradise",
+                    "The First Iroan Games",
+                    "Yuna, Grand Summoner",
+                    "Champion of Lambholt",
+                    "Summon: Fenrir",
+                    "Disciplined Duelist"
+                ],
+                "steps": [
+                    "Turn one, cast Birds of Paradise. Turn two, use two lands and Birds for The First Iroan Games, which makes a Human token.",
+                    "Turn three, its second chapter grows the Human to four power. Use three lands and Birds to cast Yuna.",
+                    "Turn four, draw the two cards from chapter III. Use four lands plus Birds and Yuna to cast Champion of Lambholt first and Grand Summon Fenrir second. Fenrir enters with two bonus counters, gets a tapped basic, and grows Champion to two power.",
+                    "Turn five, Iroan Games makes Gold and goes to the graveyard. Yuna puts its four lore counters on Champion. Cast Disciplined Duelist with two counters from Yuna and one from Fenrir’s second chapter. Champion grows to seven and the board attacks for sixteen if the defender’s creatures have less than seven power.",
+                    "Turn six, Fenrir goes to the graveyard with three lore counters and two +1/+1 counters. Put five on Champion. Champion at twelve power, Duelist at five with double strike, and the Human at four attack for another twenty-six."
+                ],
+                "disruption": "Champion can be removed before combat. Abzan Falconer can give the marked board flying instead, and Resourceful Defense can save counters for a surviving permanent."
+            },
+            "draw_access_definition": "Opening seven plus one ordinary draw per turn. Counts access to the listed card groups and four land cards. The scripted line gives a concrete example of when the pieces can threaten a game."
         }
     },
     "external_rating": {
         "schema_version": 1,
-        "deck_sha256": "f0e2d6147349db9467dbc06a5eaf8e032638dac83cd6c71e460406b9160b4971",
+        "deck_sha256": "ff73eee93efb4c11a3068bfc7918921305a43f9bb7bc9ad11e0e847d209881df",
         "source": "edhpowerlevel.com",
-        "checked_at": "2026-12-19T16:28:26.749518+00:00",
+        "checked_at": "2026-12-19T20:34:47.831183+00:00",
         "card_count": 100,
-        "playability_pct": 76.2,
+        "playability_pct": 76.8,
         "bracket": 2,
-        "source_url": "https://edhpowerlevel.com/?d=1+Adarkar+Wastes~1+Botanical+Sanctum~1+Branchloft+Pathway+%2F%2F+Boulderloft+Pathway~1+Breeding+Pool~1+Brushland~1+City+of+Brass~1+Command+Tower~1+Exotic+Orchard~1+Flooded+Strand~3+Forest~1+Glacial+Fortress~1+Hallowed+Fountain~1+High+Market~1+Hinterland+Harbor~1+Horizon+Canopy~1+Idyllic+Grange~4+Island~3+Plains~1+Razorverge+Thicket~1+Rejuvenating+Springs~1+Sea+of+Clouds~1+Seachrome+Coast~1+Sunpetal+Grove~1+Temple+Garden~1+Waterlogged+Grove~1+Windswept+Heath~1+Wooded+Foothills~1+Yavimaya+Coast~1+Abzan+Battle+Priest~1+Abzan+Falconer~1+Angelic+Sleuth~1+Armored+Scrapgorger~1+Benevolent+Hydra~1+Birds+of+Paradise~1+Botanical+Brawler~1+Bulwark+Ox~1+Champion+of+Lambholt~1+Conclave+Mentor~1+Culling+Dais~1+Derevi%2C+Empyrial+Tactician~1+Disciplined+Duelist~1+Duskshell+Crawler~1+Evolution+Sage~1+Evolutionary+Leap~1+Fathom+Mage~1+Flitterwing+Nuisance~1+Glen+Elendra+Guardian~1+Greater+Good~1+H.E.R.B.I.E.%2C+Lovable+Robot~1+Hangarback+Walker~1+Heroic+Intervention~1+Heronblade+Elite~1+Incubation+Druid~1+Inspiring+Call~1+Iron+Apprentice~1+Kami+of+Whispered+Hopes~1+Kelpie+Guide~1+Kiora%27s+Follower~1+Maraleaf+Pixie~1+Merfolk+Skydiver~1+North+Pole+Patrol~1+Ornithopter+of+Paradise~1+Pridemalkin~1+Prize+Pig~1+Ravenous+Amulet~1+Ray+Fillet%2C+Wave+Warrior~1+Reluctant+Role+Model~1+Resourceful+Defense~1+Scourge+of+Skola+Vale~1+Scryb+Ranger~1+Shinewend~1+Summon%3A+Choco%2FMog~1+Summon%3A+Fenrir~1+Summon%3A+Good+King+Mog+XII~1+Summon%3A+Ixion~1+Summon%3A+Primal+Garuda~1+Summon%3A+Shiva~1+Summon%3A+Titan~1+Summon%3A+Valefor~1+Summon%3A+Yojimbo~1+Swords+to+Plowshares~1+Tainted+Observer~1+Teyo%2C+Lightshield+Expert~1+The+Huntsman%27s+Redemption~1+The+Ozolith~1+Thousand-Year+Elixir~1+Tuskguard+Captain~1+Twitching+Doll~1+Vault+87%3A+Forced+Evolution~1+Vigorbloom+Charm~1+Yoshimaru%2C+Beloved+Companion~1+Zegana%2C+Utopian+Speaker~~1+Yuna%2C+Grand+Summoner~Z~",
-        "power_level": "6.67",
+        "source_url": "https://edhpowerlevel.com/?d=1+Adarkar+Wastes~1+Botanical+Sanctum~1+Bountiful+Promenade~1+Branchloft+Pathway+%2F%2F+Boulderloft+Pathway~1+Breeding+Pool~1+Brushland~1+City+of+Brass~1+Command+Tower~1+Exotic+Orchard~1+Flooded+Strand~3+Forest~1+Glacial+Fortress~1+Hallowed+Fountain~1+High+Market~1+Hinterland+Harbor~1+Horizon+Canopy~5+Island~4+Plains~1+Razorverge+Thicket~1+Rejuvenating+Springs~1+Seachrome+Coast~1+Sunpetal+Grove~1+Temple+Garden~1+Waterlogged+Grove~1+Windswept+Heath~1+Yavimaya+Coast~1+Abzan+Battle+Priest~1+Abzan+Falconer~1+Angelic+Sleuth~1+Armored+Scrapgorger~1+Benevolent+Hydra~1+Birds+of+Paradise~1+Botanical+Brawler~1+Bulwark+Ox~1+Champion+of+Lambholt~1+Conclave+Mentor~1+Culling+Dais~1+Derevi%2C+Empyrial+Tactician~1+Disciplined+Duelist~1+Dusk+Legion+Duelist~1+Duskshell+Crawler~1+Elspeth+Conquers+Death~1+Evolution+Sage~1+Evolutionary+Leap~1+Fathom+Mage~1+Flitterwing+Nuisance~1+Glen+Elendra+Guardian~1+H.E.R.B.I.E.%2C+Lovable+Robot~1+Hangarback+Walker~1+Heroic+Intervention~1+Heronblade+Elite~1+Incubation+Druid~1+Inspiring+Call~1+Iron+Apprentice~1+Kami+of+Whispered+Hopes~1+Kiora%27s+Follower~1+Maraleaf+Pixie~1+Merfolk+Skydiver~1+North+Pole+Patrol~1+Ornithopter+of+Paradise~1+Ozolith%2C+the+Shattered+Spire~1+Pridemalkin~1+Prize+Pig~1+Ravenous+Amulet~1+Ray+Fillet%2C+Wave+Warrior~1+Reluctant+Role+Model~1+Resourceful+Defense~1+Satsuki%2C+the+Living+Lore~1+Scholar+of+New+Horizons~1+Scourge+of+Skola+Vale~1+Scryb+Ranger~1+Shinewend~1+Summon%3A+Fenrir~1+Summon%3A+Good+King+Mog+XII~1+Summon%3A+Ixion~1+Summon%3A+Primal+Garuda~1+Summon%3A+Shiva~1+Summon%3A+Titan~1+Summon%3A+Valefor~1+Summon%3A+Yojimbo~1+Swords+to+Plowshares~1+Teyo%2C+Lightshield+Expert~1+The+First+Iroan+Games~1+Thousand-Year+Elixir~1+Tuskguard+Captain~1+Twitching+Doll~1+Vigorbloom+Charm~1+Yoshimaru%2C+Beloved+Companion~1+Yuna%27s+Decision~1+Zegana%2C+Utopian+Speaker~~1+Yuna%2C+Grand+Summoner~Z~",
+        "power_level": "6.55",
         "score_bracket": 2,
         "bracket_restrictions": {
             "extra_turns": [],
@@ -1832,162 +1887,170 @@
         },
         "status": "verified"
     },
-    "external_url": "https://edhpowerlevel.com/?d=1+Adarkar+Wastes~1+Botanical+Sanctum~1+Branchloft+Pathway+%2F%2F+Boulderloft+Pathway~1+Breeding+Pool~1+Brushland~1+City+of+Brass~1+Command+Tower~1+Exotic+Orchard~1+Flooded+Strand~3+Forest~1+Glacial+Fortress~1+Hallowed+Fountain~1+High+Market~1+Hinterland+Harbor~1+Horizon+Canopy~1+Idyllic+Grange~4+Island~3+Plains~1+Razorverge+Thicket~1+Rejuvenating+Springs~1+Sea+of+Clouds~1+Seachrome+Coast~1+Sunpetal+Grove~1+Temple+Garden~1+Waterlogged+Grove~1+Windswept+Heath~1+Wooded+Foothills~1+Yavimaya+Coast~1+Abzan+Battle+Priest~1+Abzan+Falconer~1+Angelic+Sleuth~1+Armored+Scrapgorger~1+Benevolent+Hydra~1+Birds+of+Paradise~1+Botanical+Brawler~1+Bulwark+Ox~1+Champion+of+Lambholt~1+Conclave+Mentor~1+Culling+Dais~1+Derevi%2C+Empyrial+Tactician~1+Disciplined+Duelist~1+Duskshell+Crawler~1+Evolution+Sage~1+Evolutionary+Leap~1+Fathom+Mage~1+Flitterwing+Nuisance~1+Glen+Elendra+Guardian~1+Greater+Good~1+H.E.R.B.I.E.%2C+Lovable+Robot~1+Hangarback+Walker~1+Heroic+Intervention~1+Heronblade+Elite~1+Incubation+Druid~1+Inspiring+Call~1+Iron+Apprentice~1+Kami+of+Whispered+Hopes~1+Kelpie+Guide~1+Kiora%27s+Follower~1+Maraleaf+Pixie~1+Merfolk+Skydiver~1+North+Pole+Patrol~1+Ornithopter+of+Paradise~1+Pridemalkin~1+Prize+Pig~1+Ravenous+Amulet~1+Ray+Fillet%2C+Wave+Warrior~1+Reluctant+Role+Model~1+Resourceful+Defense~1+Scourge+of+Skola+Vale~1+Scryb+Ranger~1+Shinewend~1+Summon%3A+Choco%2FMog~1+Summon%3A+Fenrir~1+Summon%3A+Good+King+Mog+XII~1+Summon%3A+Ixion~1+Summon%3A+Primal+Garuda~1+Summon%3A+Shiva~1+Summon%3A+Titan~1+Summon%3A+Valefor~1+Summon%3A+Yojimbo~1+Swords+to+Plowshares~1+Tainted+Observer~1+Teyo%2C+Lightshield+Expert~1+The+Huntsman%27s+Redemption~1+The+Ozolith~1+Thousand-Year+Elixir~1+Tuskguard+Captain~1+Twitching+Doll~1+Vault+87%3A+Forced+Evolution~1+Vigorbloom+Charm~1+Yoshimaru%2C+Beloved+Companion~1+Zegana%2C+Utopian+Speaker~~1+Yuna%2C+Grand+Summoner~Z~",
+    "external_url": "https://edhpowerlevel.com/?d=1+Adarkar+Wastes~1+Botanical+Sanctum~1+Bountiful+Promenade~1+Branchloft+Pathway+%2F%2F+Boulderloft+Pathway~1+Breeding+Pool~1+Brushland~1+City+of+Brass~1+Command+Tower~1+Exotic+Orchard~1+Flooded+Strand~3+Forest~1+Glacial+Fortress~1+Hallowed+Fountain~1+High+Market~1+Hinterland+Harbor~1+Horizon+Canopy~5+Island~4+Plains~1+Razorverge+Thicket~1+Rejuvenating+Springs~1+Seachrome+Coast~1+Sunpetal+Grove~1+Temple+Garden~1+Waterlogged+Grove~1+Windswept+Heath~1+Yavimaya+Coast~1+Abzan+Battle+Priest~1+Abzan+Falconer~1+Angelic+Sleuth~1+Armored+Scrapgorger~1+Benevolent+Hydra~1+Birds+of+Paradise~1+Botanical+Brawler~1+Bulwark+Ox~1+Champion+of+Lambholt~1+Conclave+Mentor~1+Culling+Dais~1+Derevi%2C+Empyrial+Tactician~1+Disciplined+Duelist~1+Dusk+Legion+Duelist~1+Duskshell+Crawler~1+Elspeth+Conquers+Death~1+Evolution+Sage~1+Evolutionary+Leap~1+Fathom+Mage~1+Flitterwing+Nuisance~1+Glen+Elendra+Guardian~1+H.E.R.B.I.E.%2C+Lovable+Robot~1+Hangarback+Walker~1+Heroic+Intervention~1+Heronblade+Elite~1+Incubation+Druid~1+Inspiring+Call~1+Iron+Apprentice~1+Kami+of+Whispered+Hopes~1+Kiora%27s+Follower~1+Maraleaf+Pixie~1+Merfolk+Skydiver~1+North+Pole+Patrol~1+Ornithopter+of+Paradise~1+Ozolith%2C+the+Shattered+Spire~1+Pridemalkin~1+Prize+Pig~1+Ravenous+Amulet~1+Ray+Fillet%2C+Wave+Warrior~1+Reluctant+Role+Model~1+Resourceful+Defense~1+Satsuki%2C+the+Living+Lore~1+Scholar+of+New+Horizons~1+Scourge+of+Skola+Vale~1+Scryb+Ranger~1+Shinewend~1+Summon%3A+Fenrir~1+Summon%3A+Good+King+Mog+XII~1+Summon%3A+Ixion~1+Summon%3A+Primal+Garuda~1+Summon%3A+Shiva~1+Summon%3A+Titan~1+Summon%3A+Valefor~1+Summon%3A+Yojimbo~1+Swords+to+Plowshares~1+Teyo%2C+Lightshield+Expert~1+The+First+Iroan+Games~1+Thousand-Year+Elixir~1+Tuskguard+Captain~1+Twitching+Doll~1+Vigorbloom+Charm~1+Yoshimaru%2C+Beloved+Companion~1+Yuna%27s+Decision~1+Zegana%2C+Utopian+Speaker~~1+Yuna%2C+Grand+Summoner~Z~",
     "pricing": {
-        "lands_cents": 15236,
-        "nonlands_cents": 19628,
-        "total_cents": 34864,
+        "lands_cents": 12177,
+        "nonlands_cents": 12681,
+        "total_cents": 24858,
         "unpriced": [],
         "source": "Card Kingdom",
         "source_url": "https://api.cardkingdom.com/api/v2/pricelist",
-        "checked_at": "2026-12-19T15:50:37.127677+00:00",
-        "source_created_at": "2026-12-19 07:07:02"
+        "checked_at": "2026-12-19T20:26:09.108549+00:00",
+        "source_created_at": "2026-12-19 12:08:43"
     },
     "false_positive_review": {
-        "deck_sha256": "f0e2d6147349db9467dbc06a5eaf8e032638dac83cd6c71e460406b9160b4971",
+        "deck_sha256": "ff73eee93efb4c11a3068bfc7918921305a43f9bb7bc9ad11e0e847d209881df",
         "previous_deck_sha256": "bbaa0e1a95159385ff4f9a93adb7ee64ccbdaa641d2a6e6a89a02f40183c986d",
-        "reviewed_at": "2026-12-19T16:30:22.618051+00:00",
+        "reviewed_at": "2026-12-19T20:43:11.429773+00:00",
         "reviewed_cards": 100,
         "changes": [
             {
                 "removed": "Honored Dreyleader",
-                "added": "Evolution Sage",
-                "reason": "There are too few Squirrel and Food sources. Landfall proliferate can grow creatures and advance Saga chapters with the same land drop."
+                "added": "Satsuki, the Living Lore",
+                "reason": "The deck has too few Squirrel and Food enablers. Satsuki advances the actual Sagas and can recover one when she dies."
             },
             {
                 "removed": "Bramblewood Paragon",
                 "added": "Conclave Mentor",
-                "reason": "The extra entry counter is restricted to Warriors. Conclave Mentor improves +1/+1 counters placed on any of your creatures."
-            },
-            {
-                "removed": "Trollbred Guardian",
-                "added": "The Ozolith",
-                "reason": "The list already has several ways for marked creatures to gain trample. The Ozolith keeps counters from departing creatures available for a new combat threat."
+                "reason": "The Paragon's entry counters are limited to Warriors. Mentor improves +1/+1 counter placement across the deck."
             },
             {
                 "removed": "Snaremaster Sprite",
                 "added": "Swords to Plowshares",
-                "reason": "Three total mana offers a temporary tap and stun. Swords exiles a creature for one mana when it must leave the battlefield."
+                "reason": "The Sprite costs three total mana for temporary stun. Swords exiles a creature for one white."
             },
             {
                 "removed": "Skatewing Spy",
                 "added": "Heroic Intervention",
-                "reason": "Abzan Falconer already provides flying for marked creatures. This adds protection for Yuna and the rest of the board before counters are in place."
+                "reason": "Abzan Falconer covers marked flyers. Intervention protects the whole board from destruction before counters are in place."
             },
             {
                 "removed": "Captain of the Mists",
-                "added": "Kelpie Guide",
-                "reason": "The Captain spends two mana when it untaps Yuna. A ready Guide can untap Yuna or one of your other permanents with just a tap."
+                "added": "Scholar of New Horizons",
+                "reason": "The Captain spends two mana per untap and needs Human entries. Scholar can remove unwanted lore to repeat a useful chapter and find a Plains."
             },
             {
                 "removed": "Summon: Magus Sisters",
-                "added": "The Huntsman's Redemption",
-                "reason": "The Sisters choose a random effect on each chapter. This Saga supplies a body, can trade a creature for a basic or creature card, and closes with trample for two attackers."
+                "added": "The First Iroan Games",
+                "reason": "The predictable chapters make a recipient, place three counters on a creature, and can draw cards once one is large."
             },
             {
                 "removed": "Peema Trailblazer",
-                "added": "Greater Good",
-                "reason": "The Trailblazer needs six energy before its one draw burst. Greater Good can sacrifice a large creature at instant speed, draw for its power, and trigger Yuna while managing the discard of three cards."
+                "added": "Dusk Legion Duelist",
+                "reason": "The Trailblazer needs six energy for one draw. Duelist can draw on separate turns from Grand Summon and a later Yuna transfer."
             },
             {
                 "removed": "Jason Bright, Glowing Prophet",
                 "added": "Evolutionary Leap",
-                "reason": "The draw trigger only sees Zombies and Mutants with changed power. Leap needs one green to sacrifice any creature and find a new creature card."
+                "reason": "The draw trigger is restricted to changed Zombies and Mutants. Leap takes any creature and supplies another card for Grand Summon."
             },
             {
                 "removed": "Phantasmal Sphere",
                 "added": "Hangarback Walker",
-                "reason": "The Sphere gives an opponent a flyer when it leaves. Walker can carry Yuna’s counters and leaves you flying Thopters for its +1/+1 counters when it dies."
+                "reason": "The Sphere gives the opponent a flyer when it leaves. Walker turns its +1/+1 counters into Thopters for your plan."
             },
             {
                 "removed": "Drix Fatemaker",
                 "added": "Champion of Lambholt",
-                "reason": "Warp sends Fatemaker to exile at end step. The Champion stays in play, grows when creatures enter, and can make the whole team hard to block."
+                "reason": "A warped Fatemaker goes to exile. Champion grows from real creature entries and its power makes the entire board harder to block."
+            },
+            {
+                "removed": "Summon: Choco/Mog",
+                "added": "Elspeth Conquers Death",
+                "reason": "This Saga answers a troublesome permanent on entry and can rebuild a creature before Yuna collects its lore counters."
+            },
+            {
+                "removed": "Tainted Observer",
+                "added": "Evolution Sage",
+                "reason": "Land entries proliferate without asking for two mana per creature entry. You can advance a Saga and grow your threats together."
+            },
+            {
+                "removed": "Vault 87: Forced Evolution",
+                "added": "Yuna's Decision",
+                "reason": "Forced Evolution only borrows its target and draws based on Mutants. The Decision gives a sacrifice and deployment line or recovers two permanents."
+            },
+            {
+                "removed": "Trollbred Guardian",
+                "added": "Ozolith, the Shattered Spire",
+                "reason": "The existing trample redundancy can give way to a cheaper card that increases counter placement and cycles when needed."
             }
         ],
         "retained_notes": {
             "Summon: Fenrir": "Fetches a basic on entry. Chapter II sets up the next creature cast that turn, while chapter III can draw before Fenrir is sacrificed.",
             "Summon: Ixion": "Sacrificing Ixion early releases the exiled creature. Its later chapters can place counters on a different creature you control.",
-            "The Ozolith": "A creature leaving can load all its counter types onto the artifact. Its combat trigger moves all the stored counters to one creature. Yuna can separately place an equal number of +1/+1 counters when the creature goes to a graveyard.",
-            "Resourceful Defense": "Can put the original counter types onto a different permanent. Putting lore counters on a Saga can advance its chapters.",
+            "Resourceful Defense": "Stores the original counter types on a permanent you control when the donor leaves. It overlaps with Yuna on graveyard moves and also works when a permanent is exiled or bounced.",
             "Twitching Doll": "Its mana activation can build nest counters. The token-making sacrifice needs a separate ready tap and can only happen at sorcery speed.",
             "Derevi, Empyrial Tactician": "Acts as an untapper on entry and after combat damage. The command-zone activation has no use in Yuna’s ninety-nine.",
             "Yuna, Grand Summoner": "The delayed counters go on the next creature spell you cast that turn. Its second ability triggers on battlefield-to-graveyard moves, including sacrifices and completed Sagas."
         },
         "slot_notes": {
-            "Yuna, Grand Summoner": "Each Grand Summon activation gives mana and two counters on the next creature spell cast that turn. Her second ability turns counters on another permanent that goes to the graveyard into +1/+1 counters for a chosen creature.",
-            "Adarkar Wastes": "Provides untapped white or blue for one damage, or colorless freely.",
-            "Botanical Sanctum": "Early green-blue dual that enters untapped with at most two other lands.",
-            "Branchloft Pathway // Boulderloft Pathway": "Choose the green or the white untapped face. The selected face supplies only its own color.",
-            "Breeding Pool": "Typed green-blue dual. The list’s Forest and Island fetches can find it. Pay two life to have it untapped.",
-            "Brushland": "Untapped green or white for one damage, or colorless freely.",
-            "City of Brass": "Gives any of the three colors at one damage each time it becomes tapped.",
-            "Command Tower": "Untapped source of all three commander colors.",
-            "Exotic Orchard": "Conditional early fixing based on the lands controlled by opponents.",
-            "Flooded Strand": "Finds a Plains or Island for one life, including any of the three shock lands in this list.",
-            "Forest": "Green for early mana creatures, Fenrir, and other ramp. It is a bounce target for Scryb Ranger.",
-            "Glacial Fortress": "White-blue fixing that enters untapped with a Plains or Island already in play.",
-            "Hallowed Fountain": "Typed white-blue dual that can enter untapped for two life.",
-            "High Market": "Taps for colorless or taps and sacrifices a creature for one life. That sacrifice can move its counters through Yuna.",
-            "Hinterland Harbor": "Provides green and blue, with a Forest or Island needed for untapped entry.",
-            "Horizon Canopy": "Supplies green or white for one life, or sacrifices itself to draw a card later.",
-            "Idyllic Grange": "Adds white. Three other Plains let it enter untapped and put a +1/+1 counter on a creature.",
-            "Island": "Untapped blue, with several available for Fenrir and Flooded Strand.",
-            "Plains": "Untapped white, with several available for Fenrir, the fetches, and Idyllic Grange.",
-            "Razorverge Thicket": "Provides early green or white untapped when you control two or fewer other lands.",
-            "Rejuvenating Springs": "Provides green or blue and comes in untapped with at least two opponents.",
-            "Sea of Clouds": "Provides white or blue and comes in untapped with at least two opponents.",
-            "Seachrome Coast": "Provides early white or blue untapped with at most two other lands.",
-            "Sunpetal Grove": "Provides green or white, checking for a Forest or Plains on entry.",
-            "Temple Garden": "Typed green-white dual that can enter untapped for two life.",
-            "Waterlogged Grove": "Provides green or blue for one life, or sacrifices for a card later.",
-            "Windswept Heath": "Finds a Forest or Plains for one life, including any of the three shock lands in this list.",
-            "Wooded Foothills": "Fetches a Forest for one life, including Breeding Pool or Temple Garden.",
-            "Yavimaya Coast": "Supplies untapped green or blue for one damage or colorless freely.",
             "Abzan Battle Priest": "Gives lifelink to creatures with +1/+1 counters. Outlast puts a counter on it at sorcery speed for white and a tap.",
             "Abzan Falconer": "Gives flying to creatures with +1/+1 counters. Yuna and the other placement effects can turn this on for the wider team.",
+            "Adarkar Wastes": "Provides untapped white or blue for one damage, or colorless freely.",
             "Angelic Sleuth": "Makes Clues when another permanent you control leaves with counters. It itself is a flying recipient for Yuna.",
             "Armored Scrapgorger": "Fixes any color and can acquire oil counters as it taps. Choose an available graveyard card if you want that trigger to place a counter.",
             "Benevolent Hydra": "Carries its own X counters and adds one whenever your other eligible creatures receive +1/+1 counters.",
             "Birds of Paradise": "One-mana fixing for any of Yuna’s colors. It can become an evasive threat with counters later.",
             "Botanical Brawler": "Starts with two counters and trample. The first placement of +1/+1 counters on each other permanent in a turn can grow it again.",
+            "Botanical Sanctum": "Early green-blue dual that enters untapped with at most two other lands.",
+            "Bountiful Promenade": "Provides green and white, entering untapped while you have at least two opponents.",
+            "Branchloft Pathway // Boulderloft Pathway": "Choose the green or the white untapped face. The selected face supplies only its own color.",
+            "Breeding Pool": "Typed green-blue dual. The list’s Forest and Island fetches can find it. Pay two life to have it untapped.",
+            "Brushland": "Untapped green or white for one damage, or colorless freely.",
             "Bulwark Ox": "Needs to attack while saddled for a counter. Sacrifice it at instant speed to protect the creatures that already have counters.",
             "Champion of Lambholt": "Creature entries and Yuna make it grow. Its power determines which enemy creatures can’t block any of yours.",
+            "City of Brass": "Gives any of the three colors at one damage each time it becomes tapped.",
+            "Command Tower": "Untapped source of all three commander colors.",
             "Conclave Mentor": "Adds an extra +1/+1 counter when your creature would receive counters and gains life based on its power when it dies.",
             "Culling Dais": "Taps and sacrifices a creature to store a charge counter. Can later sacrifice itself for cards and make those charge counters count for Yuna.",
             "Derevi, Empyrial Tactician": "Untaps Yuna or another permanent on entry and when a creature you control connects to a player. Its printed command-zone ability is unavailable here.",
             "Disciplined Duelist": "Enters with a shield counter and its double strike converts additional power into damage efficiently.",
+            "Dusk Legion Duelist": "Gaining one or more +1/+1 counters can draw one card each turn. Yuna can trigger the draw again on an opponent’s turn with a sacrifice outlet.",
             "Duskshell Crawler": "Puts a counter on a creature on entry and gives trample to your creatures with +1/+1 counters.",
+            "Elspeth Conquers Death": "Exiles a permanent an opponent controls with mana value three or more. Its final chapter can return a creature or planeswalker before the Saga goes to the graveyard with its lore counters.",
             "Evolution Sage": "Each land entry can proliferate existing counters. Choose which Sagas to advance and which marked creatures to grow.",
             "Evolutionary Leap": "Spend green and sacrifice a creature to find a new creature card. That sacrifice can also trigger Yuna.",
+            "Exotic Orchard": "Conditional early fixing based on the lands controlled by opponents.",
             "Fathom Mage": "Each +1/+1 counter placed on it can draw a card, including counters supplied by Grand Summon on entry.",
             "Flitterwing Nuisance": "Its flying makes it a usable recipient. Its combat-draw ability costs three mana and a counter, and needs creatures to deal damage that turn.",
+            "Flooded Strand": "Finds a Plains or Island for one life, including any of the three shock lands in this list.",
+            "Forest": "Green for early mana creatures, Fenrir, and other ramp. It is a bounce target for Scryb Ranger.",
+            "Glacial Fortress": "White-blue fixing that enters untapped with a Plains or Island already in play.",
             "Glen Elendra Guardian": "Can remove a counter and pay two mana to counter a noncreature spell. Its controller draws a card.",
-            "Greater Good": "Sacrifices a creature for cards equal to its power, then discards three. Yuna can also trigger from that sacrifice.",
             "H.E.R.B.I.E., Lovable Robot": "Makes colorless freely or spends one mana to filter another color. Flying makes it a potential counter recipient.",
+            "Hallowed Fountain": "Typed white-blue dual that can enter untapped for two life.",
             "Hangarback Walker": "Can enter with counters from X and Grand Summon. When it dies it makes one flying Thopter per +1/+1 counter it carried.",
             "Heroic Intervention": "Two-mana protection for your permanents against destroy effects and opposing targeted effects.",
             "Heronblade Elite": "Human entries grow its power, and once ready it can generate any one color equal to that power.",
+            "High Market": "Taps for colorless or taps and sacrifices a creature for one life. That sacrifice can move its counters through Yuna.",
+            "Hinterland Harbor": "Provides green and blue, with a Forest or Island needed for untapped entry.",
+            "Horizon Canopy": "Supplies green or white for one life, or sacrifices itself to draw a card later.",
             "Incubation Druid": "Produces a color your lands can make. With a +1/+1 counter it produces three of that mana.",
             "Inspiring Call": "Draws from creatures with +1/+1 counters and grants those creatures indestructible in the same spell.",
             "Iron Apprentice": "A one-mana counter donor. It puts its actual counters on another available creature when it dies, alongside any Yuna trigger.",
+            "Island": "Untapped blue, with several available for Fenrir and Flooded Strand.",
             "Kami of Whispered Hopes": "Adds an extra +1/+1 counter to each affected event and can generate mana equal to its power once ready.",
-            "Kelpie Guide": "A ready Guide can tap to untap another of your permanents, including Yuna. Its other mode needs eight lands.",
             "Kiora's Follower": "A ready Follower can untap Yuna for another Grand Summon, or untap another permanent for a different use.",
             "Maraleaf Pixie": "A cheap flying recipient that supplies green or blue once it can tap.",
             "Merfolk Skydiver": "Puts a +1/+1 counter on a creature on entry. It can proliferate later for five mana and carries counters on a flyer.",
             "North Pole Patrol": "Untaps another of your permanents once ready. Tapping an opposing creature instead needs waterbend three and its own tap.",
             "Ornithopter of Paradise": "Fixes any color as a two-mana creature and can carry counters on a flyer.",
+            "Ozolith, the Shattered Spire": "Adds one to a +1/+1 counter placement on an artifact or creature you control. Its paid placement ability is sorcery speed, and cycling costs two mana.",
+            "Plains": "Untapped white, with several available for Fenrir, the fetches, and Idyllic Grange.",
             "Pridemalkin": "Places a +1/+1 counter on one of your creatures on entry. Marked creatures you control have trample.",
             "Prize Pig": "Makes mana of any color. Life gain from Saga and lifelink effects puts ribbon counters on it and can eventually untap it.",
             "Ravenous Amulet": "At sorcery speed it sacrifices a creature for a card and a soul counter. Later it can sacrifice itself for table-wide life loss.",
             "Ray Fillet, Wave Warrior": "Flying and evolve help it carry counters. Creatures with any counter that hit a player draw a card through Ray.",
+            "Razorverge Thicket": "Provides early green or white untapped when you control two or fewer other lands.",
+            "Rejuvenating Springs": "Provides green or blue and comes in untapped with at least two opponents.",
             "Reluctant Role Model": "Becomes marked when tapped at second main and can move original counter types from dying creatures onto a target.",
-            "Resourceful Defense": "Stores departing permanents’ original counter types on a different permanent. Its activated movement costs five mana.",
+            "Resourceful Defense": "Stores the original counter types on a permanent you control when the donor leaves. It overlaps with Yuna on graveyard moves and also works when a permanent is exiled or bounced.",
+            "Satsuki, the Living Lore": "Once ready, tap at sorcery speed to add a lore counter to each Saga. Its death offers a Saga back from the graveyard or an eligible permanent from the battlefield to hand.",
+            "Scholar of New Horizons": "Tap and remove a counter from a permanent you control. Removing lore can repeat a chapter on the next addition. The Plains only enters tapped if an opponent has more lands than you.",
             "Scourge of Skola Vale": "Tramples with its own counters and can sacrifice another creature to gain counters equal to that creature’s toughness.",
             "Scryb Ranger": "Return a Forest once each turn to untap Yuna or another creature. The Ranger itself has flying and protection from blue.",
+            "Seachrome Coast": "Provides early white or blue untapped with at most two other lands.",
             "Shinewend": "Enters with a +1/+1 counter and can spend two mana and a counter to destroy an enchantment.",
-            "Summon: Choco/Mog": "Each chapter briefly adds power to other creatures. Its four lore counters give Yuna a transfer when it finishes.",
             "Summon: Fenrir": "Fetches a basic on entry, can add a counter to the next creature you cast on chapter II, then can draw before sacrificing.",
             "Summon: Good King Mog XII": "Creates lifelink tokens on the first chapter so a recipient can survive its final chapter. The middle chapters can copy a non-Saga token when you cast a noncreature spell.",
             "Summon: Ixion": "Holds an opposing creature in exile until it leaves and can mark two of your other creatures with its later chapters.",
@@ -1996,27 +2059,68 @@
             "Summon: Titan": "Mills, returns land cards from the graveyard tapped, and can give a separate attacker trample and a large boost before Titan leaves.",
             "Summon: Valefor": "Each opponent chooses one of their creatures tied for the greatest mana value and returns it to hand when able. Later chapters can tap and stun a creature.",
             "Summon: Yojimbo": "Can remove an artifact, enchantment, or tapped opposing creature, can tax attacks for two chapters, and may produce Treasures on the final chapter.",
+            "Sunpetal Grove": "Provides green or white, checking for a Forest or Plains on entry.",
             "Swords to Plowshares": "Exiles a creature for one white mana. Its controller gains life based on its power.",
-            "Tainted Observer": "A flying recipient. Spend two on another creature entry to proliferate existing counters when the timing helps.",
+            "Temple Garden": "Typed green-white dual that can enter untapped for two life.",
             "Teyo, Lightshield Expert": "Flash protection for a permanent. A creature target also gets a +1/+1 counter.",
-            "The Huntsman's Redemption": "Makes a Beast, gives you an optional sacrifice to find a creature or basic, then gives up to two creatures power and trample.",
-            "The Ozolith": "Saves counters when your creatures leave the battlefield. At the start of your combat it can move all stored counters to one creature.",
+            "The First Iroan Games": "Makes a Human token, places three counters, can draw with a creature of power four or greater, then makes Gold. Its four lore counters can fuel a final Yuna transfer.",
             "Thousand-Year Elixir": "Lets Yuna tap on the turn she enters. Spend one and tap the Elixir to ready another creature once.",
             "Tuskguard Captain": "Gives trample to your creatures with +1/+1 counters. Its outlast activation can mark itself.",
             "Twitching Doll": "Mana taps build nest counters. A separate sorcery-speed tap and sacrifice makes Spiders and lets Yuna count the Doll’s counters.",
-            "Vault 87: Forced Evolution": "Temporarily takes a non-Mutant creature, marks a creature and gives it the Mutant type, then draws based on your largest Mutant before the Saga is sacrificed.",
             "Vigorbloom Charm": "Offers protection, a draw and life gain, or a way for a creature to grow and fight an opposing creature.",
+            "Waterlogged Grove": "Provides green or blue for one life, or sacrifices for a card later.",
+            "Windswept Heath": "Finds a Forest or Plains for one life, including any of the three shock lands in this list.",
+            "Yavimaya Coast": "Supplies untapped green or blue for one damage or colorless freely.",
             "Yoshimaru, Beloved Companion": "Adds one to a +1/+1 counter placement on your creatures. Its six-mana activation can also mark a legendary creature.",
+            "Yuna's Decision": "Sacrifices a creature as the spell resolves for a card and a creature or land from hand, or recovers up to two permanent cards to hand. A creature put into play this way is not a Grand Summon cast.",
+            "Yuna, Grand Summoner": "Each Grand Summon activation gives mana and two counters on the next creature spell cast that turn. Her second ability turns counters on another permanent that goes to the graveyard into +1/+1 counters for a chosen creature.",
             "Zegana, Utopian Speaker": "Can draw on entry with another marked creature. Gives trample to your creatures with +1/+1 counters."
         }
+    },
+    "bracket_plan": {
+        "target": 2,
+        "rationale": "Use a multi-turn Saga and combat plan, supported by deliberate timing of lore counters. No two-card combo is part of the route to a win.",
+        "previous_published_deck_sha256": "f0e2d6147349db9467dbc06a5eaf8e032638dac83cd6c71e460406b9160b4971",
+        "model_reused": true,
+        "other_reviewed_variants": [
+            {
+                "deck_sha256": "54d85c693b68648eae48180f65cb60b7f251f4053ea10284f311192b8795f3da",
+                "target": 2,
+                "checked_bracket": 3,
+                "power": "6.75",
+                "playability_pct": 77.1,
+                "total_cents": 34852,
+                "draw_access_turn_7_pct": 28.2,
+                "lands": 35,
+                "commander_by_turn_4_pct": 72.4
+            },
+            {
+                "deck_sha256": "14e4874c2e1585415594ccc0ae9f9deeb9576164fba993e673a0481c3cb8dc8c",
+                "target": 2,
+                "checked_bracket": 2,
+                "power": "6.49",
+                "playability_pct": 78.1,
+                "total_cents": 23462,
+                "draw_access_turn_7_pct": 29.9,
+                "lands": 36,
+                "commander_by_turn_4_pct": 71.8
+            }
+        ],
+        "prior_commander_by_turn_4_pct": 72.5,
+        "prior_draw_access_turn_7_pct": 21.1,
+        "known_pair_exclusions": [
+            "Vigean Graftmage",
+            "Freed from the Real",
+            "Pemmin's Aura"
+        ]
     },
     "commander_bracket": {
         "bracket": 2,
         "label": "Bracket 2 · Battlecruiser",
-        "deck_sha256": "f0e2d6147349db9467dbc06a5eaf8e032638dac83cd6c71e460406b9160b4971",
+        "deck_sha256": "ff73eee93efb4c11a3068bfc7918921305a43f9bb7bc9ad11e0e847d209881df",
         "rules_published_at": "2026-12-14",
         "source_url": "https://magic.wizards.com/en/news/announcements/commander-brackets-beta-update-december-14-2026",
         "game_changers": [],
-        "summary": "The deck spends several turns developing Sagas and counter-bearing creatures before a combat finish. The exact list has zero Game Changers and no two-card combo, extra-turn plan, or mass land denial."
+        "summary": "The build targets Battlecruiser by growing a combat board across Saga chapters. It uses zero Game Changers. The Shattered Spire and Saga-timing cards advance that plan without the initial draft’s two-card mana lines."
     }
 }

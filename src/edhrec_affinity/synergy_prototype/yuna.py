@@ -28,7 +28,8 @@ _COUNTER_MARK = re.compile(r"(?:^|\n)this (?:creature|permanent|artifact|enchant
 _PLUS_MARK = re.compile(r"\bput (?:a|one|two|three|x|that many) \+1/\+1 counters? on "
                         r"(?:it\b|(?:each (?:of up to \w+ )?)?(?:another )?(?:target )?(?:creatures?|permanents?)\b)|"
                         r"\b(?:other )?creature[s]? you control enters? with (?:an additional|a) \+1/\+1 counter\b")
-_AMPLIFIER = re.compile(r"\bif one or more \+1/\+1 counters would be put on (?:another |a )?(?:creatures?|permanents?) you control\b")
+_AMPLIFIER = re.compile(r"\bif one or more \+1/\+1 counters would be put on "
+                        r"(?:(?:another |a )?(?:creatures?|permanents?)|an artifact or creature) you control\b")
 _OUTLET = re.compile(r"(?:^|\n)(?:[^:\n]{0,45}, )?sacrifice (?:an? (?:artifact|enchantment|creature|permanent)|"
                      r"another (?:artifact|creature|permanent)|any number of (?:creatures|permanents)):")
 _SELF_SAC = re.compile(r"\bsacrifice this (?:creature|permanent|artifact|enchantment)\b")
@@ -45,6 +46,9 @@ _COUNTER_ACCESS = re.compile(r"\b(?:creatures? you control with (?:one or more|a
                              r"\bcreatures with power less than this creature's power can't block creatures you control\b")
 _DEPARTURE = re.compile(r"\bwhenever (?:a|another) (?:creature|permanent) you control leaves the battlefield, if it had counters on it\b")
 _SAVE_COUNTERS = re.compile(r"\b(?:put those counters on|move any number of counters from)\b")
+_SAGA_CONTROL = re.compile(r"\bsagas you control have read ahead|\bput a lore counter on each saga you control|"
+                           r"\breturn target saga card from your graveyard to your hand\b|"
+                           r"\bremove a counter from a permanent you control:")
 _INTERACTION = re.compile(r"\b(?:counter|destroy|exile|return) (?:up to (?:one|two) )?target (?:non\w+ |tapped )?"
                           r"(?:spell|artifact|enchantment|creature|permanent)\b(?! (?:card|you control))|"
                           r"\btarget creature an opponent controls\b|\bloses all abilities\b")
@@ -69,11 +73,12 @@ _NOTES = {
     "Counter payoff": "Can turn placed counters into cards, mana, protection, or another payoff.",
     "Team access": "Helps marked creatures attack through a board or survive removal.",
     "Counter recipient": "Can carry counters into combat using its built-in keywords.",
+    "Saga timing": "Can choose when a Saga reaches a chapter or recover a Saga to cast again.",
 }
 _BONUSES = {
     "Early ramp": .75, "Early creature": .32, "Sacrificing Saga": 1.25, "Saga creature": .50,
     "Counter donor": .59, "Self-sacrificing donor": .88, "Sacrifice outlet": .79,
-    "Yuna untap": .89, "Repeatable Yuna untap": .56, "Ability haste": .97,
+    "Yuna untap": .89, "Repeatable Yuna untap": .56, "Ability haste": .97, "Saga timing": 1.10,
     "Counter placement": .58, "Counter multiplier": .92, "Counter preservation": 1.09, "Departure payoff": .61,
     "Counter payoff": 1.10, "Counter recipient": .61, "Team access": .98,
     "Card advantage": .57, "Interaction": .82, "Team protection": .97, "Commander protection": .76,
@@ -134,6 +139,8 @@ def classify_spell(card, price_cents=0):
             roles.add("Departure payoff")
         if _SAVE_COUNTERS.search(mode_text):
             roles.add("Counter preservation")
+        if _SAGA_CONTROL.search(mode_text):
+            roles.add("Saga timing")
         if mode_value <= 4 and _INTERACTION.search(mode_text):
             roles.add("Interaction")
         if _PROTECTION.search(mode_text):
@@ -179,12 +186,12 @@ def land_utility(card):
             + .55 * ("channel —" in text))
 
 
-def build_candidates(catalog, rank, prices, *, profiles=PROFILES):
+def build_candidates(catalog, rank, prices, *, profiles=PROFILES, bracket_plan=None):
     return build_solo_candidates(
         catalog, rank, prices, commander=COMMANDER_KEYS, profiles=profiles, policy_for_ramp=_policy,
-        priorities=_PRIORITIES, strategy_bonus=_strategy_bonus, land_utility=land_utility, utility_slots=2,
+        priorities=_PRIORITIES, strategy_bonus=_strategy_bonus, land_utility=land_utility, utility_slots=2, bracket_plan=bracket_plan,
         extra_roles=("Saga creature", "Self-sacrificing donor", "Counter placement", "Counter preservation",
-                     "Repeatable Yuna untap", "Ability haste", "Team access"))
+                     "Repeatable Yuna untap", "Ability haste", "Team access", "Saga timing"))
 
 
 def game_plan(deck):

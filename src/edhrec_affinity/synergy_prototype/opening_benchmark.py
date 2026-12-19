@@ -43,6 +43,8 @@ class Ramp:
     fetch_basic: bool
     fetch_types: frozenset
     untap_forest: bool = False
+    first_level: bool = False
+    land_look: int = 0
 
 
 def _land(card, text, colors, creature_type):
@@ -84,10 +86,10 @@ def _ramp(card, text, roles, identity, *, free_commander_colors=frozenset(), cre
     if creature_type and "Tribal ramp" in roles:
         reduction = re.search(r"(?:of the chosen type|" + re.escape(creature_type.casefold()) +
                               r" spells(?: and \w+ spells)?)(?: you cast)? costs? \{(\d+)\} less", text)
-    land_search = bool(re.search(r"search your library\b[^.\n]*onto the battlefield", text))
+    land_search = re.search(r"search your library\b[^.\n]*onto the battlefield", text)
     if land_search and (not permanent or "enters" in text):
-        basic = "basic land card" in text
-        types = frozenset(re.findall(r"\b(?:forest|plains|mountain|island|swamp)\b", text))
+        basic = bool(re.search(r"\bbasic (?:land|forest|plains|mountain|island|swamp) cards?", land_search[0]))
+        types = frozenset(re.findall(r"\b(?:forest|plains|mountain|island|swamp)\b", land_search[0]))
         return Ramp(int(card["cmc"]), pips, frozenset(), False, 0, 0, basic, types)
     if reduction:
         return Ramp(int(card["cmc"]), pips, frozenset(), False, 0, int(reduction[1]), False, frozenset())
@@ -95,14 +97,23 @@ def _ramp(card, text, roles, identity, *, free_commander_colors=frozenset(), cre
         return Ramp(int(card["cmc"]), pips, frozenset(identity), False, 1, 0, False, frozenset())
     if permanent and re.search(r"(?m)^\{t\}: untap target forest\.", text):
         return Ramp(int(card["cmc"]), pips, frozenset(), False, 0, 0, False, frozenset(), untap_forest=True)
+    if permanent and "level up {1}{g}" in text and "level 1-4\n" in text and "{t}: add {g}{g}." in text:
+        return Ramp(int(card["cmc"]), pips, frozenset("G"), False, 0, 0, False, frozenset(), first_level=True)
+    if re.search(r"enters, look at the top five cards of your library\. you may put a land card from among them onto the battlefield tapped", text):
+        return Ramp(int(card["cmc"]), pips, frozenset(), False, 0, 0, False, frozenset(), land_look=5)
     if permanent and re.search(r"\{t\}[^:\n]*: add ", text):
         colors = frozenset(card.get("produced_mana", ())) & identity
-        if "legendary creatures and planeswalkers you control" in text:
+        # A separate paid ability can filter mana without increasing the supply.
+        free_mana = re.search(r"(?m)^\{t\}(?:, pay 1 life)?: add ([^.\n]+)", text)
+        free_ability = free_mana[1] if free_mana else text
+        if "legendary creatures and planeswalkers you control" in free_ability:
             colors = free_commander_colors
-        elif "add one mana of any color" in text:
+        elif "one mana of any color" in free_ability:
             colors = frozenset(identity)
+        elif free_mana and re.match(r"\{[wubrgc]\}", free_ability) and "spend this mana only" not in text:
+            colors = frozenset(re.findall(r"\{([wubrgc])\}", free_ability.upper(), re.I)) & identity
         restricted = "spend this mana only" in text
-        return Ramp(int(card["cmc"]), pips, colors, restricted, 2 if re.search(r"add \{([cg])\}\{\1\}", text) else 1,
+        return Ramp(int(card["cmc"]), pips, colors, restricted, 2 if re.match(r"\{([cg])\}\{\1\}", free_ability) else 1,
                     0, False, frozenset())
     return None
 
@@ -140,7 +151,8 @@ def _untapped(land, board, turn):
 
 def _fetch(library, current, *, basic, types):
     return max(((index, land) for index, (land, _) in enumerate(library)
-                if land is not None and not land.fetch and (land.basic if basic else bool(land.types & types))),
+                if land is not None and not land.fetch and (not basic or land.basic)
+                and (bool(land.types & types) if types else basic)),
                key=lambda row: _source_weight(row[1], current), default=None)
 
 
@@ -151,6 +163,7 @@ def _draw_game(cards, rng, pips, mana_value, last_turn, *, commander_cast=True):
     board, sources = [], []
     discount = 0
     forest_untaps = 0
+    unlevelled = 0
     for turn in range(1, last_turn + 1):
         hand.append(library.pop())
         mana = list(sources)
@@ -194,6 +207,10 @@ def _draw_game(cards, rng, pips, mana_value, last_turn, *, commander_cast=True):
             other_mana.remove((burst_land.colors, burst_land.restricted, True))
             if _pays(other_mana, 4, (frozenset({"G"}),) * 2):
                 return turn
+        if unlevelled and _pays(mana, 2, (frozenset("G"),)):
+            unlevelled -= 1
+            sources.extend([(frozenset("G"), False, False)] * 2)
+            continue
         ramp = min(((index, rock) for index, (_, rock) in enumerate(hand) if rock is not None and _pays(mana, rock.cost, rock.pips)),
                    key=lambda row: (row[1].cost, not row[1].fetch_basic and not row[1].fetch_types, -len(row[1].colors)), default=None)
         if ramp is None:
@@ -202,6 +219,7 @@ def _draw_game(cards, rng, pips, mana_value, last_turn, *, commander_cast=True):
         hand.pop(index)
         discount += rock.discount
         forest_untaps += rock.untap_forest
+        unlevelled += rock.first_level
         sources.extend([(rock.colors, rock.restricted, False)] * rock.taps)
         if rock.fetch_basic or rock.fetch_types:
             target = _fetch(library, sources, basic=rock.fetch_basic, types=rock.fetch_types)
@@ -211,6 +229,17 @@ def _draw_game(cards, rng, pips, mana_value, last_turn, *, commander_cast=True):
                 land = target[1]
                 board.append(land)
                 sources.append((land.colors, land.restricted, True))
+        if rock.land_look:
+            looked = library[-rock.land_look:]
+            library = library[:-rock.land_look]
+            target = max(((index, land) for index, (land, _) in enumerate(looked) if land is not None and not land.fetch),
+                         key=lambda row: _source_weight(row[1], sources), default=None)
+            if target:
+                index, land = target
+                looked.pop(index)
+                board.append(land)
+                sources.append((land.colors, land.restricted, True))
+            library = looked + library
     return last_turn + 1
 
 

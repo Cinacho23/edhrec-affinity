@@ -81,7 +81,7 @@ def land_option(card, colors, creature_type, *, artifact_support=False):
 
 
 def build_mana_base(metadata, prices, colors, creature_type, *, budget, count, price_pressure, required=(),
-                    artifact_support=False, land_utility=None, colorless_utility_slots=0):
+                    artifact_support=False, land_utility=None, colorless_utility_slots=0, game_changer_limit=None):
     """Select a mana base and report general and tribal-only casting sources."""
     basics = [key for key, color in _BASIC_COLORS.items() if color in colors]
     if not all(key in metadata for key in basics):
@@ -100,6 +100,10 @@ def build_mana_base(metadata, prices, colors, creature_type, *, budget, count, p
     if any(key not in options for key in required):
         raise ConstructionSearchError("An included land has no usable mana or verified price")
     lands.update(key for key in required if key not in lands)
+    changer_limit = count if game_changer_limit is None else game_changer_limit
+    changers = sum(bool(metadata[key].get("game_changer")) * quantity for key, quantity in lands.items())
+    if changers > changer_limit:
+        raise ConstructionSearchError("Required lands use more Game Changer slots than available")
     spent = sum(prices[key] * num for key, num in lands.items())
     if spent + (count - sum(lands.values())) * minimum_price > budget:
         raise ConstructionSearchError("The allocation cannot buy enough legal basics")
@@ -110,11 +114,13 @@ def build_mana_base(metadata, prices, colors, creature_type, *, budget, count, p
         ceiling = budget - spent - (count - sum(lands.values()) - 1) * minimum_price
         choices = [key for key, option in options.items()
                    if key not in lands and len(option.types) == 2 and set(pair) <= option.colors
+                   and (changers < changer_limit or not metadata[key].get("game_changer"))
                    and option.quality >= .82 and prices[key] <= min(ceiling, budget // 5)]
         if choices:
             key = max(choices, key=lambda candidate: (options[candidate].quality, -prices[candidate], candidate))
             lands[key] = 1
             spent += prices[key]
+            changers += bool(metadata[key].get("game_changer"))
 
     colors_by_land = {key: frozenset(_land_sources(key, lands, metadata, colors)) if option.fetch else option.colors
                       for key, option in options.items()}
@@ -132,12 +138,16 @@ def build_mana_base(metadata, prices, colors, creature_type, *, budget, count, p
     rewards = weights @ (.76 * general_matrix + .56 * tribal_matrix) + .24 * quality + utility - penalty
     # Jointly choose all slots. The extra variable rewards improving the
     # weakest general color even when a land supplies a stronger color too.
-    constraints = LinearConstraint(
-        [[1] * len(keys) + [0], [*slot_prices, 0], *([*row, -1] for row in general_matrix),
-         [*(int(key in colorless) for key in keys), 0]],
-        [count, 0, *([0] * len(colors)), 0],
-        [count, budget, *([np.inf] * len(colors)), colorless_utility_slots],
-    )
+    changer_row = [int(bool(metadata[key].get("game_changer"))) for key in keys]
+    rows = [[1] * len(keys) + [0], [*slot_prices, 0], *([*row, -1] for row in general_matrix),
+            [*(int(key in colorless) for key in keys), 0]]
+    lower = [count, 0, *([0] * len(colors)), 0]
+    upper = [count, budget, *([np.inf] * len(colors)), colorless_utility_slots]
+    if game_changer_limit is not None:
+        rows.append([*changer_row, 0])
+        lower.append(0)
+        upper.append(changer_limit)
+    constraints = LinearConstraint(rows, lower, upper)
     result = milp(-np.append(rewards, 1.18), integrality=[1] * len(keys) + [0],
                   bounds=Bounds([lands[key] for key in keys] + [0],
                                 [count if key in basics else 1 for key in keys] + [count]),
@@ -146,8 +156,8 @@ def build_mana_base(metadata, prices, colors, creature_type, *, budget, count, p
         raise ConstructionSearchError("No legal mana base fits this allocation")
     amounts = np.rint(result.x[:-1]).astype(int)
     result_lands = Counter({key: int(num) for key, num in zip(keys, amounts, strict=True) if num})
-    if sum(result_lands.values()) != count or np.dot(amounts, slot_prices) > budget:
-        raise ConstructionSearchError("The optimized lands did not satisfy the slot and price constraints")
+    if sum(result_lands.values()) != count or np.dot(amounts, slot_prices) > budget or np.dot(amounts, changer_row) > changer_limit:
+        raise ConstructionSearchError("The optimized lands did not satisfy the slot, price, or bracket constraints")
     return result_lands, dict(zip(sorted(colors), np.round(general_matrix @ amounts, 1).tolist(), strict=True)), dict(
         zip(sorted(colors), np.round(tribal_matrix @ amounts, 1).tolist(), strict=True)
     )

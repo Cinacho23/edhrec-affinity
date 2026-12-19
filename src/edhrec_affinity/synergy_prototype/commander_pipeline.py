@@ -13,15 +13,18 @@ import numpy as np
 from ..build_styles.collection import archived_previews, deck_dataset_sha256
 from ..build_styles.official_checker import OfficialDeckChecker
 from ..build_styles.pipeline import atomic_json
+from ..build_styles.sources import card_key
 from ..synergy_decks.typed_ranker import TypedDeckRanker
 from . import hakbal, lathril, miles, pantlaza, rog_silas, sita, yshtola, yuna
 from .__main__ import report_for_deck, verify_report
+from .bracket_plan import BracketPlan
 from .budgets import load_snapshot, playability_status
 from .catalog import load_catalog
 from .refinement import price_deck
 
 
 _COMMANDERS = {policy.COMMANDER_SLUG: policy for policy in (pantlaza, yshtola, rog_silas, miles, lathril, sita, hakbal, yuna)}
+_BRACKET_POLICIES = (lathril, hakbal, yuna)
 
 
 def _read_checkpoint(path, commander_slug):
@@ -142,6 +145,11 @@ def generate(args, commander):
     profiles = [profile for profile in commander.PROFILES if not args.land_count or profile[0] in args.land_count]
     if not profiles:
         raise ValueError("The requested land counts are outside the commander's construction profiles")
+    bracket_plan = (BracketPlan(args.target_bracket, frozenset(map(card_key, args.exclude_card)))
+                    if args.target_bracket is not None else None)
+    construction = {"profiles": profiles}
+    if bracket_plan is not None:
+        construction["bracket_plan"] = bracket_plan
     snapshot = load_snapshot(args.prices)
     prices = {key: quote["price_cents"] for key, quote in snapshot["cards"].items()}
     args.output_directory.mkdir(parents=True, exist_ok=True)
@@ -159,7 +167,7 @@ def generate(args, commander):
                 raise ValueError("The Oracle catalog does not match the model's stored features")
             reports = {}
             for deck in commander.build_candidates(catalog, ranker.for_commanders(commander.COMMANDER_KEYS),
-                                                   prices, profiles=profiles):
+                                                   prices, **construction):
                 digest = deck["cardlist_sha256"]
                 if digest in reports:
                     continue
@@ -194,7 +202,9 @@ def generate(args, commander):
                 print(label, digest[:12], report["pricing"]["lands_cents"], report["pricing"]["nonlands_cents"],
                       report["deck"]["mana_diagnostics"]["land_count"], rating.get("playability_pct"),
                       rating.get("bracket"), flush=True)
-                if playability_status(rating) == "within":
+                if playability_status(rating) == "within" and (
+                    bracket_plan is None or bracket_plan.allows_observation(rating.get("bracket_restrictions", {}))
+                ):
                     eligible.append(report)
                 if len(checked) >= 5 and eligible:
                     break
@@ -206,7 +216,7 @@ def generate(args, commander):
             elif args.check:
                 missing_verified.append(label)
     if missing_verified:
-        print("No finalist in the playability window for " + ", ".join(missing_verified), flush=True)
+        print("No finalist met the checked construction targets for " + ", ".join(missing_verified), flush=True)
     return int(bool(missing_verified))
 
 
@@ -231,11 +241,17 @@ def main(*, default_commander=None):
     builder.add_argument("--output-directory", type=Path, required=True)
     builder.add_argument("--arm", help="Limit the search to one of the named training arms")
     builder.add_argument("--land-count", type=int, action="append", help="Compare these land counts with the same model")
+    builder.add_argument("--target-bracket", type=int, choices=(2, 3), help="Apply the chosen bracket before filling the deck")
+    builder.add_argument("--exclude-card", action="append", default=[], help="Exclude a reviewed card that conflicts with the game plan")
     builder.add_argument("--check", action="store_true")
     args = parser.parse_args()
     if args.command == "train" and args.epochs < 1:
         parser.error("--epochs must be positive")
     commander = _COMMANDERS[args.commander]
+    if args.command == "generate" and args.target_bracket is not None and commander not in _BRACKET_POLICIES:
+        parser.error("Bracket-guided generation is available for Lathril, Hakbal, and Yuna")
+    if args.command == "generate" and args.exclude_card and args.target_bracket is None:
+        parser.error("Reviewed card exclusions require a target bracket")
     return train(args, commander) if args.command == "train" else generate(args, commander)
 
 

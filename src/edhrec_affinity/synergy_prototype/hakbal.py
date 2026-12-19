@@ -35,7 +35,7 @@ _COUNTER_PAYOFF = re.compile(r"(?:\b(?:creatures?|permanents?) you control (?:th
                              r"\bfor each creature you control with a \+1/\+1 counter|\bwithout a \+1/\+1 counter)")
 _COUNTER_AMPLIFIER = re.compile(r"\bif one or more \+1/\+1 counters would be put on (?:a creature|a permanent|creatures) you control")
 _FLOOD = re.compile(r"\b(?:each land|enchanted land|that land|it|target land) (?:becomes|is) an island\b")
-_TEAM_ACCESS = re.compile(r"\b(?:creatures you control|(?:other )?merfolk(?: creatures)? you control|other merfolk(?: creatures)?) "
+_TEAM_ACCESS = re.compile(r"\b(?<!land )(?:creatures you control|(?:other )?merfolk(?: creatures)? you control|other merfolk(?: creatures)?) "
                           r"(?:with (?:a |one or more )?\+1/\+1 counters? on them )?(?:get \+\d+/[+-]?\d+ and )?"
                           r"(?:can't be blocked|(?:have|gain) (?:flying|trample|islandwalk))\b")
 _TEAM_FINISH = re.compile(r"\b(?:creatures? you control|other creatures? you control|merfolk you control)[^.\n]{0,75}"
@@ -96,6 +96,11 @@ def classify_spell(card, price_cents=0):
         roles.add("Mana acceleration")
         if value <= 3:
             roles.add("Early ramp")
+    faces = card_faces(card)
+    if (card.get("layout") == "transform" and len(faces) == 2
+            and "if that creature has three or more +1/+1 counters on it, transform" in text
+            and "gains flying and gets +X/+X" in faces[1].get("oracle_text", "")):
+        roles.add("Counters payoff")
     for _, cost, mode_value, mode_text in spell_modes(card):
         if not cost:
             continue
@@ -178,11 +183,12 @@ def land_utility(card):
             + .55 * ("channel —" in text))
 
 
-def build_candidates(catalog, rank, prices, *, profiles=PROFILES):
+def build_candidates(catalog, rank, prices, *, profiles=PROFILES, bracket_plan=None):
     return build_solo_candidates(
         catalog, rank, prices, commander=COMMANDER_KEYS, profiles=profiles, policy_for_ramp=_policy,
         priorities=_PRIORITIES, strategy_bonus=_strategy_bonus, tribe="Merfolk", land_utility=land_utility,
-        utility_slots=1, extra_roles=("Repeatable Merfolk tokens", "Extra explore", "Island makers", "Islandwalk anthem", "Counter support"))
+        utility_slots=1, bracket_plan=bracket_plan,
+        extra_roles=("Repeatable Merfolk tokens", "Extra explore", "Island makers", "Islandwalk anthem", "Counter support"))
 
 
 def game_plan(deck):
