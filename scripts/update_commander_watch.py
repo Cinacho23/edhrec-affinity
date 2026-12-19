@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Refresh EDHREC commander statistics without opening decklists."""
+"""Refresh EDHREC stats or publish coverage from durable collector summaries."""
 
 import argparse
 from datetime import datetime, timezone
 import json
+import os
 from pathlib import Path
 import time
 from urllib.error import HTTPError, URLError
@@ -57,11 +58,24 @@ def write_json(path, data):
     staged.replace(path)
 
 
+def collection_snapshot(source, watchlist):
+    if source is None or not source.durable or source.summary.get("collect_only") is not True:
+        return None
+    progress = source.summary.get("watch_preview_progress")
+    if not isinstance(progress, list):
+        raise ValueError("The saved collector summary is missing preview coverage")
+    return {"schema_version": 1, "source_run_id": source.run_id,
+            "commanders": [row for row in progress if row["slug"] in watchlist]}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--watchlist", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
-    parser.add_argument("--from-index", type=Path, help="Prepare collector inputs from the latest saved counts")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--from-index", type=Path, help="Prepare collector inputs from the latest saved counts")
+    mode.add_argument("--collection-source", type=int, help="Use this exact uploaded collector checkpoint")
+    mode.add_argument("--latest-collection", action="store_true", help="Repair coverage from the newest durable summary")
     args = parser.parse_args()
     watchlist = load_watchlist(args.watchlist)
     if args.from_index:
@@ -71,6 +85,21 @@ def main():
         except (URLError, ValueError, TimeoutError):
             snapshot = None
         data = watch_index(rows, watchlist, snapshot)
+    elif args.collection_source is not None or args.latest_collection:
+        from coordinate_build_styles import GitHub
+
+        client = GitHub(os.environ["GITHUB_REPOSITORY"])
+        if args.collection_source is not None:
+            source = client.source(args.collection_source, allow_uploaded=True)
+            data = collection_snapshot(source, watchlist)
+            if data is None:
+                raise ValueError("The requested run has no trusted preview-only checkpoint")
+        else:
+            source = next((item for item in client.snapshots() if item.durable), None)
+            data = collection_snapshot(source, watchlist)
+            if data is None:
+                return
+        print(f"Read collection coverage for {len(data['commanders'])} commanders from run {source.run_id}")
     else:
         data = refresh(watchlist)
         print(f"Checked {sum(row['total_decks'] is not None for row in data['commanders'])} of {len(watchlist)} commanders")

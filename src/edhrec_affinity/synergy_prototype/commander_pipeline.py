@@ -3,13 +3,14 @@
 import argparse
 from contextlib import nullcontext
 import gzip
+from itertools import chain
 import json
 from pathlib import Path
 import pickle
 
 import numpy as np
 
-from ..build_styles.collection import deck_dataset_sha256
+from ..build_styles.collection import archived_previews, deck_dataset_sha256
 from ..build_styles.official_checker import OfficialDeckChecker
 from ..build_styles.pipeline import atomic_json
 from ..synergy_decks.typed_ranker import TypedDeckRanker
@@ -38,9 +39,9 @@ def freeze_target(latest, historical, output, *, commander_slug):
     frames = {}
     records = {}
     for source in (current, *(_read_checkpoint(path, commander_slug) for path in historical)):
-        for row in source["frame"]:
+        active = ((row, source["results"].get(row["urlhash"])) for row in source["frame"])
+        for row, result in chain(active, archived_previews(source)):
             key = row["urlhash"]
-            result = source["results"].get(key)
             if not result:
                 continue
             if key not in records or not records[key].get("deck") and result.get("deck"):
@@ -49,13 +50,15 @@ def freeze_target(latest, historical, output, *, commander_slug):
     if not records:
         raise ValueError(f"No observed deck previews were available for {commander_slug}")
     snapshot = {**current, "frame": list(frames.values()), "results": records}
+    snapshot.pop("history", None)
     with gzip.open(output, "wt", encoding="utf-8", compresslevel=1) as handle:
         json.dump(snapshot, handle, ensure_ascii=False, separators=(",", ":"))
     return {
         "public_index_decks": len(current_ids),
         "current_previews_attempted": len(current["results"]),
         "current_previews_loaded": sum(bool(row.get("deck")) for row in current["results"].values()),
-        "historical_previews_added": sum(bool(row.get("deck")) for key, row in records.items() if key not in current["results"]),
+        "historical_previews_added": sum(bool(row.get("deck")) for key, row in records.items()
+                                         if not current["results"].get(key, {}).get("deck")),
         "complete_current_index": current_ids <= current["results"].keys(),
         "frozen_preview_count": len(records),
         "target_dataset_sha256": deck_dataset_sha256([row["deck"] for row in records.values() if row.get("deck")]),

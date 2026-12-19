@@ -27,7 +27,7 @@ from edhrec_affinity.build_styles.capacity import plan_capacity
 from edhrec_affinity.build_styles.eligibility import commander_is_eligible, commander_popularity_key, valid_deck_count
 from edhrec_affinity.build_styles.sources import EDHREC_MAX_REQUESTS_PER_SECOND, edhrec_request_rate, edhrec_worker_rate
 from edhrec_affinity.build_styles.rate_events import confirmed_rate_stop
-from edhrec_affinity.build_styles.watchlist import load_watchlist, watch_index
+from edhrec_affinity.build_styles.watchlist import load_watchlist, watch_index, watch_preview_progress
 
 SCHEMA_VERSION = 1
 SEED_REQUEST_RATE = EDHREC_MAX_REQUESTS_PER_SECOND
@@ -37,6 +37,7 @@ MIN_DISK_RESERVE_BYTES = 2 * 1024 ** 3
 MARKER = "_collection/distributed-worker.json"
 STATE = "_collection/state.json"
 MACHINE = "_collection/distributed-machine.json"
+GALLERY_FILES = ("decks.json", "decks.json.meta.json", "decks.html", "decks.html.meta.json")
 
 
 def now():
@@ -166,15 +167,17 @@ def allowed_path(name, owned, *, shared_inputs=False):
             and "previews" not in parts[3:] and not any(part.endswith(".tmp") for part in parts))
 
 
-def owned_files(root, owned):
+def owned_files(root, owned, *, collect_only=False):
     found = {}
     for slug in sorted(owned):
-        candidates = [root / f"{slug}.json", root / "_collection/previews" / f"{slug}.json.gz",
-                      root / "_collection/evidence" / f"{slug}.json.gz"]
+        candidates = [root / "_collection/previews" / f"{slug}.json.gz"]
         source = root / "_collection/sources" / slug
         if source.is_symlink():
             raise ValueError("Symlink source directories are not supported")
-        if source.exists():
+        if collect_only:
+            candidates.extend(source / name for name in GALLERY_FILES)
+        else:
+            candidates.extend((root / f"{slug}.json", root / "_collection/evidence" / f"{slug}.json.gz"))
             candidates.extend(source.rglob("*"))
         for path in candidates:
             name = path.relative_to(root).as_posix()
@@ -317,7 +320,8 @@ def marker(manifest, worker):
             "commanders": worker["commanders"]}
 
 
-def plan(base, index, output_dir, runners, generation, *, pilot=False, requests_per_second=None, watchlist=None):
+def plan(base, index, output_dir, runners, generation, *, pilot=False, requests_per_second=None, watchlist=None,
+         collect_only=False):
     base, output_dir = Path(base), Path(output_dir)
     if type(runners) is not int or not 2 <= runners <= 16 or pilot and runners != 2:
         raise ValueError("Use 2 to 16 runners; a pilot requires exactly two")
@@ -365,7 +369,7 @@ def plan(base, index, output_dir, runners, generation, *, pilot=False, requests_
     if not pilot:
         with tempfile.TemporaryDirectory(prefix="distributed-queue-") as scratch:
             planned = production_queue_plan({**state, "commanders": records}, list(rows.values()), published,
-                                            Path(scratch), watched_slugs=watchlist)
+                                            Path(scratch), watched_slugs=watchlist, collect_only=collect_only)
             due = set(planned["selected"])
     assignments = {str(i): [] for i in range(runners)}
     claimed = set()
@@ -409,6 +413,8 @@ def plan(base, index, output_dir, runners, generation, *, pilot=False, requests_
         manifest["request_rate"] = configured_rate
     if watchlist is not None:
         manifest["watchlist"] = list(watchlist)
+    if collect_only:
+        manifest["collect_only"] = True
     output_dir.mkdir(parents=True, exist_ok=True)
     seed = source_rate(state.get("source_rate", {}))
     global_cooldown = timestamp(state.get("blocked_until")) if not previous else None
@@ -449,8 +455,9 @@ def plan(base, index, output_dir, runners, generation, *, pilot=False, requests_
         item = {"id": worker, "archive": f"shard-{worker}.tar.gz", "commanders": slugs,
             "estimated_remaining_requests": loads[worker], "source_rate": worker_state["source_rate"]}
         manifest["workers"].append(item)
-        files = owned_files(base, set(slugs))
-        for proof in (base / "_collection/external-validations").glob("*.json"):
+        files = owned_files(base, set(slugs), collect_only=collect_only)
+        proofs = () if collect_only else (base / "_collection/external-validations").glob("*.json")
+        for proof in proofs:
             name = proof.relative_to(base).as_posix()
             if proof.is_symlink():
                 raise ValueError("Symlink observation inputs are not supported")
@@ -478,6 +485,7 @@ def validate_tree(root, manifest, worker):
 def checkpoint(manifest_path, worker_id, workroot, output_dir, *, exit_code=0):
     manifest_path, workroot, output_dir = Path(manifest_path), Path(workroot), Path(output_dir)
     manifest = load_manifest(manifest_path)
+    collect_only = manifest.get("collect_only") is True
     worker = worker_record(manifest, worker_id)
     output_dir.mkdir(parents=True, exist_ok=True)
     pipeline_path = workroot.parent / "build_style_batch.json"
@@ -495,7 +503,7 @@ def checkpoint(manifest_path, worker_id, workroot, output_dir, *, exit_code=0):
     try:
         try:
             state = validate_tree(workroot, manifest, worker)
-            files = owned_files(workroot, set(worker["commanders"]))
+            files = owned_files(workroot, set(worker["commanders"]), collect_only=collect_only)
         except (OSError, ValueError, TypeError) as error:
             temporary = tempfile.TemporaryDirectory(prefix="distributed-checkpoint-")
             fallback_root = Path(temporary.name)
@@ -504,7 +512,7 @@ def checkpoint(manifest_path, worker_id, workroot, output_dir, *, exit_code=0):
                 raise ValueError("Original shard fallback hash mismatch")
             extract_archive(archive, fallback_root, owned=set(worker["commanders"]), shared_inputs=True)
             state = validate_tree(fallback_root, manifest, worker)
-            files = owned_files(fallback_root, set(worker["commanders"]))
+            files = owned_files(fallback_root, set(worker["commanders"]), collect_only=collect_only)
             fallback, reason = True, f"{type(error).__name__}: {error}"[:500]
         archive = output_dir / f"shard-{worker['id']}-result.tar.gz"
         extra = {STATE: state, MARKER: marker(manifest, worker)}
@@ -575,7 +583,7 @@ def expected_worker_pause(summary, checked_at):
             and (stop.get("retry_at") is None or retry is not None and observed <= retry <= until))
 
 
-def production_queue_plan(state, rows, published, scratch, *, watched_slugs=None):
+def production_queue_plan(state, rows, published, scratch, *, watched_slugs=None, collect_only=False):
     """Reuse the production dry-run queue for freshness and policy decisions.
 
     Only existence receipts are needed: the pipeline returns before loading
@@ -591,16 +599,18 @@ def production_queue_plan(state, rows, published, scratch, *, watched_slugs=None
         "--workers", "2", "--index-max-age-hours", "24",
         "--main-tag-decks", "15", "--min-tag-decks", "5", "--main-tag-fraction", "0.03",
         "--min-tag-fraction", "0.01", "--max-components", "all"])
+    args.collect_only = collect_only
     atomic_json(scratch / STATE, state)
     for slug in published:
         (scratch / f"{slug}.json").touch()
     return run_pipeline(args, rows, now=now, watched_slugs=watched_slugs)
 
 
-def merge(base, manifest_path, results, inputs, output_summary, *, generation=None):
+def merge(base, manifest_path, results, inputs, output_summary, *, generation=None, collect_only=False):
     started_at = time.monotonic()
     base, manifest_path, results, inputs = map(Path, (base, manifest_path, results, inputs))
     manifest = load_manifest(manifest_path)
+    collect_only = collect_only or manifest.get("collect_only") is True
     if generation is not None and str(generation) != manifest["generation"]:
         raise ValueError("Merge generation does not match the manifest")
     state_path = base / STATE
@@ -676,6 +686,9 @@ def merge(base, manifest_path, results, inputs, output_summary, *, generation=No
             for name in names:
                 if name in {STATE, MARKER, MACHINE} or name.startswith("_collection/external-validations/"):
                     continue
+                if collect_only and not (name.startswith("_collection/previews/")
+                        or name.startswith("_collection/sources/") and PurePosixPath(name).name in GALLERY_FILES):
+                    continue
                 if not actual:
                     # The original input is identical to the pinned canonical
                     # snapshot. Missing workers cannot alter or roll it back.
@@ -738,7 +751,7 @@ def merge(base, manifest_path, results, inputs, output_summary, *, generation=No
         published = {r["commander_slug"] for r in rows if (base / f"{r['commander_slug']}.json").exists()}
         published.update(name[:-5] for _, name, _ in pending_copies if "/" not in name and name.endswith(".json"))
         due = production_queue_plan(merged, rows, published, Path(temporary) / "due-plan",
-                                    watched_slugs=manifest.get("watchlist"))
+                                    watched_slugs=manifest.get("watchlist"), collect_only=collect_only)
         selected = set(due["selected"])
         planning_rows = [r for r in rows if not (merged["commanders"].get(r["commander_slug"], {}).get("status") == "ineligible"
                                                 and r["commander_slug"] not in selected)]
@@ -806,7 +819,7 @@ def merge(base, manifest_path, results, inputs, output_summary, *, generation=No
             "automatic_continuation_allowed": not manifest["pilot"] and not fallback and not unsafe_failures and not resource_limits,
             "continuation_needed": bool((started or changed) and (pending or deck_rebuild["pending"] and deck_rebuild["regenerated"])
                 and not systemic and not fallback and not unsafe_failures and not resource_limits and not manifest["pilot"]),
-            "publish_needed": bool(changed or started), "no_progress": not (started or changed),
+            "publish_needed": not collect_only and bool(changed or started), "no_progress": not (started or changed),
             "completed": sorted(completed), "changed_reports": sorted(changed), "remaining_in_batch": pending,
             "resource_limit": resource_limits or None,
             "blocked": systemic, "blocked_until": merged.get("blocked_until") if systemic else None,
@@ -820,6 +833,9 @@ def merge(base, manifest_path, results, inputs, output_summary, *, generation=No
             "deck_rebuild": deck_rebuild,
             "min_total_decks": manifest.get("min_total_decks", 200), "no_fixed_completion_deadline": True,
             "model_policy": due["model_policy"], "tag_label_policy": due["tag_label_policy"]}
+        if collect_only:
+            summary.update(collect_only=True, watch_preview_progress=watch_preview_progress(
+                merged, (row["commander_slug"] for row in rows)))
         sizes, growth, delta = archive_sizes, 0, 0
         for archive_path, name, target in pending_copies:
             old = target.stat().st_size if target.exists() else 0
@@ -879,6 +895,7 @@ def main():
     p.add_argument("--pilot", action="store_true")
     p.add_argument("--requests-per-second", type=float)
     p.add_argument("--watchlist", type=Path)
+    p.add_argument("--collect-only", action="store_true")
     p = sub.add_parser("extract")
     p.add_argument("--archive", type=Path, required=True)
     p.add_argument("--destination", type=Path, required=True)
@@ -897,11 +914,12 @@ def main():
     p.add_argument("--inputs", type=Path, required=True)
     p.add_argument("--output-summary", type=Path, required=True)
     p.add_argument("--generation")
+    p.add_argument("--collect-only", action="store_true")
     args = parser.parse_args()
     if args.command == "plan":
         result = plan(args.build_styles_dir, args.commander_index, args.output_dir, args.runners, args.generation,
                       pilot=args.pilot, requests_per_second=args.requests_per_second,
-                      watchlist=load_watchlist(args.watchlist) if args.watchlist else None)
+                      watchlist=load_watchlist(args.watchlist) if args.watchlist else None, collect_only=args.collect_only)
     elif args.command == "extract":
         owned = None
         if bool(args.manifest) != (args.worker is not None):
@@ -919,7 +937,8 @@ def main():
     elif args.command == "checkpoint":
         result = checkpoint(args.manifest, args.worker, args.build_styles_dir, args.output_dir, exit_code=args.exit_code)
     else:
-        result = merge(args.base, args.manifest, args.results, args.inputs, args.output_summary, generation=args.generation)
+        result = merge(args.base, args.manifest, args.results, args.inputs, args.output_summary,
+                       generation=args.generation, collect_only=args.collect_only)
     if args.command == "plan":
         result = {"manifest": str(args.output_dir / "manifest.json"), "generation": result["generation"],
             "runners": result["runners"], "pilot": result["pilot"],

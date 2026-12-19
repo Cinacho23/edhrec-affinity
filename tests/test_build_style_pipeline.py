@@ -104,6 +104,34 @@ def test_watched_pipeline_calls_source_only_for_the_tracked_commander(tmp_path):
     assert result["selected"] == result["completed"] == calls == ["watched"]
 
 
+def test_preview_only_does_not_start_analyzer_or_update_saved_report(tmp_path):
+    args = options(tmp_path, collect_only=True)
+    report = args.output_dir / "watched.json"
+    atomic_json(report, {"historical": True})
+    inventory = [{"commander_slug": "watched", "total_decks": 5}]
+
+    def no_analysis():
+        pytest.fail("Preview-only collection created a model executor")
+
+    def collect(settings, **source_options):
+        assert settings.sample_decks is None
+        assert set(source_options) == {"limiter", "preview_transport"}
+        return evidence("watched")
+
+    result = run_pipeline(args, inventory, collector=collect, analysis_executor_factory=no_analysis,
+                          now=lambda: NOW, watched_slugs={"watched"})
+    assert result["collect_only"] and not result["publish_needed"]
+    assert result["completed"] == [] and result["remaining_in_batch"] == 0
+    assert result["watch_preview_progress"][0]["completed_at"] == NOW.isoformat()
+    assert json.loads(report.read_text()) == {"historical": True}
+
+    args.refresh = True
+    later = NOW + timedelta(days=1)
+    result = run_pipeline(args, inventory, collector=collect, analysis_executor_factory=no_analysis,
+                          now=lambda: later, watched_slugs={"watched"})
+    assert result["watch_preview_progress"][0]["completed_at"] == NOW.isoformat()
+
+
 def test_complete_collection_is_saved_analyzed_and_published_separately(tmp_path):
     args = options(tmp_path)
     collected, analyzed = [], []

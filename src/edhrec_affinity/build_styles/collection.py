@@ -41,6 +41,13 @@ def _record_source_at(record: dict):
                                            if item.get("fetched_at")), None)
 
 
+def archived_previews(checkpoint):
+    """Yield the last usable list for removed or currently unavailable IDs."""
+    for identifier, entry in checkpoint.get("history", {}).items():
+        if not checkpoint["results"].get(identifier, {}).get("deck"):
+            yield entry["row"], entry["record"]
+
+
 def deck_dataset_sha256(decks: list[dict]) -> str:
     """Hash actual analysis inputs, independent of observation dates or prices."""
     digest = hashlib.sha256()
@@ -61,7 +68,8 @@ def collect_previews(cache, slug: str, *, limit: int | None, seed: int, progress
                      index_max_age_seconds: float | None = None,
                      preview_max_age_seconds: float | None = None,
                      freshness_target_hours: float = 96, now: datetime | None = None,
-                     preview_workers: int = 1, trust_index_versions: bool = False) -> tuple[list[dict], dict]:
+                     preview_workers: int = 1, trust_index_versions: bool = False,
+                     retain_history: bool = False, force_index_refresh: bool = False) -> tuple[list[dict], dict]:
     """Keep parsed lists across jobs and optionally reconcile a changing source.
 
     Counts describe cumulative attempts against this snapshot. Time slicing never
@@ -94,11 +102,13 @@ def collect_previews(cache, slug: str, *, limit: int | None, seed: int, progress
         for identifier, record in state["results"].items():
             if identifier in previous_rows:
                 record.setdefault("row_fingerprint", _row_fingerprint(previous_rows[identifier]))
-    should_read_index = state is None or (index_max_age_seconds is not None and source_is_stale(
+    should_read_index = force_index_refresh or state is None or (index_max_age_seconds is not None and source_is_stale(
         state.get("index_source_at"), index_max_age_seconds, now))
     if should_read_index:
         try:
             kwargs = {} if index_max_age_seconds is None else {"max_age_seconds": index_max_age_seconds}
+            if force_index_refresh:
+                kwargs["force_refresh"] = True
             table = (cache.get_deck_index(slug, **kwargs) if hasattr(cache, "get_deck_index") else
                      cache.get("decks.json", f"https://json.edhrec.com/pages/decks/{slug}.json", **kwargs))["table"]
             rows = {checked_identifier(row["urlhash"], deck=True): row for row in table}
@@ -115,6 +125,11 @@ def collect_previews(cache, slug: str, *, limit: int | None, seed: int, progress
                     changed=sum(_row_fingerprint(rows[key]) != _row_fingerprint(previous[key])
                                 for key in set(rows) & set(previous)),
                 )
+                if retain_history:
+                    history = state.setdefault("history", {})
+                    for key, record in state["results"].items():
+                        if key in previous and key not in rows and "deck" in record:
+                            history[key] = {"row": previous[key], "record": record}
                 state["frame"] = [rows[row["urlhash"]] for row in state["frame"] if row["urlhash"] in rows]
                 state["frame"].extend(rows[key] for key in added)
                 state["results"] = {key: record for key, record in state["results"].items() if key in rows}
@@ -135,6 +150,7 @@ def collect_previews(cache, slug: str, *, limit: int | None, seed: int, progress
         temporary.replace(progress_path)
 
     target = state["frame"] if limit is None else state["frame"][:limit]
+    target_rows = {row["urlhash"]: row for row in target} if retain_history else {}
     visited, newly_attempted, revalidated = 0, 0, 0
     # Rewriting a large compressed snapshot every 50 requests would eventually
     # spend more time serializing historical lists than downloading new ones.
@@ -208,6 +224,12 @@ def collect_previews(cache, slug: str, *, limit: int | None, seed: int, progress
         if error is not None:
             failures.append({"deck": identifier, "error": error})
         if record is not None:
+            if retain_history:
+                previous = state["results"].get(identifier, {})
+                if "deck" in record:
+                    state.get("history", {}).pop(identifier, None)
+                elif "deck" in previous:
+                    state.setdefault("history", {})[identifier] = {"row": target_rows[identifier], "record": previous}
             revalidated += identifier in state["results"] and "deck" in record
             state["results"][identifier] = record
             newly_attempted += 1

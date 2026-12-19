@@ -26,7 +26,7 @@ export default function Layout() {
             </NavLink>
             <NavLink to="/commanders">Commanders</NavLink>
             <NavLink to="/commander-watch">Commander Watch</NavLink>
-            <NavLink to="/build-discovery">Build Discovery</NavLink>
+            <NavLink to="/build-discovery">Build Archive</NavLink>
             <NavLink to="/synergy-deck">Synergy Deck</NavLink>
             <NavLink to="/leaderboard">Leaderboard</NavLink>
             <NavLink to="/tags">Tag Explorer</NavLink>

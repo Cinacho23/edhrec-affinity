@@ -380,21 +380,19 @@ function BuildReport({ report }) {
   const freshness = getBuildSourceFreshness(report.collection);
   const progress = getBuildCollectionProgress(report.collection);
   return <section className="commander-build-styles panel" aria-labelledby="build-discovery-heading">
-    <div className="build-heading"><div><p className="eyebrow">Build discovery <span className="build-pilot">Exploratory</span></p><h2 id="build-discovery-heading">How this commander gets built</h2></div>{report.generated_at ? <span className="muted">Analysis built {new Date(report.generated_at).toLocaleDateString("en-US", { timeZone: "America/Toronto" })}</span> : null}</div>
-    <p className="build-intro">Themes can overlap or describe different builds. Explore related tag profiles and the recurring card packages found in individual decks.</p>
+    <div className="build-heading"><div><p className="eyebrow">Build Discovery Archive</p><h2 id="build-discovery-heading">How this commander was built</h2></div>{report.generated_at ? <span className="muted">Analysis built {new Date(report.generated_at).toLocaleDateString("en-US", { timeZone: "America/Toronto" })}</span> : null}</div>
+    <p className="build-intro">Explore tag profiles and recurring packages from the archived sample. <Link to="/commander-watch">See current preview collection</Link>.</p>
     <p className="build-coverage">Coverage: {formatNumber(report.profiles.profiles.length)} tag profiles and {formatNumber(analyzed)} unique sampled decks from {formatNumber(report.total_edhrec_decks)} decks listed by EDHREC. This sample is not every deck and does not establish how common a style is.</p>
     <div className="build-source-status">
       <strong>{progress.targetMet ? "Full index verified recently" : progress.label}</strong>
-      {progress.deckDataStale ? <p className="build-source-status__age--stale"><strong>Deck data is stale.</strong> Source checks are at least 60 days old. The saved decklists stay available while the collector refreshes eligible commanders.</p> : null}
-      {!progress.analysisCurrent ? <p>Analysis awaiting the current deck collection. The packages shown still describe the previously analyzed decklists.</p> : null}
-      {progress.known ? <p>{formatNumber(progress.attempted)} of {formatNumber(progress.frame)} available deck previews attempted. {progress.complete ? "Unavailable or unusable lists can still be excluded from analysis." : "Collection resumes across runs. A completed analysis of the collected decks does not mean the full index has been checked."}</p> : <p>The available index size and collection progress were not recorded for this report.</p>}
+      {progress.deckDataStale ? <p className="build-source-status__age--stale">Source checks for this report are at least 60 days old.</p> : null}
+      {progress.known ? <p>{formatNumber(progress.attempted)} of {formatNumber(progress.frame)} available deck previews were attempted for this report.</p> : null}
       {progress.unavailable > 0 ? <p>{formatNumber(progress.unavailable)} previews were unavailable or could not be read. Full deck coverage remains incomplete.</p> : null}
       <p className="build-note">{freshness.label}.{freshness.versionsVerified
         ? (freshness.oldestVerifiedAt ? ` Oldest version verification: ${checkedDate(freshness.oldestVerifiedAt)}.` : " Version-verification dates are unavailable.")
         : (freshness.oldestSourceAt ? ` Oldest successful preview check: ${checkedDate(freshness.oldestSourceAt)}.` : " This report has no verified source-check dates.")}</p>
       {freshness.versionsVerified ? <p className="build-note">{freshness.oldestSourceAt ? `Oldest actual decklist download: ${checkedDate(freshness.oldestSourceAt)}.` : "Original decklist-download dates are unavailable."} Current index checks verify unchanged deck IDs; new or changed versions require downloading the decklist.</p> : null}
       <p className="build-note">{progress.indexSourceAt ? `Deck index checked ${checkedDate(progress.indexSourceAt)}.` : "The deck index’s source-check date is unknown."}</p>
-      <p className="build-note">Collection follows the request rate learned from EDHREC. Build discovery shows the catalog’s completion estimate. Check dates record when EDHREC was read; they do not establish when a deck owner last changed a deck. Rebuilding this analysis does not reset source age.</p>
     </div>
     <div className="build-view-switch" role="group" aria-label="Build discovery views"><button type="button" aria-pressed={view === "decks"} onClick={() => setView("decks")}>Individual deck packages</button><button type="button" aria-pressed={view === "profiles"} onClick={() => setView("profiles")}>Tag profile similarities</button></div>
     {view === "decks" ? <DeckPackages analysis={report.deck_analysis} /> : <TagProfiles profiles={report.profiles} />}
@@ -416,7 +414,7 @@ export default function CommanderBuildStyles({ commanderSlug }) {
 
   if (state.loading) return <p className="muted" role="status">Loading build discovery…</p>;
   if (state.error) return <section className="commander-build-styles panel"><h2>Build discovery</h2><p className="muted">The build discovery report could not load. The commander’s tag table is still available.</p><details><summary>Report details</summary><p>{state.error}</p></details></section>;
-  if (!state.report) return <section className="commander-build-styles panel"><h2>Build discovery</h2><p className="muted">Build Discovery publishes a report when the deck index has been checked and analysis is complete.</p><Link to={`/build-discovery?${new URLSearchParams({ query: commanderSlug })}`}>Check collection progress</Link></section>;
+  if (!state.report) return null;
   if (!hasBuildStylePopulation(state.report)) return <section className="commander-build-styles panel"><h2>Build discovery</h2><p className="muted">Build discovery requires at least 200 total EDHREC decks for this commander. This report does not have an eligible deck population.</p></section>;
   return <BuildReport report={state.report} />;
 }

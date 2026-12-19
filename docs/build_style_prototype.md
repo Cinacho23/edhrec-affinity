@@ -1,6 +1,16 @@
 # Commander build discovery
 
-Build discovery is integrated into commander detail pages. It compares tag-specific card profiles and learns overlapping card packages from individual decklists. It is separate from specialization z-scores and does not require deck tags.
+## Production decklist collection
+
+[Commander Watch](https://cinacho23.github.io/edhrec-affinity/#/commander-watch) follows the [code-managed watchlist](../frontend/src/config/commander-watchlist.json). The production collector uses `--collect-only` to fetch each tracked gallery and store its parsed deck previews under `_collection/previews/` in the canonical checkpoint. Existing lists remain in the training corpus if their IDs leave the gallery or become unavailable to refresh.
+
+The EDHREC rank and deck count refresh at midnight Toronto time. Collection coverage comes from the compact summary of the latest uploaded checkpoint. A check and date require a saved, current preview for every ID in the indexed gallery. Previews that were unavailable remain visible as incomplete coverage. The date records when coverage was completed and stays fixed across unchanged rechecks. Commander Watch marks coverage stale after 60 days without verification.
+
+Build Discovery is an archive of the earlier package reports. The remaining sections document those reports and the original package pipeline. New reviewed decks follow the [Synergy Deck workflow](synergy_deck_workflow.md).
+
+## Archived package methodology
+
+Build Discovery compares tag-specific card profiles and learns overlapping card packages from individual decklists. It is separate from specialization z-scores and can use decks without source tags.
 
 ## Website behavior
 

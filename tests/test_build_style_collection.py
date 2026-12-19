@@ -10,7 +10,7 @@ from scipy import sparse
 
 from edhrec_affinity.build_styles.__main__ import parser
 from edhrec_affinity.build_styles.analysis import _reconstruction_ratio, analyze_decks
-from edhrec_affinity.build_styles.collection import collect_previews
+from edhrec_affinity.build_styles.collection import archived_previews, collect_previews
 from edhrec_affinity.build_styles.sources import BudgetExpired, SourceBlocked, SourceFormatError
 
 
@@ -40,6 +40,27 @@ def test_default_collects_more_than_old_60_and_200_limits(tmp_path):
     decks, status = collect_previews(cache, "ghave", limit=None, seed=42, progress_path=tmp_path / "state.gz")
     assert len(decks) == status["previews_attempted"] == status["frame_decks"] == 205
     assert status["target_mode"] == "all" and status["complete"]
+
+
+def test_preview_history_survives_removed_ids_and_unavailable_updates(tmp_path):
+    path = tmp_path / "state.gz"
+    cache = PreviewCache(2)
+    collect_previews(cache, "ghave", limit=None, seed=42, progress_path=path, retain_history=True)
+    cache.frame = [{"urlhash": "deck-0", "bracket": 4}]
+    request = httpx.Request("GET", "https://edhrec.com/deckpreview/deck-0")
+    cache.failure = httpx.HTTPStatusError("gone", request=request, response=httpx.Response(404, request=request))
+    decks, status = collect_previews(cache, "ghave", limit=None, seed=42, progress_path=path,
+                                    retain_history=True, force_index_refresh=True, preview_max_age_seconds=3600)
+    assert not decks and status["frame_decks"] == status["unavailable_previews"] == 1
+    state = json.loads(gzip.decompress(path.read_bytes()))
+    assert {row["urlhash"] for row, _ in archived_previews(state)} == {"deck-0", "deck-1"}
+    from edhrec_affinity.synergy_prototype.commander_pipeline import freeze_target
+
+    frozen = tmp_path / "training.json.gz"
+    snapshot = freeze_target(path, [], frozen, commander_slug="ghave")
+    assert snapshot["public_index_decks"] == 1 and snapshot["current_previews_loaded"] == 0
+    assert snapshot["historical_previews_added"] == 2
+    assert all("deck" in record for record in json.loads(gzip.decompress(frozen.read_bytes()))["results"].values())
 
 
 def test_time_slice_resumes_frozen_frame_and_lists_without_refetch(tmp_path):

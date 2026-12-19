@@ -1,5 +1,6 @@
 """The code-managed scope for collection and the public commander watch."""
 
+from datetime import datetime
 import json
 from pathlib import Path
 import re
@@ -40,3 +41,38 @@ def watch_index(rows, watchlist, snapshot=None):
         result.append({**prior, "commander_slug": slug, "commander_name": name,
                        "total_decks": prior.get("total_decks") if count is None else count})
     return result
+
+
+def full_preview_coverage(record):
+    frame = valid_deck_count(record.get("frame_decks"))
+    saved = valid_deck_count(record.get("previews_loaded"))
+    verified = valid_deck_count(record.get("current_previews", saved))
+    return (record.get("coverage_complete") is True and frame is not None and frame > 0
+            and frame == saved == verified and valid_deck_count(record.get("unavailable_previews")) == 0)
+
+
+def observed_time(value):
+    try:
+        timestamp = datetime.fromisoformat(value)
+    except (TypeError, ValueError):
+        return None
+    return value if timestamp.utcoffset() is not None else None
+
+
+def watch_preview_progress(state, slugs):
+    rows = []
+    for slug in slugs:
+        record = state["commanders"].get(slug, {})
+        frame = valid_deck_count(record.get("frame_decks"))
+        saved = valid_deck_count(record.get("previews_loaded"))
+        if frame is None or saved is None or saved > frame:
+            continue
+        verified = observed_time(record.get("verified_at"))
+        completed = None
+        if verified and full_preview_coverage(record):
+            completed = (observed_time(record.get("previews_completed_at"))
+                         or observed_time(record.get("last_collection_at")))
+        rows.append({"slug": slug, "indexed_previews": frame, "saved_previews": saved,
+                     "unavailable_previews": valid_deck_count(record.get("unavailable_previews")),
+                     "verified_at": verified, "completed_at": completed})
+    return rows

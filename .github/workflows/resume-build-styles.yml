@@ -23,6 +23,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  BUILD_STYLE_COLLECT_ONLY: 'true'
   BUILD_STYLE_DISTRIBUTED_RUNNERS: ${{ vars.BUILD_STYLE_DISTRIBUTED_RUNNERS || '0' }}
 
 jobs:

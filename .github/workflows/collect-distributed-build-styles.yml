@@ -1,4 +1,4 @@
-name: Collect commander builds on distributed runners
+name: Collect commander decks on distributed runners
 run-name: "${{ inputs.recovery_weekly_run_id && format('Restore paused collector #{0}', inputs.expired_checkpoint_run_id) || inputs.expired_checkpoint_run_id && format('Recover expired collector #{0}', inputs.expired_checkpoint_run_id) || format('Distributed collector ({0} runners{1})', inputs.runners || vars.BUILD_STYLE_DISTRIBUTED_RUNNERS || 2, inputs.pilot && ', pilot' || '') }}"
 
 on:
@@ -48,6 +48,7 @@ concurrency:
 
 env:
   STYLES_DIR: data/build-style-artifact/build-styles
+  BUILD_STYLE_COLLECT_ONLY: 'true'
   BUILD_STYLE_DISTRIBUTED_RUNNERS: ${{ vars.BUILD_STYLE_DISTRIBUTED_RUNNERS || '0' }}
   REQUESTS_PER_SECOND: ${{ vars.BUILD_STYLE_BROWSER_REQUESTS_PER_SECOND || '0.8' }}
 
@@ -66,7 +67,6 @@ jobs:
       runners: ${{ steps.plan.outputs.runners }}
       collect_seconds: ${{ steps.plan.outputs.collect_seconds }}
       request_rate: ${{ steps.plan.outputs.request_rate }}
-      metadata_delay_seconds: ${{ steps.plan.outputs.metadata_delay_seconds }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
@@ -84,25 +84,15 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - name: Install analysis dependencies
+      - name: Install collection dependencies
         if: steps.ready.outputs.run == 'true'
-        run: python -m pip install -e ".[prototype]"
+        run: python -m pip install -e .
       - name: Restore canonical samples once
         if: steps.ready.outputs.run == 'true'
         uses: ./.github/actions/restore-build-styles
         with:
           destination: ${{ env.STYLES_DIR }}
           run-id: ${{ steps.ready.outputs.restore_run_id }}
-      - name: Restore shared card rules cache
-        if: steps.ready.outputs.run == 'true'
-        uses: actions/cache/restore@v4
-        with:
-          path: data/raw/build-style-card-metadata.json
-          key: distributed-build-style-cards-${{ github.run_id }}
-          restore-keys: build-style-cards-
-      - name: Retain checked examples
-        if: steps.ready.outputs.run == 'true'
-        run: python scripts/seed_build_style_validations.py --source data/build-styles/validations --destination "${STYLES_DIR}/_collection/external-validations"
       - name: Get the current index and partition commander ownership
         id: plan
         if: steps.ready.outputs.run == 'true'
@@ -140,9 +130,6 @@ jobs:
               raise SystemExit("Use 600–18000 seconds, or at most 1800 for a bounded pilot")
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
               output.write(f"runners={runners}\ncollect_seconds={seconds}\n")
-              # Share a conservative five metadata requests/second budget
-              # across all source VMs and the separate power-check VM.
-              output.write(f"metadata_delay_seconds={(runners + 1) / 5}\n")
           Path("data/distributed-plan/shared/config.json").write_text(json.dumps({"runners": runners, "collect_seconds": seconds, "pilot": pilot}))
           weekly = Path("data/distributed-plan/shared/site_manifest.json")
           if weekly.exists():
@@ -157,7 +144,7 @@ jobs:
           args=(plan --build-styles-dir "${STYLES_DIR}"
                 --commander-index data/distributed-plan/shared/commander_index.json
                 --watchlist frontend/src/config/commander-watchlist.json
-                --output-dir data/distributed-plan --generation "${GITHUB_RUN_ID}"
+                --collect-only --output-dir data/distributed-plan --generation "${GITHUB_RUN_ID}"
                 --requests-per-second "${REQUESTS_PER_SECOND}")
           runners="$(python -c 'import json; print(json.load(open("data/distributed-plan/shared/config.json"))["runners"])')"
           args+=(--runners "${runners}")
@@ -175,9 +162,6 @@ jobs:
               output.write(f"request_rate={manifest['request_rate']}\n")
           PY
           cp data/distributed-plan/manifest.json data/distributed-plan/shared/manifest.json
-          if [[ -f data/raw/build-style-card-metadata.json ]]; then
-            cp data/raw/build-style-card-metadata.json data/distributed-plan/shared/card-metadata.json
-          fi
           python - <<'PY'
           import json, os
           from pathlib import Path
@@ -195,7 +179,7 @@ jobs:
           if-no-files-found: error
           compression-level: 1
           retention-days: 1
-      - name: Upload shared manifest and card metadata
+      - name: Upload shared commander manifest
         if: steps.ready.outputs.run == 'true'
         uses: actions/upload-artifact@v4
         with:
@@ -369,7 +353,6 @@ jobs:
       SHARD_ID: ${{ matrix.id }}
       COLLECT_SECONDS: ${{ needs.plan.outputs.collect_seconds }}
       REQUESTS_PER_SECOND: ${{ needs.plan.outputs.request_rate }}
-      BUILD_STYLE_METADATA_REQUEST_DELAY_SECONDS: ${{ needs.plan.outputs.metadata_delay_seconds }}
       BUILD_STYLE_EDHREC_TRANSPORT: webkit
     steps:
       - name: Check out repository
@@ -379,8 +362,8 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - name: Install analysis dependencies
-        run: python -m pip install -e ".[prototype,collector]"
+      - name: Install collection dependencies
+        run: python -m pip install -e ".[collector]"
       - name: Install WebKit and system dependencies
         run: bash scripts/install_playwright_browser.sh webkit
       - name: Download only this VM's owned inputs
@@ -388,7 +371,7 @@ jobs:
         with:
           name: distributed-input-${{ github.run_id }}-${{ matrix.id }}
           path: data/distributed-input
-      - name: Download shared manifest and card metadata
+      - name: Download shared commander manifest
         uses: actions/download-artifact@v4
         with:
           name: distributed-shared-${{ github.run_id }}
@@ -402,10 +385,7 @@ jobs:
             --manifest data/distributed-shared/manifest.json --worker "${SHARD_ID}" \
             --destination "${STYLES_DIR}"
           ln "data/distributed-input/${{ matrix.archive }}" "data/distributed-shared/${{ matrix.archive }}"
-          mkdir -p data/raw data/distributed-result
-          if [[ -f data/distributed-shared/card-metadata.json ]]; then
-            cp data/distributed-shared/card-metadata.json data/raw/build-style-card-metadata.json
-          fi
+          mkdir -p data/distributed-result
           python - <<'PY'
           import json, os
           from pathlib import Path
@@ -435,7 +415,7 @@ jobs:
           path: data/distributed-result/egress-before.json
           if-no-files-found: warn
           retention-days: 1
-      - name: Collect and analyze this owned commander queue
+      - name: Collect and store this owned commander queue
         id: collect
         if: steps.extract.outcome == 'success'
         continue-on-error: true
@@ -448,33 +428,14 @@ jobs:
             extra+=(--upstream-snapshot-date "$(cat data/distributed-shared/dataset-date.txt)")
           fi
           timeout --signal=INT --kill-after=30s "$((COLLECT_SECONDS + 180))s" \
-            python scripts/build_site_build_styles.py --fetch --pipeline \
+            python scripts/build_site_build_styles.py --fetch --pipeline --collect-only \
               --commander-index data/distributed-shared/owned-commander-index.json \
               --watchlist frontend/src/config/commander-watchlist.json \
               --output-dir "${STYLES_DIR}" --snapshot-date "${sample_date}" \
               --max-runtime-seconds "${COLLECT_SECONDS}" --worker-grace-seconds 120 \
-              --workers 2 --preview-workers 16 --analysis-workers 2 \
-              --requests-per-second "${REQUESTS_PER_SECOND}" --sample-decks all --max-components all \
-              --min-total-decks 200 --main-tag-decks 15 --min-tag-decks 5 \
-              --main-tag-fraction 0.03 --min-tag-fraction 0.01 \
-              --source-max-age-hours 72 --freshness-target-hours 96 \
-              --card-metadata-cache data/raw/build-style-card-metadata.json "${extra[@]}"
-      - name: Upgrade saved decks in this owned shard
-        if: steps.collect.outcome == 'success' && inputs.pilot != true
-        continue-on-error: true
-        timeout-minutes: 17
-        run: |
-          set -euo pipefail
-          # Reuse the rules cache warmed by collection. No extra provider
-          # requests, model fitting, or writes outside this VM's owned shard.
-          timeout --signal=INT --kill-after=30s 16m \
-            python scripts/rebuild_generated_decks.py \
-              --build-styles-dir "${STYLES_DIR}" \
-              --card-metadata-cache data/raw/build-style-card-metadata.json \
-              --validation-directory "${STYLES_DIR}/_collection/external-validations" \
-              --workers 2 --only-outdated --current-discovery-only --max-runtime-seconds 900 \
-              --summary data/build-style-artifact/deck-rebuild-summary.json \
-              --backup-dir "${RUNNER_TEMP}/owned-deck-rebuild-backups"
+              --workers 2 --preview-workers 16 \
+              --requests-per-second "${REQUESTS_PER_SECOND}" \
+              --source-max-age-hours 72 --freshness-target-hours 96 "${extra[@]}"
       - name: Capture final public egress and checkpoint owned results
         if: always() && steps.extract.outcome == 'success'
         env:
@@ -490,9 +451,6 @@ jobs:
           python scripts/distributed_build_styles.py checkpoint \
             --manifest data/distributed-shared/manifest.json --worker "${SHARD_ID}" \
             --build-styles-dir "${STYLES_DIR}" --output-dir data/distributed-result --exit-code "${exit_code}"
-          if [[ -f data/raw/build-style-card-metadata.json ]]; then
-            cp data/raw/build-style-card-metadata.json data/distributed-result/card-metadata.json
-          fi
       - name: Upload only this VM's durable results and evidence
         if: always() && steps.extract.outcome == 'success'
         uses: actions/upload-artifact@v4
@@ -501,79 +459,6 @@ jobs:
           path: data/distributed-result/
           if-no-files-found: error
           compression-level: 1
-          retention-days: 1
-
-  power:
-    name: Check saved package decks while EDHREC VMs collect
-    needs: plan
-    if: needs.plan.outputs.run == 'true' && inputs.pilot != true
-    runs-on: ubuntu-24.04
-    timeout-minutes: 60
-    env:
-      BUILD_STYLE_METADATA_REQUEST_DELAY_SECONDS: ${{ needs.plan.outputs.metadata_delay_seconds }}
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v6
-      - name: Set up Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-          cache: pip
-      - name: Install actual-site validation dependencies
-        run: |
-          python -m pip install -e ".[prototype,validation]"
-          bash scripts/install_playwright_browser.sh chromium
-      - name: Download immutable saved-deck baseline
-        uses: actions/download-artifact@v4
-        with:
-          name: distributed-base-${{ github.run_id }}
-          path: ${{ env.STYLES_DIR }}
-      - name: Download shared manifest and card metadata
-        uses: actions/download-artifact@v4
-        with:
-          name: distributed-shared-${{ github.run_id }}
-          path: data/distributed-shared
-      - name: Snapshot exact baseline hashes for conflict-safe proposals
-        id: snapshot
-        run: |
-          set -euo pipefail
-          mkdir -p data/raw data/distributed-power
-          if [[ -f data/distributed-shared/card-metadata.json ]]; then
-            cp data/distributed-shared/card-metadata.json data/raw/build-style-card-metadata.json
-          fi
-          python scripts/distributed_power_deltas.py snapshot \
-            --build-styles-dir "${STYLES_DIR}" --manifest data/distributed-shared/manifest.json \
-            --output data/distributed-power/baseline.json
-      - name: Check, repair and recheck exact deck lists on EDHPowerLevel
-        id: validate
-        continue-on-error: true
-        timeout-minutes: 33
-        run: |
-          timeout --signal=INT --kill-after=30s 32m \
-            python scripts/validate_generated_decks.py --build-styles-dir "${STYLES_DIR}" \
-              --card-metadata-cache data/raw/build-style-card-metadata.json \
-              --validation-directory "${STYLES_DIR}/_collection/external-validations" \
-              --workers 2 --max-runtime-seconds 1800 --max-decks 1000 \
-              --summary data/distributed-power/official-validation-summary.json \
-              --backup-dir "${STYLES_DIR}/_collection/official-validation-backups"
-      - name: Export exact observations and guarded report proposals
-        if: always() && steps.snapshot.outcome == 'success'
-        run: |
-          set -euo pipefail
-          python scripts/distributed_power_deltas.py export \
-            --build-styles-dir "${STYLES_DIR}" --snapshot data/distributed-power/baseline.json \
-            --output-dir data/distributed-power \
-            --summary data/distributed-power/official-validation-summary.json
-          if [[ -f data/raw/build-style-card-metadata.json ]]; then
-            cp data/raw/build-style-card-metadata.json data/distributed-power/card-metadata.json
-          fi
-      - name: Upload power observations without replacing source checkpoints
-        if: always() && steps.snapshot.outcome == 'success'
-        uses: actions/upload-artifact@v4
-        with:
-          name: distributed-power-${{ github.run_id }}
-          path: data/distributed-power/
-          if-no-files-found: error
           retention-days: 1
 
   recover:
@@ -693,7 +578,7 @@ jobs:
 
   merge:
     name: Merge owned checkpoints and publish one canonical generation
-    needs: [plan, collect, power, recover]
+    needs: [plan, collect, recover]
     if: always() && ((needs.plan.result == 'success' && needs.plan.outputs.run == 'true') || needs.recover.result == 'success')
     runs-on: ubuntu-latest
     # Download, validate, commit and upload the cumulative dataset separately
@@ -713,7 +598,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - name: Install merge dependencies
-        run: python -m pip install -e ".[prototype]"
+        run: python -m pip install -e .
       - name: Download the unchanged canonical baseline
         uses: actions/download-artifact@v4
         with:
@@ -735,50 +620,22 @@ jobs:
           python -u scripts/distributed_merge_inputs.py restore --source-run-id "$SOURCE_RUN_ID" \
             --manifest data/distributed-shared/manifest.json \
             --results data/distributed-results --inputs data/distributed-inputs
-      - name: Download parallel power observations if available
-        continue-on-error: true
-        uses: actions/download-artifact@v4
-        with:
-          name: distributed-power-${{ env.SOURCE_RUN_ID }}
-          path: data/distributed-power
-          github-token: ${{ github.token }}
-          run-id: ${{ env.SOURCE_RUN_ID }}
       - name: Merge only each machine's assigned commander state
         id: merged
         run: |
           set -euo pipefail
-          mkdir -p data/distributed-results data/distributed-power data/raw
+          mkdir -p data/distributed-results
           python -u scripts/distributed_build_styles.py merge \
             --base "${STYLES_DIR}" --manifest data/distributed-shared/manifest.json \
             --results data/distributed-results --inputs data/distributed-inputs \
-            --output-summary data/build-style-artifact/build_style_batch.json --generation "${SOURCE_RUN_ID}"
-      - name: Apply power results only to exact or unchanged parent lists
-        if: steps.merged.outcome == 'success'
-        run: |
-          set -euo pipefail
-          if [[ -f data/distributed-power/power-delta.tar.gz ]]; then
-            python scripts/distributed_power_deltas.py apply \
-              --build-styles-dir "${STYLES_DIR}" --manifest data/distributed-shared/manifest.json \
-              --archive data/distributed-power/power-delta.tar.gz \
-              --output-summary data/build-style-artifact/power-delta-merge.json
-          fi
-          python scripts/distributed_power_deltas.py merge-metadata \
-            --base data/distributed-shared/card-metadata.json \
-            --inputs data/distributed-results --output data/raw/build-style-card-metadata.json
-          if [[ -f data/distributed-power/card-metadata.json ]]; then
-            mkdir -p data/distributed-results/power-metadata
-            cp data/distributed-power/card-metadata.json data/distributed-results/power-metadata/card-metadata.json
-            python scripts/distributed_power_deltas.py merge-metadata \
-              --base data/raw/build-style-card-metadata.json \
-              --inputs data/distributed-results/power-metadata --output data/raw/build-style-card-metadata.json
-          fi
+            --collect-only --output-summary data/build-style-artifact/build_style_batch.json --generation "${SOURCE_RUN_ID}"
       - name: Assess the two-machine pilot without automatically increasing runners
         if: env.PILOT == 'true' && steps.merged.outcome == 'success'
         run: |
           python scripts/check_distributed_pilot.py assess \
             --manifest data/distributed-shared/manifest.json --summaries-dir data/distributed-results \
             --output data/build-style-artifact/distributed-pilot.json
-      - name: Include guarded power and pilot results in the publication summary
+      - name: Record recovery provenance and pilot results
         if: steps.merged.outcome == 'success'
         env:
           RECOVERED_FROM: ${{ needs.recover.outputs.source_run_id }}
@@ -791,24 +648,6 @@ jobs:
           summary = json.loads(path.read_text())
           if os.environ.get("RECOVERED_FROM"):
               summary["recovered_from_run_id"] = int(os.environ["RECOVERED_FROM"])
-          power = root / "power-delta-merge.json"
-          if power.exists():
-              merged = json.loads(power.read_text())
-              summary["parallel_power_merge"] = merged
-              if merged.get("reports_applied", 0) or merged.get("reports_attached", 0):
-                  summary["publish_needed"] = True
-          official = Path("data/distributed-power/official-validation-summary.json")
-          if official.exists():
-              summary["official_validation"] = json.loads(official.read_text())
-              (root / "official-validation-summary.json").write_text(official.read_text())
-              checked = summary["official_validation"].get("checked", 0)
-              if checked:
-                  summary["no_progress"] = False
-              if (checked and summary["official_validation"].get("pending", 0) > 0
-                      and summary.get("automatic_continuation_allowed") is not False
-                      and not summary.get("distributed", {}).get("systemic_block")
-                      and not summary.get("official_validation", {}).get("source_blocked")):
-                  summary["continuation_needed"] = True
           pilot = root / "distributed-pilot.json"
           if pilot.exists():
               gate = json.loads(pilot.read_text())
@@ -818,13 +657,6 @@ jobs:
               summary.update(automatic_continuation_allowed=False, continuation_needed=False)
           path.write_text(json.dumps(summary, allow_nan=False))
           PY
-      - name: Save merged current card rules cache
-        if: steps.merged.outcome == 'success'
-        continue-on-error: true
-        uses: actions/cache/save@v4
-        with:
-          path: data/raw/build-style-card-metadata.json
-          key: build-style-cards-distributed-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Upload the single canonical cumulative checkpoint
         id: checkpoint
         if: always() && steps.merged.outcome == 'success'
@@ -844,16 +676,14 @@ jobs:
           path: |
             data/build-style-artifact/build_style_batch.json
             data/build-style-artifact/distributed-pilot.json
-            data/build-style-artifact/power-delta-merge.json
-            data/build-style-artifact/official-validation-summary.json
           if-no-files-found: error
           retention-days: 60
-      - name: Publish the immutable distributed checkpoint
+      - name: Refresh Commander Watch from the saved checkpoint
         if: steps.checkpoint.outcome == 'success' && steps.summary.outcome == 'success'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/coordinate_build_styles.py publish --source-run-id "${GITHUB_RUN_ID}"
+        run: gh workflow run update-commander-watch.yml --repo "$GITHUB_REPOSITORY" --ref main -f collection_source_run_id="$GITHUB_RUN_ID"
       - name: Continue approved full collection from this uploaded generation
         if: env.PILOT != 'true' && steps.checkpoint.outcome == 'success' && steps.summary.outcome == 'success'
         env:

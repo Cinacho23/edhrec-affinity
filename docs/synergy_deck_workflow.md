@@ -1,5 +1,9 @@
 # Building a commander-specific Synergy Deck
 
+Start a curated deck when the user requests a commander or pairing. Take the training corpus from the latest durable collector checkpoint under `_collection/previews/`. It contains parsed active previews and previously saved lists whose source entries have since disappeared or become unreadable. Record which checkpoint and how many usable lists went into training. The commander’s legal Scryfall Oracle catalog sets the candidate pool.
+
+The production collector fills Commander Watch and stores training inputs. Build Discovery is an archive of previously published packages. Put completed, reviewed decks on Synergy Deck with their game plan, false-positive review, and verification for the exact published list.
+
 ## Stages
 
 1. **Freeze the training inputs.** Save the Scryfall Oracle snapshot and the collected deck previews. Capture the number of IDs in the public index, the number of previews actually fetched, unavailable lists, and duplicates. Resolve names to Oracle identities so alternate printings share a row. Keep the dataset hash and the date of the Card Kingdom price feed.

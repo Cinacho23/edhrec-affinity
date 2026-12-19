@@ -21,11 +21,12 @@ import httpx
 
 from .capacity import plan_capacity
 from .analysis import tag_label_policy
-from .eligibility import CommanderBelowMinimum, commander_is_eligible, commander_popularity_key, validate_minimum
+from .eligibility import CommanderBelowMinimum, commander_is_eligible, commander_popularity_key, valid_deck_count, validate_minimum
 from .sources import (
     BudgetExpired, CommanderAliasCatalog, PreviewTransport, RequestLimiter, SourceBlocked,
     commander_names, source_time, edhrec_request_rate,
 )
+from .watchlist import full_preview_coverage, watch_preview_progress
 
 
 MODEL_VERSION = 8
@@ -95,6 +96,24 @@ def verification_time(collection: dict) -> str | None:
     index_check = source_time(freshness.get("index_source_at")) if collection.get("complete") else None
     earliest = min((check for check in (deck_check, index_check) if check is not None), default=None)
     return earliest.isoformat() if earliest is not None else None
+
+
+def record_preview_progress(record, collection, at, population):
+    previous_date = (record.get("previews_completed_at") or record.get("last_collection_at")
+                     if full_preview_coverage(record) else None)
+    unchanged = record.get("collection_dataset_sha256") == collection.get("dataset_sha256")
+    refreshed = collection.get("reconciliation", {}).get("refreshed_index")
+    record.update(
+        frame_decks=collection["frame_decks"], previews_loaded=collection["previews_loaded"],
+        current_previews=collection["fresh_previews"], unavailable_previews=collection["unavailable_previews"],
+        collection_dataset_sha256=collection["dataset_sha256"], last_collection_at=at.isoformat(),
+        verified_at=verification_time(collection),
+        coverage_complete=collection["freshness"].get("source_complete") is True,
+    )
+    if refreshed or "index_population" not in record:
+        record["index_population"] = population
+    if full_preview_coverage(record):
+        record["previews_completed_at"] = previous_date if previous_date and unchanged else at.isoformat()
 
 
 def refresh_unchanged_report_metadata(report: dict, metadata_summary: dict) -> None:
@@ -193,9 +212,10 @@ def collection_options(args, slug: str, remaining_seconds: float, *, watchlisted
 
 def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monotonic=time.monotonic,
                  analysis_executor_factory=None, now=None, watched_slugs=None) -> dict:
-    from .__main__ import collect_evidence
+    from .__main__ import collect_decklists, collect_evidence
     from .card_metadata import MetadataRepository
 
+    collect_only = getattr(args, "collect_only", False)
     request_ceiling = edhrec_request_rate(args.requests_per_second)
     now = now or (lambda: datetime.now(timezone.utc))
     current_model_policy = model_policy(args)
@@ -242,7 +262,7 @@ def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monot
     # Only affected saved inputs need this repair. Ordinary commanders keep
     # their fitted models and the shared source queue keeps its current work.
     identity_upgrades = set()
-    for slug in rows_by_slug:
+    for slug in () if collect_only else rows_by_slug:
         record = state["commanders"].get(slug, {})
         if (record.get("commander_identity_version") == COMMANDER_IDENTITY_VERSION
                 or not record.get("coverage_complete")
@@ -269,7 +289,17 @@ def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monot
         verified = source_time(record.get("verified_at"))
         return verified is not None and timedelta(minutes=-5) <= at - verified < refresh_window
 
-    cycle_complete = all(state["commanders"].get(slug, {}).get("status") in {"fitted", "insufficient_data"}
+    def population_changed(slug, record):
+        current = valid_deck_count(rows_by_slug[slug].get("total_decks"))
+        baseline = record.get("index_population", record.get("frame_decks"))
+        return current is not None and current != baseline
+
+    def previews_due(slug, record, at):
+        return (not record.get("coverage_complete") or not deck_data_current(record, at)
+                or bool(record.get("unavailable_previews")) or population_changed(slug, record))
+
+    cycle_complete = all(not previews_due(slug, state["commanders"].get(slug, {}), observed_at)
+                         if collect_only else state["commanders"].get(slug, {}).get("status") in {"fitted", "insufficient_data"}
                          and state["commanders"][slug].get("tag_label_policy") == label_policy
                          and state["commanders"][slug].get("model_policy") == current_model_policy
                          and slug not in identity_upgrades
@@ -304,6 +334,8 @@ def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monot
         retry = source_time(record.get("retry_after"))
         if retry and retry > now() and not args.refresh and not (watchlisted and record.get("status") == "ineligible"):
             return False
+        if collect_only:
+            return args.refresh or previews_due(slug, record, now())
         return (args.refresh or record.get("status") not in {"fitted", "insufficient_data"}
                 or record.get("tag_label_policy") != label_policy
                 or record.get("model_policy") != current_model_policy
@@ -423,11 +455,11 @@ def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monot
         rate = measured_rate or state.get("source_rate", {}).get("observed_requests_per_second")
         summary["effective_request_ceiling_per_second"] = effective_ceiling
         summary["source_rate"] = dict(state.get("source_rate", {}))
-        if (summary["new_previews_attempted"] > 0
+        if not collect_only and (summary["new_previews_attempted"] > 0
                 or state.get("source_rate", {}).get("learned_rate") != learned_rate):
             summary["publish_needed"] = True
         summary["preview_processing_rate"] = preview_rate
-        overhead = 19 * sum(not source_time(state["commanders"].get(slug, {}).get("last_collection_at"))
+        overhead = (1 if collect_only else 19) * sum(not source_time(state["commanders"].get(slug, {}).get("last_collection_at"))
                             or (check_time - source_time(state["commanders"][slug]["last_collection_at"])).total_seconds()
                             >= args.index_max_age_hours * 3600 for slug in planning_slugs - saved_coverage_current)
         cooldown_until = source_time(state.get("blocked_until"))
@@ -444,8 +476,8 @@ def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monot
         summary["capacity"]["observed_rate_at"] = state.get("source_rate", {}).get("observed_rate_at")
         summary["capacity"]["unavailable_previews"] = sum(state["commanders"].get(slug, {}).get("unavailable_previews", 0)
                                                          for slug in rows_by_slug)
-        summary["capacity"]["analysis_pending"] = sum(state["commanders"].get(slug, {}).get("status") == "analysis_pending"
-                                                      for slug in rows_by_slug)
+        summary["capacity"]["analysis_pending"] = (0 if collect_only else
+            sum(state["commanders"].get(slug, {}).get("status") == "analysis_pending" for slug in rows_by_slug))
         summary["remaining_in_batch"] = sum(eligible(slug) for slug in rows_by_slug)
         summary["deadline_target_met"] = (None if args.target_completion_hours is None else
             remaining == 0 and summary["remaining_in_batch"] == 0 and not summary["capacity"]["unavailable_previews"])
@@ -463,6 +495,9 @@ def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monot
                 "effective_requests_per_second": effective_ceiling,
                 "status": "learned_below_observed_throttle" if state.get("source_rate", {}).get("learned_rate") else "calibrating"}}
         if not args.dry_run:
+            if collect_only:
+                summary["collect_only"] = True
+                summary["watch_preview_progress"] = watch_preview_progress(state, rows_by_slug)
             atomic_json(state_path, state)
             atomic_json(summary_path, summary)
 
@@ -481,23 +516,28 @@ def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monot
             transport=os.environ.get("BUILD_STYLE_EDHREC_TRANSPORT"), now=now()):
         learned_rate = state["source_rate"]["learned_rate"]
         summary["source_rate_approval"] = state["source_rate"]["rate_approval"]
-        summary["publish_needed"] = True
+        summary["publish_needed"] = not collect_only
         checkpoint()
     deadline = started + args.max_runtime_seconds if args.max_runtime_seconds else None
     limiter = RequestLimiter(max_rate=request_ceiling, learned_rate=learned_rate,
                              start_rate=request_ceiling, ramp_after=100,
                              deadline=deadline, monotonic=monotonic)
     limiter_holder[0] = limiter
-    transport, metadata_lock = PreviewTransport(), threading.Lock()
-    repository = MetadataRepository(args.card_metadata_cache, max_age_days=args.source_max_age_hours / 24,
-                                    deadline=deadline, monotonic=monotonic)
-    commander_aliases = CommanderAliasCatalog(root / "sources")
-    collector, analyzer = collector or collect_evidence, analyzer or analyze_saved_evidence
+    source_options = {"limiter": limiter, "preview_transport": PreviewTransport()}
+    if not collect_only:
+        source_options.update(
+            metadata_lock=threading.Lock(),
+            metadata_provider=MetadataRepository(args.card_metadata_cache, max_age_days=args.source_max_age_hours / 24,
+                                                 deadline=deadline, monotonic=monotonic),
+            commander_alias_provider=CommanderAliasCatalog(root / "sources"),
+        )
+    collector = collector or (collect_decklists if collect_only else collect_evidence)
+    analyzer = analyzer or analyze_saved_evidence
     analysis_executor_factory = analysis_executor_factory or (lambda: ProcessPoolExecutor(
         max_workers=args.analysis_workers, mp_context=multiprocessing.get_context("spawn")))
     network_jobs, model_jobs = {}, {}
     analysis_queue = []
-    for slug in queue[:]:
+    for slug in () if collect_only else queue[:]:
         if args.max_runtime_seconds and monotonic() - started >= args.max_runtime_seconds:
             summary["time_budget_reached"] = True
             break
@@ -544,7 +584,13 @@ def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monot
         evidence_path.unlink(missing_ok=True)
         shutil.rmtree(root / "analyzed" / slug, ignore_errors=True)
 
-    model_pool = analysis_executor_factory()
+    model_pool = None if collect_only else analysis_executor_factory()
+
+    def prune_preview_responses(options):
+        previews = options.cache_dir / "previews"
+        if args.prune_completed_cache and previews.is_dir() and not previews.is_symlink():
+            shutil.rmtree(previews)
+
     with ThreadPoolExecutor(max_workers=args.workers) as network_pool:
         try:
             while queue or network_jobs or analysis_queue or model_jobs:
@@ -577,12 +623,14 @@ def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monot
                     options.collection_worker = worker
                     options.collection_direction = "top"
                     previous = state["commanders"].get(slug, {})
+                    options.force_index_refresh = bool(
+                        collect_only and args.fetch and (args.refresh or population_changed(slug, previous)))
                     if not previous.get("published_collection") and previous.get("analysis_version"):
                         # Retain the last completed evidence before this visit can
                         # replace the active collection's hash or observed dates.
                         remember_published_collection(previous)
                     options.cache_only_model_upgrade = bool(
-                        not args.refresh and previous.get("coverage_complete")
+                        not collect_only and not args.refresh and previous.get("coverage_complete")
                         and previous.get("tag_label_policy") == label_policy
                         and (previous.get("model_policy") != current_model_policy or slug in identity_upgrades)
                         and not previous.get("model_upgrade_needs_collection")
@@ -598,9 +646,7 @@ def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monot
                     # Record a claim before launching work. An interrupted run
                     # resumes the same commander from its parsed deck cache.
                     checkpoint()
-                    future = network_pool.submit(collector, options, limiter=limiter, preview_transport=transport,
-                                                 metadata_lock=metadata_lock, metadata_provider=repository,
-                                                 commander_alias_provider=commander_aliases)
+                    future = network_pool.submit(collector, options, **source_options)
                     network_jobs[future] = (slug, options)
                 while (analysis_queue and len(model_jobs) < args.analysis_workers
                        and (deadline is None or monotonic() < deadline)):
@@ -621,6 +667,13 @@ def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monot
                         result = future.result()
                         if is_collection:
                             collection = result["collection"]
+                            if collect_only:
+                                started_previews = int(collection["new_previews_attempted"])
+                                summary["new_previews_attempted"] += started_previews
+                                summary["collected"].append(slug)
+                                record_preview_progress(record, collection, now(), rows_by_slug[slug].get("total_decks"))
+                                if started_previews or collection.get("reconciliation", {}).get("refreshed_index"):
+                                    summary["no_progress"] = False
                             if getattr(context, "cache_only_model_upgrade", False):
                                 previous_report = json.loads((args.output_dir / f"{slug}.json").read_text())
                                 previous_collection = previous_report.get("collection", {})
@@ -648,6 +701,24 @@ def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monot
                                 else:
                                     message = "Source access restriction or rate limit; shared workers stopped"
                                 raise SourceBlocked(message)
+                            if collect_only:
+                                record.pop("retry_after", None)
+                                if record["coverage_complete"]:
+                                    record["status"] = "collected"
+                                    if record["unavailable_previews"]:
+                                        record["retry_after"] = (now() + timedelta(hours=args.source_max_age_hours)).isoformat()
+                                    release_assignment(slug)
+                                elif started_previews:
+                                    queue.append(slug)
+                                    queue.sort(key=collection_priority)
+                                elif limiter.budget_expired:
+                                    summary["time_budget_reached"] = True
+                                else:
+                                    record.update(status="failed", retry_after=(now() + timedelta(minutes=30)).isoformat())
+                                    release_assignment(slug)
+                                prune_preview_responses(context)
+                                checkpoint()
+                                continue
                             new_attempts = int(collection.get("new_previews_attempted", 0))
                             summary["new_previews_attempted"] += new_attempts
                             cache_only_upgrade = getattr(context, "cache_only_model_upgrade", False)
@@ -712,10 +783,7 @@ def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monot
                                 else:
                                     record.update(status="failed", retry_after=(now() + timedelta(minutes=30)).isoformat())
                                     release_assignment(slug)
-                            if args.prune_completed_cache:
-                                previews = context.cache_dir / "previews"
-                                if previews.is_dir() and not previews.is_symlink():
-                                    shutil.rmtree(previews)
+                            prune_preview_responses(context)
                         else:
                             publish_analysis(slug, context, result)
                     except CommanderBelowMinimum as error:
@@ -804,9 +872,9 @@ def run_pipeline(args, rows: list[dict], *, collector=None, analyzer=None, monot
                 if not accepting and not network_jobs and not model_jobs:
                     break
         finally:
-            if not summary["analysis_workers_stopped"]:
+            if model_pool is not None and not summary["analysis_workers_stopped"]:
                 shutdown_executor(model_pool, terminate=bool(model_jobs))
-            summary["deferred_analyses"] = sorted(slug for slug in rows_by_slug
+            summary["deferred_analyses"] = [] if collect_only else sorted(slug for slug in rows_by_slug
                 if state["commanders"].get(slug, {}).get("status") == "analysis_pending")
             checkpoint()
     summary["continuation_needed"] = (not summary["blocked"] and not summary["no_progress"]

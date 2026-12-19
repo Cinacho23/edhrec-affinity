@@ -270,7 +270,7 @@ def block_reason(snapshot, older):
     return "unknown"
 
 
-def decision(snapshot, *, now, older=(), allow_bounded=False):
+def decision(snapshot, *, now, older=(), allow_bounded=False, collect_only=False):
     if snapshot is None:
         return {"run": True, "reason": "No previous durable checkpoint"}
     summary = snapshot.summary
@@ -294,17 +294,26 @@ def decision(snapshot, *, now, older=(), allow_bounded=False):
         return {"run": False, "reason": "Previous collection reached a resource limit"}
     if allow_bounded and not automatic_continuation_allowed(summary):
         return {"run": True, "reason": "An explicit collector request follows the previous bounded batch"}
+    collect_only = collect_only or summary.get("collect_only") is True
     distributed = summary.get("distributed")
     if isinstance(distributed, dict):
         if distributed.get("systemic_block"):
             return {"run": False, "reason": "Distributed workers reported a systemic source restriction"}
         if summary.get("continuation_needed") is True and not summary.get("no_progress"):
-            return {"run": True, "reason": "Distributed collection and power work continue together"}
+            return {"run": True, "reason": "More previews are due" if collect_only
+                    else "Distributed collection and power work continue together"}
         if distributed.get("missing_workers") or distributed.get("invalid_workers"):
             return {"run": False, "reason": "Distributed checkpoints need review before continuation"}
         checked = timestamp((summary.get("capacity") or {}).get("evaluated_at"))
         if checked is None or checked + timedelta(days=1) > now:
             return {"run": False, "reason": "Distributed batch is bounded, idle, or made no progress"}
+    if collect_only:
+        if summary.get("continuation_needed") is True and not summary.get("no_progress"):
+            return {"run": True, "reason": "More previews are due"}
+        checked = timestamp((summary.get("capacity") or {}).get("evaluated_at"))
+        if checked and checked + timedelta(days=1) > now:
+            return {"run": False, "reason": "No immediate preview work is due"}
+        return {"run": True, "reason": "Check the preview queue"}
     official = summary.get("official_validation")
     if isinstance(official, dict):
         pending = official.get("pending")
@@ -532,7 +541,8 @@ def access_review_plan(latest, *, requested_run_id, now):
 
 
 def coordinate(client, mode, *, now, current_run_id=None, source_run_id=None, attempt=0,
-               recovery_run_id=None, access_review_run_id=None, power_only=False, route_distributed=False, runner_count=None):
+               recovery_run_id=None, access_review_run_id=None, power_only=False, route_distributed=False,
+               runner_count=None, collect_only=False):
     if access_review_run_id and (mode != "preflight" or recovery_run_id or power_only or route_distributed):
         raise ValueError("Access review is an explicit bounded preflight without other recovery or power modes")
     if power_only and (mode != "preflight" or recovery_run_id):
@@ -551,7 +561,8 @@ def coordinate(client, mode, *, now, current_run_id=None, source_run_id=None, at
         if attempt >= MAX_WAIT_ATTEMPTS:
             return {"wait": False, "reason": "Cooldown waiter retry bound reached; watchdog remains available"}
         if timestamp(source.summary.get("blocked_until")) <= now:
-            return {"wait": False, **coordinate(client, "watchdog", now=now, current_run_id=current_run_id)}
+            return {"wait": False, **coordinate(client, "watchdog", now=now, current_run_id=current_run_id,
+                                                 collect_only=collect_only)}
         client.verify_timer()
         return {"wait": True, "source_run_id": source.run_id, "attempt": attempt,
                 "reason": "Waiting through the configured GitHub environment timer"}
@@ -562,8 +573,10 @@ def coordinate(client, mode, *, now, current_run_id=None, source_run_id=None, at
         candidate = next(prefetched, None)
         if candidate is not None and candidate.durable:
             history, prefetched = tee(prefetched)
-            for name, dispatch in (("publication", lambda: repair_publication(client, candidate, history)),
-                                   ("cooldown", lambda: queue_cooldown(client, candidate, now=now))):
+            checks = [("cooldown", lambda: queue_cooldown(client, candidate, now=now))]
+            if not collect_only and candidate.summary.get("collect_only") is not True:
+                checks.insert(0, ("publication", lambda: repair_publication(client, candidate, history)))
+            for name, dispatch in checks:
                 try:
                     downstream.update(dispatch())
                 except (ValueError, RuntimeError, subprocess.TimeoutExpired) as error:
@@ -592,7 +605,7 @@ def coordinate(client, mode, *, now, current_run_id=None, source_run_id=None, at
     elif mode == "preflight" and recovery_run_id:
         result = recovery_plan(latest, list(snapshots), requested_run_id=recovery_run_id, now=now)
     else:
-        result = decision(latest, now=now, older=snapshots, allow_bounded=mode == "preflight")
+        result = decision(latest, now=now, older=snapshots, allow_bounded=mode == "preflight", collect_only=collect_only)
     if interruption:
         result.update({key: value for key, value in interruption.items() if key != "run"})
         if runner_count is None:
@@ -706,7 +719,8 @@ def main():
                 current_run_id=args.current_run_id, source_run_id=args.source_run_id, attempt=args.attempt,
                 recovery_run_id=args.recovery_run_id, power_only=args.power_only,
                 access_review_run_id=args.access_review_run_id,
-                route_distributed=args.route_distributed, runner_count=args.distributed_runners)
+                route_distributed=args.route_distributed, runner_count=args.distributed_runners,
+                collect_only=os.environ.get("BUILD_STYLE_COLLECT_ONLY") == "true")
         snapshot = result.pop("snapshot", {})
         if args.mode == "preflight" and not result["run"] and args.summary_file is not None:
             snapshot.update(publish_needed=False, continuation_needed=False, preflight_skipped=True,

@@ -356,6 +356,7 @@ def parser() -> argparse.ArgumentParser:
                      help="YYYY-MM-DD cache snapshot; reuse the date to resume without refetching")
     cli.add_argument("--fetch", action="store_true", help="Fetch missing public EDHREC pages; otherwise cache only")
     cli.add_argument("--pipeline", action="store_true", help="Overlap commander collection and model workers with rate-based completion estimates")
+    cli.add_argument("--collect-only", action="store_true", help="Store the full deck index and parsed previews without building packages")
     cli.add_argument("--watchlist", type=Path, help="Restrict decklist collection to these commander slugs")
     cli.add_argument("--workers", type=int, default=6, help="Concurrent commander collectors sharing one source request budget")
     cli.add_argument("--preview-workers", type=int, default=16, help="Concurrent preview downloads per commander")
@@ -402,6 +403,8 @@ def main() -> int:
                 and (not math.isfinite(args.target_completion_hours) or args.target_completion_hours <= 0))
             or not math.isfinite(args.min_free_disk_gb) or args.min_free_disk_gb < 0):
         cli.error("Invalid worker count, source request ceiling, freshness window, or free-disk minimum")
+    if args.collect_only and (not args.pipeline or args.sample_decks is not None):
+        cli.error("--collect-only requires --pipeline and the full deck index")
     if args.pipeline:
         from edhrec_affinity.build_styles.sources import edhrec_worker_rate
 

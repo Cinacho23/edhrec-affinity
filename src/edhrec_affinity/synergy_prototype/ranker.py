@@ -4,6 +4,7 @@ from collections import Counter
 from dataclasses import dataclass
 import gzip
 from hashlib import blake2b
+from itertools import chain
 import json
 import re
 
@@ -13,6 +14,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.neural_network import MLPClassifier
 from sklearn.preprocessing import normalize
 
+from edhrec_affinity.build_styles.collection import archived_previews
 from edhrec_affinity.build_styles.deckbuilding import _is_land
 from edhrec_affinity.build_styles.sources import card_key
 from edhrec_affinity.synergy_prototype.catalog import card_document, card_faces
@@ -79,6 +81,10 @@ def _full_target_checkpoint(path):
     return checkpoint
 
 
+def _saved_records(checkpoint):
+    return chain(checkpoint["results"].values(), (record for _, record in archived_previews(checkpoint)))
+
+
 @dataclass(frozen=True, slots=True)
 class DeckExample:
     commanders: tuple[int, ...]
@@ -139,7 +145,7 @@ class DeckRanker:
             colors = int(np.bitwise_or.reduce(self.masks[list(target_ids)]))
             target_zone = set(target_ids)
             exposed = target_zone.copy()
-            for record in target_checkpoint["results"].values():
+            for record in _saved_records(target_checkpoint):
                 deck = record.get("deck")
                 if not deck or len(deck["commanders"]) != len(target_ids) or set(map(resolve, deck["commanders"])) != target_zone:
                     continue
@@ -156,7 +162,7 @@ class DeckRanker:
             is_target_checkpoint = path == target_previews
             checkpoint = target_checkpoint if is_target_checkpoint else _read_checkpoint(path)
             stats["checkpoint_files"] += 1
-            for result in checkpoint["results"].values():
+            for result in _saved_records(checkpoint):
                 deck = result.get("deck")
                 if not deck:
                     continue

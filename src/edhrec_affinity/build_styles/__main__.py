@@ -21,6 +21,31 @@ from .sources import (
 )
 
 
+def read_deck_previews(args, cache, slug, *, retain_history=False):
+    return collect_previews(
+        cache, slug, limit=args.sample_decks, seed=args.seed,
+        progress_path=args.collection_state or cache.root / "collection.json.gz",
+        max_seconds=args.max_preview_seconds, preview_workers=args.preview_workers,
+        index_max_age_seconds=args.index_max_age_hours * 3600 if args.index_max_age_hours is not None else None,
+        preview_max_age_seconds=args.source_max_age_hours * 3600 if args.source_max_age_hours is not None else None,
+        trust_index_versions=args.trust_index_versions,
+        freshness_target_hours=getattr(args, "freshness_target_hours", 96),
+        retain_history=retain_history, force_index_refresh=getattr(args, "force_index_refresh", False),
+    )
+
+
+def collect_decklists(args, *, limiter, preview_transport):
+    """Fetch and store the indexed decklists without gathering analysis inputs."""
+    slug = checked_identifier(args.commander)
+    cache = Cache(args.cache_dir, fetch=args.fetch, delay=args.request_delay,
+                  limiter=limiter, preview_transport=preview_transport)
+    try:
+        _, collection = read_deck_previews(args, cache, slug, retain_history=True)
+        return {"collection": collection, "blocked": cache.blocked}
+    finally:
+        cache.close()
+
+
 def collect_evidence(args: argparse.Namespace, *, limiter=None, preview_transport=None, metadata_lock=None,
                      metadata_provider=None, commander_alias_provider=None) -> dict:
     minimum = validate_minimum(getattr(args, "min_total_decks", MIN_COMMANDER_DECKS))
@@ -85,15 +110,7 @@ def collect_evidence(args: argparse.Namespace, *, limiter=None, preview_transpor
                       "complete": args.sample_decks == 0}
         if args.sample_decks != 0 and not cache.blocked:
             try:
-                decks, collection = collect_previews(
-                    cache, slug, limit=args.sample_decks, seed=args.seed,
-                    progress_path=args.collection_state or root / "collection.json.gz",
-                    max_seconds=args.max_preview_seconds, preview_workers=args.preview_workers,
-                    index_max_age_seconds=args.index_max_age_hours * 3600 if args.index_max_age_hours is not None else None,
-                    preview_max_age_seconds=args.source_max_age_hours * 3600 if args.source_max_age_hours is not None else None,
-                    trust_index_versions=args.trust_index_versions,
-                    freshness_target_hours=getattr(args, "freshness_target_hours", 96),
-                )
+                decks, collection = read_deck_previews(args, cache, slug)
                 failures.extend(collection.pop("failures"))
             except (FileNotFoundError, KeyError, ValueError, httpx.HTTPError, SourceBlocked) as error:
                 failures.append({"deck_index": slug, "error": str(error)})

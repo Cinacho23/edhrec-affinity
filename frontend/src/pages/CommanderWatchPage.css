@@ -31,3 +31,49 @@
 .commander-watch__table tbody tr:last-child > * {
   border-bottom: 0;
 }
+
+.commander-watch__coverage {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: .15rem .35rem;
+}
+
+.commander-watch__coverage small {
+  flex-basis: 100%;
+}
+
+.commander-watch__complete {
+  color: var(--success);
+  font-weight: 700;
+}
+
+.commander-watch__stale {
+  color: var(--warning);
+}
+
+@media (max-width: 520px) {
+  .commander-watch__table {
+    font-size: .8125rem;
+  }
+
+  .commander-watch__table th,
+  .commander-watch__table td {
+    padding: .6rem .25rem;
+  }
+
+  .commander-watch__table th:first-child {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 360px) {
+  .commander-watch {
+    padding-inline: .6rem;
+  }
+
+  .commander-watch__table td:last-child {
+    white-space: normal;
+  }
+}

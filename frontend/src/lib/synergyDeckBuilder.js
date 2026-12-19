@@ -224,7 +224,7 @@ async function assembleDeck(commanders, pool, prepared, colors, landCount, model
   const externalUrl = `https://edhpowerlevel.com/?${new URLSearchParams({ d: `${main.map(text).join("~")}~~${commandRows.map(text).join("~")}~Z~` })}`;
   return { deck, external_url: externalUrl, external_rating: { status: "unverified", deck_sha256: hash },
     playability_target: playabilityTarget, synergy: {
-      summary: "Generated from the commanders’ Oracle text and legal card pool.",
+      summary: "Automatic draft built from the commanders’ Oracle text and legal card pool.",
       model: "A neural ranker and Oracle rules score possible synergies. The search also accounts for mana, interaction, and card advantage.",
       catalog_updated_at: manifest.oracle_updated_at,
     } };

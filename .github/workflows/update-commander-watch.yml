@@ -5,9 +5,15 @@ on:
     - cron: "0 0 * * *"
       timezone: "America/Toronto"
   workflow_dispatch:
+    inputs:
+      collection_source_run_id:
+        description: "Publish collection coverage from this uploaded collector checkpoint"
+        type: string
+        default: ""
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: commander-watch-refresh
@@ -24,12 +30,25 @@ jobs:
         with:
           python-version: "3.12"
       - name: Fetch counts and ranks for the watchlist
+        if: inputs.collection_source_run_id == ''
         env:
           PYTHONPATH: src
         run: |
           python scripts/update_commander_watch.py --watchlist frontend/src/config/commander-watchlist.json \
             --output "$RUNNER_TEMP/commander-watch.json"
-      - name: Publish the daily snapshot
+      - name: Read the saved preview coverage
+        env:
+          PYTHONPATH: src
+          GH_TOKEN: ${{ github.token }}
+          COLLECTION_SOURCE: ${{ inputs.collection_source_run_id }}
+        run: |
+          mode=(--latest-collection)
+          if [[ -n "$COLLECTION_SOURCE" ]]; then
+            mode=(--collection-source "$COLLECTION_SOURCE")
+          fi
+          python scripts/update_commander_watch.py --watchlist frontend/src/config/commander-watchlist.json \
+            --output "$RUNNER_TEMP/commander-collection.json" "${mode[@]}"
+      - name: Publish the watch snapshots
         run: |
           set -euo pipefail
           ref=refs/heads/codex/commander-watch-data
@@ -42,10 +61,19 @@ jobs:
             git worktree add --detach "$directory" HEAD
             git -C "$directory" switch --orphan commander-watch-snapshot
           fi
-          cp "$RUNNER_TEMP/commander-watch.json" "$directory/commander-watch.json"
-          git -C "$directory" add commander-watch.json
+          for name in commander-watch.json commander-collection.json; do
+            incoming="$RUNNER_TEMP/$name"
+            target="$directory/$name"
+            if [[ ! -f "$incoming" ]]; then continue; fi
+            if [[ "$name" == "commander-collection.json" && -f "$target" ]] &&
+                jq -e --slurpfile incoming "$incoming" '.source_run_id > $incoming[0].source_run_id' "$target" >/dev/null; then
+              continue
+            fi
+            cp "$incoming" "$target"
+            git -C "$directory" add "$name"
+          done
           if git -C "$directory" diff --cached --quiet; then exit 0; fi
           git -C "$directory" -c user.name=github-actions[bot] \
             -c user.email=41898282+github-actions[bot]@users.noreply.github.com \
-            commit -m "Refresh Commander Watch counts"
+            commit -m "Refresh Commander Watch data"
           git -C "$directory" push origin "HEAD:$ref"

@@ -8,7 +8,7 @@ on:
       - .github/workflows/collect-distributed-build-styles.yml
       - scripts/coordinate_build_styles.py
   workflow_run:
-    workflows: ["Update commander build styles", "Collect commander builds on distributed runners"]
+    workflows: ["Collect commander deck previews", "Collect commander decks on distributed runners"]
     branches: [main]
     types: [completed]
   schedule:
@@ -25,6 +25,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  BUILD_STYLE_COLLECT_ONLY: 'true'
   BUILD_STYLE_DISTRIBUTED_RUNNERS: ${{ vars.BUILD_STYLE_DISTRIBUTED_RUNNERS || '0' }}
 
 jobs:

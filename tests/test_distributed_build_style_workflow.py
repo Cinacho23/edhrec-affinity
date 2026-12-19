@@ -28,28 +28,25 @@ def step(name):
     return body, script
 
 
-def test_distributed_workflow_uses_real_vm_matrix_and_separate_parallel_power_job():
+def test_distributed_workflow_uses_real_vm_matrix_for_preview_collection():
     workflow = WORKFLOW.read_text()
-    assert "group: commander-build-style-samples" in workflow
-    assert "cancel-in-progress: false" in workflow
-    collect = workflow.split("  collect:\n", 1)[1].split("  power:\n", 1)[0]
+    assert "group: commander-build-style-samples" in workflow and "cancel-in-progress: false" in workflow
+    collect = workflow.split("  collect:\n", 1)[1].split("  recover:\n", 1)[0]
     assert "runs-on: ubuntu-24.04" in collect
     assert "bash scripts/install_playwright_browser.sh webkit" in collect
     assert "max-parallel: 16" in collect and "fail-fast: false" in collect
     assert "matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}" in collect
-    power = workflow.split("  power:\n", 1)[1].split("  merge:\n", 1)[0]
-    assert "needs: plan" in power and "needs: collect" not in power
-    assert "inputs.pilot != true" in power
-    assert "--workers 2" in power and "--max-runtime-seconds 1800" in power
-    assert "needs: [plan, collect, power, recover]" in workflow
+    assert "needs: [plan, collect, recover]" in workflow
     assert "if: always() && ((needs.plan.result == 'success'" in workflow
+    assert "  power:\n" not in workflow
+    assert "validate_generated_decks.py" not in workflow and "rebuild_generated_decks.py" not in workflow
 
 
 def test_preparation_has_three_hours_without_changing_source_work_budgets():
     workflow = WORKFLOW.read_text()
     preparation = workflow.split("  plan:\n", 1)[1].split("  collect:\n", 1)[0]
     assert "    timeout-minutes: 180" in preparation
-    source = workflow.split("  collect:\n", 1)[1].split("  power:\n", 1)[0]
+    source = workflow.split("  collect:\n", 1)[1].split("  recover:\n", 1)[0]
     assert "    timeout-minutes: 360" in source
     assert "900 if pilot else 5400" in preparation
     merging = workflow.split("  merge:\n", 1)[1]
@@ -75,7 +72,7 @@ def test_canonical_runs_and_weekly_checkpoint_backups_keep_two_months_of_decklis
 def test_watchdog_checks_collector_completion_and_deployment_without_waiting_for_cron():
     watchdog = (ROOT / ".github/workflows/watch-build-styles.yml").read_text()
     assert "  workflow_run:" in watchdog and "    types: [completed]" in watchdog
-    assert 'workflows: ["Update commander build styles", "Collect commander builds on distributed runners"]' in watchdog
+    assert 'workflows: ["Collect commander deck previews", "Collect commander decks on distributed runners"]' in watchdog
     assert "head_branch == github.event.repository.default_branch" in watchdog
     assert "head_repository.full_name == github.repository" in watchdog
     assert "!startsWith(github.event.workflow_run.event, 'pull_request')" in watchdog
@@ -88,14 +85,12 @@ def test_watchdog_checks_collector_completion_and_deployment_without_waiting_for
         assert "  checks: read" in (ROOT / ".github/workflows" / name).read_text()
 
 
-def test_metadata_pacing_is_divided_across_source_vms_and_power_vm():
-    workflow = WORKFLOW.read_text()
-    _, plan = step("Get the current index and partition commander ownership")
-    assert 'metadata_delay_seconds={(runners + 1) / 5}' in plan
-    assert "metadata_delay_seconds: ${{ steps.plan.outputs.metadata_delay_seconds }}" in workflow
-    for job, following in (("collect", "power"), ("power", "merge")):
-        body = workflow.split(f"  {job}:\n", 1)[1].split(f"  {following}:\n", 1)[0]
-        assert "BUILD_STYLE_METADATA_REQUEST_DELAY_SECONDS: ${{ needs.plan.outputs.metadata_delay_seconds }}" in body
+def test_preview_plan_merge_and_workers_all_use_collection_only():
+    for name in ("Get the current index and partition commander ownership",
+                 "Collect and store this owned commander queue", "Merge only each machine's assigned commander state"):
+        _, script = step(name)
+        assert "--collect-only" in script
+    assert "card-metadata.json" not in WORKFLOW.read_text()
 
 
 def test_each_edhrec_source_runner_gets_its_own_production_budget():
@@ -109,9 +104,9 @@ def test_each_edhrec_source_runner_gets_its_own_production_budget():
     assert "REQUESTS_PER_SECOND: ${{ needs.plan.outputs.request_rate }}" in WORKFLOW.read_text()
 
 
-def test_each_vm_downloads_only_its_owned_shard_and_shared_metadata():
+def test_each_vm_downloads_only_its_owned_shard_and_shared_manifest():
     workflow = WORKFLOW.read_text()
-    collect = workflow.split("  collect:\n", 1)[1].split("  power:\n", 1)[0]
+    collect = workflow.split("  collect:\n", 1)[1].split("  recover:\n", 1)[0]
     assert "distributed-base-" not in collect
     assert "name: distributed-input-${{ github.run_id }}-${{ matrix.id }}" in collect
     assert "name: distributed-shared-${{ github.run_id }}" in collect
@@ -139,7 +134,7 @@ def test_only_merger_and_explicit_offline_recovery_upload_canonical_restore_cand
     assert "--inputs data/distributed-inputs" in merger
     assert "--generation" in merger
     assert merger.index("Merge only each machine's assigned commander state") < merger.index(
-        "Upload the single canonical cumulative checkpoint") < merger.index("Publish the immutable distributed checkpoint")
+        "Upload the single canonical cumulative checkpoint") < merger.index("Refresh Commander Watch from the saved checkpoint")
     upload = workflow.split("      - name: Upload the canonical summary and pilot evidence\n", 1)[1].split(
         "      - name:", 1)[0]
     paths = re.findall(r"^            (data/.+)$", upload, re.M)
@@ -168,7 +163,7 @@ def test_rate_cooldown_is_scheduled_only_after_durable_source_controls_are_uploa
 
 
 def test_machine_evidence_and_checkpoint_upload_survive_collection_failure():
-    body, _ = step("Collect and analyze this owned commander queue")
+    body, _ = step("Collect and store this owned commander queue")
     assert "continue-on-error: true" in body
     body, script = step("Capture final public egress and checkpoint owned results")
     assert "if: always() && steps.extract.outcome == 'success'" in body
@@ -189,7 +184,7 @@ def test_initial_machine_evidence_is_small_available_early_and_cannot_block_sour
     assert "path: data/distributed-result/egress-before.json" in upload
     assert "if-no-files-found: warn" in upload
     assert workflow.index("Capture this machine's initial public egress") < workflow.index(
-        "Upload early machine identity evidence") < workflow.index("Collect and analyze this owned commander queue")
+        "Upload early machine identity evidence") < workflow.index("Collect and store this owned commander queue")
     _, checkpoint = step("Capture final public egress and checkpoint owned results")
     assert '|| echo "::warning::Final egress capture failed' in checkpoint
 
@@ -224,8 +219,8 @@ def test_merge_only_recovery_skips_source_jobs_and_publishes_a_new_durable_check
 
 
 @pytest.mark.skipif(not shutil.which("bash"), reason="Requires bash")
-def test_worker_shell_invokes_owned_minimum_200_uncapped_pipeline_with_bounded_watchdog(tmp_path):
-    _, script = step("Collect and analyze this owned commander queue")
+def test_worker_shell_invokes_full_owned_preview_collection_with_bounded_watchdog(tmp_path):
+    _, script = step("Collect and store this owned commander queue")
     for name, program in {
         "python": 'import json,sys; print(json.dumps(sys.argv[1:]))',
         "timeout": 'import os,sys; assert sys.argv[1:4]==["--signal=INT","--kill-after=30s","1080s"]; os.execvp(sys.argv[4],sys.argv[4:])',
@@ -238,8 +233,8 @@ def test_worker_shell_invokes_owned_minimum_200_uncapped_pipeline_with_bounded_w
              "COLLECT_SECONDS": "900", "REQUESTS_PER_SECOND": "1.318359375"})
     assert result.returncode == 0, result.stderr
     args = json.loads(result.stdout)
-    for flag, expected in {"--min-total-decks": "200", "--sample-decks": "all", "--max-components": "all",
-                           "--workers": "2", "--preview-workers": "16", "--analysis-workers": "2",
+    assert "--collect-only" in args and "--sample-decks" not in args
+    for flag, expected in {"--workers": "2", "--preview-workers": "16",
                            "--max-runtime-seconds": "900", "--worker-grace-seconds": "120",
                            "--requests-per-second": "1.318359375",
                            "--commander-index": "data/distributed-shared/owned-commander-index.json"}.items():
@@ -265,22 +260,6 @@ def test_legacy_debug_routes_and_watchdog_inherit_distributed_rollout_setting():
     preflight = workflow.split("      - name: Check active collectors and source cooldown\n", 1)[1].split(
         "      - name: Retain a skipped-run summary", 1)[0]
     assert "--route-distributed" in preflight
-    assert '-z "${RECOVERY_RUN_ID}"' in preflight and '-z "${COMMANDER_SLUGS:-}"' in preflight
-    assert '"${MAX_COMMANDERS:-0}" == "0"' in preflight
-    assert '"${SAMPLE_DECKS:-all}" == "all"' in preflight
     assert "coordinate_build_styles.py continue --source-run-id" in workflow
     for name in ("build-commander-styles.yml", "watch-build-styles.yml", "resume-build-styles.yml"):
         assert "vars.BUILD_STYLE_DISTRIBUTED_RUNNERS" in (ROOT / ".github/workflows" / name).read_text()
-
-
-def test_owned_deck_upgrades_are_cache_only_bounded_and_precede_checkpoint():
-    body, script = step("Upgrade saved decks in this owned shard")
-    assert "steps.collect.outcome == 'success'" in body and "inputs.pilot != true" in body
-    assert "continue-on-error: true" in body
-    assert '--build-styles-dir "${STYLES_DIR}"' in script
-    assert all(option in script for option in ("--only-outdated", "--current-discovery-only", "--max-runtime-seconds 900"))
-    assert "--fetch-metadata" not in script and "--scores-only" not in script
-    workflow = WORKFLOW.read_text()
-    assert workflow.index("      - name: Collect and analyze this owned commander queue") < workflow.index(
-        "      - name: Upgrade saved decks in this owned shard") < workflow.index(
-        "      - name: Capture final public egress and checkpoint owned results")
