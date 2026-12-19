@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "source_run_id": 50418484219,
+  "source_run_id": 50421846197,
   "commanders": [
     {
       "completed_at": null,
       "indexed_previews": 36713,
-      "saved_previews": 30041,
+      "saved_previews": 34103,
       "slug": "lathril-blade-of-the-elves",
-      "unavailable_previews": 13,
+      "unavailable_previews": 19,
       "verified_at": "2026-10-21T15:52:15.988879+00:00"
     },
     {
