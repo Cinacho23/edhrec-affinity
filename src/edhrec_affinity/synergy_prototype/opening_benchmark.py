@@ -11,7 +11,7 @@ import re
 
 from ..build_styles.deckbuilding import _is_land, _land_information, _oracle
 from ..build_styles.sources import card_key
-from . import lathril, miles, pantlaza, rog_silas, sita, yshtola
+from . import hakbal, lathril, miles, pantlaza, rog_silas, sita, yshtola, yuna
 from .catalog import card_faces, load_catalog
 from .mana_plan import land_option
 from .yshtola import _mana_value
@@ -42,6 +42,7 @@ class Ramp:
     discount: int
     fetch_basic: bool
     fetch_types: frozenset
+    untap_forest: bool = False
 
 
 def _land(card, text, colors, creature_type):
@@ -72,7 +73,7 @@ def _land(card, text, colors, creature_type):
                 "{2}{g}{g}, {t}: add six {g}." in text and "spend this mana only to cast creature spells" in text)
 
 
-def _ramp(card, text, roles, identity, *, free_commander_colors=frozenset()):
+def _ramp(card, text, roles, identity, *, free_commander_colors=frozenset(), creature_type=None):
     if "Early ramp" not in roles:
         return None
     front = card_faces(card)[0]
@@ -80,6 +81,9 @@ def _ramp(card, text, roles, identity, *, free_commander_colors=frozenset()):
                  if any(color in pip for color in identity))
     permanent = bool(re.search(r"\b(?:Artifact|Creature|Enchantment)\b", front["type_line"].split("—", 1)[0]))
     reduction = re.search(r"(?:creature|dinosaur) spells (?:you cast )?costs? \{(\d+)\} less", text)
+    if creature_type and "Tribal ramp" in roles:
+        reduction = re.search(r"(?:of the chosen type|" + re.escape(creature_type.casefold()) +
+                              r" spells(?: and \w+ spells)?)(?: you cast)? costs? \{(\d+)\} less", text)
     land_search = bool(re.search(r"search your library\b[^.\n]*onto the battlefield", text))
     if land_search and (not permanent or "enters" in text):
         basic = "basic land card" in text
@@ -89,6 +93,8 @@ def _ramp(card, text, roles, identity, *, free_commander_colors=frozenset()):
         return Ramp(int(card["cmc"]), pips, frozenset(), False, 0, int(reduction[1]), False, frozenset())
     if identity == {"G"} and re.search(r"whenever enchanted (?:forest|land) is tapped for mana", text):
         return Ramp(int(card["cmc"]), pips, frozenset(identity), False, 1, 0, False, frozenset())
+    if permanent and re.search(r"(?m)^\{t\}: untap target forest\.", text):
+        return Ramp(int(card["cmc"]), pips, frozenset(), False, 0, 0, False, frozenset(), untap_forest=True)
     if permanent and re.search(r"\{t\}[^:\n]*: add ", text):
         colors = frozenset(card.get("produced_mana", ())) & identity
         if "legendary creatures and planeswalkers you control" in text:
@@ -144,6 +150,7 @@ def _draw_game(cards, rng, pips, mana_value, last_turn, *, commander_cast=True):
     hand, library = library[:7], library[7:]
     board, sources = [], []
     discount = 0
+    forest_untaps = 0
     for turn in range(1, last_turn + 1):
         hand.append(library.pop())
         mana = list(sources)
@@ -174,6 +181,11 @@ def _draw_game(cards, rng, pips, mana_value, last_turn, *, commander_cast=True):
                 mana.append(source)
                 if land.creature_burst:
                     burst_land = land
+        if forest_untaps:
+            forest = max((land for land in board if "forest" in land.types),
+                         key=lambda land: _source_weight(land, sources), default=None)
+            if forest:
+                mana.extend([(forest.colors, forest.restricted, False)] * forest_untaps)
         payment = max(len(pips), mana_value - discount) if commander_cast else mana_value
         if _pays(mana, payment, pips, commander_cast=commander_cast):
             return turn
@@ -189,6 +201,7 @@ def _draw_game(cards, rng, pips, mana_value, last_turn, *, commander_cast=True):
         index, rock = ramp
         hand.pop(index)
         discount += rock.discount
+        forest_untaps += rock.untap_forest
         sources.extend([(rock.colors, rock.restricted, False)] * rock.taps)
         if rock.fetch_basic or rock.fetch_types:
             target = _fetch(library, sources, basic=rock.fetch_basic, types=rock.fetch_types)
@@ -226,7 +239,8 @@ def opening_turns(report, catalog, classify, *, creature_type=None, target_comma
         if _is_land(card):
             entry = (_land(card, text, identity, creature_type), None)
         else:
-            entry = (None, _ramp(card, text, classify(card).roles, identity, free_commander_colors=free_colors))
+            entry = (None, _ramp(card, text, classify(card).roles, identity, free_commander_colors=free_colors,
+                                 creature_type=creature_type))
         cards.extend([entry] * row["quantity"])
     if len(cards) != 100 - len(command_cards):
         raise ValueError("The benchmark expects a complete deck outside the command zone")
@@ -237,8 +251,8 @@ def opening_turns(report, catalog, classify, *, creature_type=None, target_comma
 
 def benchmark(report, catalog, *, trials=6000, seed=197):
     keys = frozenset(card_key(row["name"]) for row in report["deck"]["commanders"])
-    policy = {frozenset(mod.COMMANDER_KEYS): mod for mod in (pantlaza, yshtola, rog_silas, miles, lathril, sita)}[keys]
-    tribe = {pantlaza: "Dinosaur", lathril: "Elf"}.get(policy)
+    policy = {frozenset(mod.COMMANDER_KEYS): mod for mod in (pantlaza, yshtola, rog_silas, miles, lathril, sita, hakbal, yuna)}[keys]
+    tribe = {pantlaza: "Dinosaur", lathril: "Elf", hakbal: "Merfolk"}.get(policy)
     target = rog_silas.SILAS if policy is rog_silas else None
     last_turn = 6 if policy is miles else 5
     turns = opening_turns(report, catalog, policy.classify_spell, creature_type=tribe, target_commander=target,

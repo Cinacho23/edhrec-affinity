@@ -47,6 +47,26 @@ def test_actual_complete_result_roundtrips_with_role_bound_proof(tmp_path):
     assert evidence['early_combos']==[]
 
 
+def test_current_tracker_preserves_combined_combos_and_requires_every_category(tmp_path):
+    s = snapshot()
+    s['groups'][2:4] = [
+        {'heading':'Extra Turn Copying: 0', 'items':[]},
+        {'heading':'Extra Turn Recursion: 0', 'items':[]},
+        {'heading':'Permanent Fast Mana: 0', 'items':[]},
+        {'heading':'2-Card Combos: 1', 'items':[
+            {'text':'Time Warp + Seedborn Muse', 'href':'https://commanderspellbook.com/combo/1-2'}]},
+    ]
+    s.pop('chaining')
+    rating = record_external_validation(deck(), parse(s), tmp_path)
+    evidence = external_restriction_evidence(rating)
+    assert evidence['two_card_combos'] == [['Time Warp', 'Seedborn Muse']]
+    assert evidence['permanent_fast_mana'] == evidence['extra_turn_recursion'] == []
+    assert 'early_combos' not in evidence
+    s['groups'].pop(2)
+    with pytest.raises(ValueError, match='every restriction category'):
+        parse(s)
+
+
 @pytest.mark.parametrize('field,value', [('loading','visible'),('toolError',True),('combosComplete',False),
     ('commanders',['Seedborn Muse'])])
 def test_incomplete_state_or_wrong_roles_rejected(field,value):
@@ -89,9 +109,10 @@ def test_mld_duplicate_raw_matches_deduplicated_after_count_validation():
 
 
 def test_preload_preserves_command_zone_and_slash_spacing():
-    d=deck();d['cards'][2]['name']='Front // Back'
+    d=deck();d['cards'][2]['name']='Front // Back';d['cards'][3]['name']='Summon: Choco/Mog'
     payload=parse_qs(urlparse(deck_url(d)).query)['d'][0]
     assert '1 Front // Back' in payload
+    assert '1 Summon: Choco/Mog' in payload
     assert payload.endswith('~~1 Nemata, Grove Guardian~Z~')
 
 

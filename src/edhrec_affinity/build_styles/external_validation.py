@@ -32,6 +32,13 @@ RESTRICTION_CATEGORIES = (
     "game_changers", "extra_turns", "chaining_extra_turns", "mass_land_denial",
     "early_combos", "late_combos",
 )
+CURRENT_RESTRICTION_CATEGORIES = (
+    "game_changers", "extra_turns", "extra_turn_copying", "extra_turn_recursion",
+    "mass_land_denial", "two_card_combos", "permanent_fast_mana",
+)
+_COMBO_CATEGORIES = {"early_combos", "late_combos", "two_card_combos"}
+_RESTRICTION_SCHEMAS = (set(RESTRICTION_CATEGORIES), set(CURRENT_RESTRICTION_CATEGORIES))
+_ALL_RESTRICTIONS = set.union(*_RESTRICTION_SCHEMAS)
 RESTRICTION_CHECK_METHOD = "edhpowerlevel_page"
 _VALIDATION_DIRECTORY = ContextVar("build_style_validation_directory", default=DEFAULT_VALIDATION_DIRECTORY)
 
@@ -125,9 +132,7 @@ def _strict_json(contents: str) -> Any:
 
 def _check_bracket_restrictions(value: Any, deck_names: set[str]) -> dict:
     """Validate optional observed restrictions against the exact checked list."""
-    single_keys = {"game_changers", "extra_turns", "chaining_extra_turns", "mass_land_denial"}
-    combo_keys = {"early_combos", "late_combos"}
-    if not isinstance(value, dict) or set(value) - single_keys - combo_keys:
+    if not isinstance(value, dict) or set(value) - _ALL_RESTRICTIONS:
         raise ValueError("Invalid external bracket restriction categories")
 
     def names(items: Any, *, combo: bool = False) -> list[str]:
@@ -150,7 +155,7 @@ def _check_bracket_restrictions(value: Any, deck_names: set[str]) -> dict:
 
     result = {}
     for key, entries in value.items():
-        if key in single_keys:
+        if key not in _COMBO_CATEGORIES:
             result[key] = names(entries)
         else:
             if not isinstance(entries, list):
@@ -164,7 +169,7 @@ def _check_restriction_check(value: Any, restrictions: Any, commander_names: Any
     if (not isinstance(value, dict) or value.get("status") != "complete"
             or value.get("method") != RESTRICTION_CHECK_METHOD
             or not isinstance(restrictions, dict)
-            or set(restrictions) != set(RESTRICTION_CATEGORIES)
+            or set(restrictions) not in _RESTRICTION_SCHEMAS
             or not isinstance(value.get("source_script_sha256"), str)
             or not re.fullmatch(r"[a-f0-9]{64}", value["source_script_sha256"])):
         raise ValueError("Complete external restriction checks require all categories and page provenance")

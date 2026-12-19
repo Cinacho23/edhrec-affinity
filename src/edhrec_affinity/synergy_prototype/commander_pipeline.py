@@ -14,14 +14,14 @@ from ..build_styles.collection import archived_previews, deck_dataset_sha256
 from ..build_styles.official_checker import OfficialDeckChecker
 from ..build_styles.pipeline import atomic_json
 from ..synergy_decks.typed_ranker import TypedDeckRanker
-from . import lathril, miles, pantlaza, rog_silas, sita, yshtola
+from . import hakbal, lathril, miles, pantlaza, rog_silas, sita, yshtola, yuna
 from .__main__ import report_for_deck, verify_report
 from .budgets import load_snapshot, playability_status
 from .catalog import load_catalog
 from .refinement import price_deck
 
 
-_COMMANDERS = {policy.COMMANDER_SLUG: policy for policy in (pantlaza, yshtola, rog_silas, miles, lathril, sita)}
+_COMMANDERS = {policy.COMMANDER_SLUG: policy for policy in (pantlaza, yshtola, rog_silas, miles, lathril, sita, hakbal, yuna)}
 
 
 def _read_checkpoint(path, commander_slug):
@@ -117,7 +117,7 @@ def preference(report):
     price = report["pricing"]
     ratio = price["lands_cents"] / price["nonlands_cents"]
     general = mana["early_colored_land_sources_adjusted"]
-    preferred = mana.get("dinosaur_cast_sources_adjusted", mana.get("elf_cast_sources_adjusted", general))
+    preferred = next((value for key, value in mana.items() if key.endswith("_cast_sources_adjusted")), general)
     return (report["deck"]["synergy_score"] + .010 * min(general.values())
             + .004 * min(preferred.values()) - .16 * abs(1 - ratio))
 
@@ -169,16 +169,16 @@ def generate(args, commander):
                 report["synergy"].update(model=commander.MODEL_DESCRIPTION, highlights=commander.game_plan(deck),
                                          summary=commander.SUMMARY)
                 report["pricing"], shopping = price_deck(deck, snapshot)
-                if report["pricing"]["total_cents"] is not None:
-                    reports[digest] = report
-                    atomic_json(output / f"{digest}-shopping.json", shopping)
+                reports[digest] = report
+                atomic_json(output / f"{digest}-shopping.json", shopping)
             eligible = []
             checked = set()
-            print(f"{label}: built {len(reports)} unique, fully priced lists", flush=True)
+            priced = [report for report in reports.values() if report["pricing"]["total_cents"] is not None]
+            print(f"{label}: built {len(reports)} unique lists, {len(priced)} fully priced", flush=True)
             for digest, report in reports.items():
                 report["synergy"]["evaluated_decks"] = len(reports)
                 atomic_json(output / f"{digest}.json", report)
-            for report in _finalists(reports.values()) if args.check else ():
+            for report in _finalists(priced) if args.check else ():
                 digest = report["deck"]["deck_sha256"]
                 if digest in checked:
                     continue

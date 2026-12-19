@@ -4,12 +4,11 @@ from dataclasses import replace
 import math
 import re
 
-from ..build_styles.deckbuilding import _commander_colors, _is_land, _oracle
+from ..build_styles.deckbuilding import _oracle
 from ..build_styles.sources import card_key
 from .catalog import card_faces
-from .construction import ConstructionPolicy, ConstructionSearchError, _deck_result, _pick_spells, _spell, _usable_catalog
-from .mana_plan import build_mana_base
-from .refinement import _evaluate, _refine, land_allocation
+from .construction import ConstructionPolicy, _spell
+from .curated import build_solo_candidates
 from .yshtola import spell_modes
 
 
@@ -26,12 +25,12 @@ MODEL_DESCRIPTION = (
 
 _ELF_TOKEN = re.compile(r"\bcreat(?:e|es)\b[^.\n]{0,125}\belf(?:[ -][a-z]+){0,3} creature tokens?\b")
 _MANY_TOKENS = re.compile(r"\b(?:create (?:two|three|four|five|[2-9]|x|that many)|for each (?:elf|creature))\b")
-_MANA = re.compile(r"^\{t\}: (?:add |for each [^.\n]+, add )([^.\n]+)", re.M)
+_MANA = re.compile(r"^\{t\}(?:, pay 1 life)?: (?:add |for each [^.\n]+, add )([^.\n]+)", re.M)
 _ELF_MANA = re.compile(r"\btap (?:an|one|two|three) untapped (?:elf|elves) you control:\s*add\b"
                         r"|(?:for each (?:elf|creature) (?:you control|on the battlefield)|equal to [^.\n]{0,36}power)")
 _LAND_RAMP = re.compile(r"\bsearch your library for [^\n]{0,125}\b(?:land|forest) cards?[^\n]{0,105}\bonto the battlefield\b")
 _MANA_GATE = re.compile(r"\b(?:among legendary|activate only if|metalcraft|imprint|discard a card|"
-                        r"for each|equal to|spend this mana only to cast (?!creature spells?\b|elf spells?\b))")
+                        r"for each|equal to|where x is|spend this mana only to cast (?!creature spells?\b|elf spells?\b))")
 _NARROW_SUPPORT = re.compile(r"\byou get an emblem\b|\b(?:where x is|for each) [^.\n]{0,30}"
                              r"\b(?:bobbleheads|shrines|gates) you control\b")
 _COMBAT_TARGET = r"\b(?:target (?:legendary )?creature|equipped creature|enchanted creature|(?:other )?elves you control|(?:other )?creatures you control)"
@@ -62,7 +61,7 @@ _EXTRA_CARDS = re.compile(r"\bdraw (?:two|three|four|five|[2-9]|x|that many) car
                           r"|\b(?:whenever|at the beginning)[^.\n]{0,95}\bdraw (?:a|one) card\b")
 _OFF_TRIBE_ENTRY = re.compile(r"\bwhenever (?:an? |another |one or more )(?:nontoken )?"
                              r"(?!(?:elf|elves|creatures?|tokens?|permanents?)\b)[a-z-]+"
-                             r" (?:creatures? )?you control enters?\b")
+                             r" (?:creatures? )?(?:you control )?enters?\b")
 _INTERACTION = re.compile(r"\b(?:destroy|exile) (?:up to (?:one|two) )?target\b[^.\n]{0,55}"
                           r"\b(?:artifact|enchantment|creature|permanent|planeswalker)\b(?! you control)"
                           r"|\btarget (?:player|opponent) sacrifices? (?:a|an|one) (?:non-elf )?creature\b"
@@ -109,18 +108,20 @@ def classify_spell(card, price_cents=0):
     if elf and value <= 3:
         roles.add("Early Elves")
     mana = _MANA.search(text)
+    forest_untap = bool(re.search(r"(?m)^\{t\}: untap target forest\.", text))
     land_ramp = _LAND_RAMP.search(text) and ("Creature" not in types or "enters" in text)
-    elf_mana = elf and _ELF_MANA.search(text) and (mana or " you control: add " in text)
-    if mana or land_ramp or elf_mana:
+    elf_mana = elf and (mana or " you control: add " in text) and (
+        _ELF_MANA.search(text) or "spend this mana only to cast elf spells" in text)
+    if mana or land_ramp or elf_mana or forest_untap:
         roles.add("Mana acceleration")
     if elf_mana:
         roles.add("Elf mana")
     if re.search(r'\belves you control have "\{t\}: add \{[bg]\}', text):
         roles.update(("Elf mana", "Mana acceleration"))
     if (cost and 0 < value <= 3 and "{X}" not in cost
-            and (land_ramp or mana and not (_MANA_GATE.search(mana[1]) or "level up" in text))):
+            and (land_ramp or forest_untap or mana and not (_MANA_GATE.search(mana[1]) or "level up" in text))):
         roles.add("Early ramp")
-        if elf and mana and value <= 2:
+        if elf and (mana or forest_untap) and value <= 2:
             roles.add("Early Elf mana")
     for mode_types, mode_cost, mode_value, mode_text in spell_modes(card):
         mode_text = "\n".join(line for line in mode_text.splitlines() if not _NARROW_SUPPORT.search(line))
@@ -133,6 +134,8 @@ def classify_spell(card, price_cents=0):
                 roles.add("Multiple Elf tokens")
             if any(re.search(r"\b(?:whenever|at the beginning)\b|^\{[^:\n]+:", line) for line in token_lines):
                 roles.add("Repeatable Elf tokens")
+        if elf and "Squad" in card.get("keywords", ()):
+            roles.update(("Elf tokens", "Multiple Elf tokens"))
         combat = "\n".join(line for line in mode_text.splitlines() if not _GATED_COMBAT.search(line))
         connects = _CONNECT.search(combat)
         lure = _LURE.search(combat)
@@ -207,59 +210,20 @@ def land_utility(card):
             + .70 * bool(_ELF_TOKEN.search(text)) + .35 * ("channel —" in text))
 
 
-def build_candidates(catalog, rank, prices, *, profiles=None):
-    colors, _ = _commander_colors(COMMANDER_KEYS, catalog)
-    metadata = {key: card for key, card in _usable_catalog(catalog, colors).items() if key in prices}
-    if not all(key in metadata for key in (*COMMANDER_KEYS, "forest", "swamp")):
-        raise ConstructionSearchError("Lathril needs stocked legal printings of the commander and both basics")
-    spells = {key: classify_spell(card, prices[key]) for key, card in metadata.items()
-              if key not in COMMANDER_KEYS and not _is_land(card)}
-    for land_count, ramp, curve_penalty in (PROFILES if profiles is None else profiles):
-        goals = {"Early ramp": ramp, "Early Elf mana": 5, "Elf creatures": 33, "Elf tokens": 6,
-                 "Early combat setup": 5, "Evasion": 2, "Untap support": 5, "Repeatable untap": 3, "Elf cards": 4, "Card advantage": 6,
-                 "Interaction": 6, "Team protection": 2, "Elf finish": 2}
-        limits = {"Mana acceleration": ramp + 5, "Team untap": 4, "Team pump finish": 4}
-        policy = ConstructionPolicy(goals, limits, classify_spell, _fit, _NOTES,
-                                    "The search pairs Elf density with combat access, token production, untaps, and payoffs.")
-        candidates = {key: replace(spell, efficiency=spell.efficiency - curve_penalty * max(0, metadata[key]["cmc"] - 3))
-                      for key, spell in spells.items()}
-        starts, failures = [], []
-        for start in range(3):
-            try:
-                selected = _pick_spells(candidates, rank, start, policy, spell_slots=99 - land_count, priority_roles=_PRIORITIES)
-            except ConstructionSearchError as error:
-                failures.append({"start": start + 1, "reason": str(error)})
-            else:
-                starts.append(_evaluate(selected, candidates, rank, policy, strategy_bonus=_strategy_bonus))
-        if not starts:
-            print(f"{land_count} lands / {ramp} early ramp: {failures}", flush=True)
-            continue
-        best = max(starts, key=lambda row: row[0])
-        improvements = 0
-        for _ in range(3):
-            revised = _refine(best, candidates, rank, policy, strategy_bonus=_strategy_bonus,
-                              extra_roles=("Early Elves", "Repeatable Elf tokens", "Elf mana", "Team untap", "Elf recovery"))
-            if revised is best:
-                break
-            best = revised
-            improvements += 1
-        fit, selected, scores, coverage = best
-        core = sum(prices[key] for key in (*COMMANDER_KEYS, *selected))
-        for ratio, pressure in ((.85, .27), (1.0, .20), (1.05, .14)):
-            budget = land_allocation(core, ratio, basic_floor=land_count * max(prices["forest"], prices["swamp"]))
-            lands, early, tribal = build_mana_base(metadata, prices, colors, "Elf", budget=budget, count=land_count,
-                                                   price_pressure=pressure, land_utility=land_utility, colorless_utility_slots=2)
-            deck = _deck_result(metadata, COMMANDER_KEYS, lands, early, candidates, selected, scores, fit, coverage,
-                                policy, 3, [round(row[0], 4) for row in starts], failures, improvements, colors)
-            deck["mana_diagnostics"]["elf_cast_sources_adjusted"] = tribal
-            deck["construction"]["spell_role_counts"].update({
-                role: coverage[role] for role in ("Early Elves", "Elf mana", "Combat setup", "Repeatable Elf tokens",
-                                                  "Elf recovery", "Ability haste")
-            })
-            deck["construction"]["land_allocation"] = {
-                "share_of_nonland_price": ratio, "estimated_cents": budget, "nonland_estimated_cents": core,
-            }
-            yield deck
+def _policy(ramp):
+    goals = {"Early ramp": ramp, "Early Elf mana": 5, "Elf creatures": 33, "Elf tokens": 6,
+             "Early combat setup": 5, "Evasion": 2, "Untap support": 5, "Repeatable untap": 3, "Elf cards": 4,
+             "Card advantage": 6, "Interaction": 6, "Team protection": 2, "Elf finish": 2}
+    limits = {"Mana acceleration": ramp + 5, "Team untap": 4, "Team pump finish": 4}
+    return ConstructionPolicy(goals, limits, classify_spell, _fit, _NOTES,
+                              "The search pairs Elf density with combat access, token production, untaps, and payoffs.")
+
+
+def build_candidates(catalog, rank, prices, *, profiles=PROFILES):
+    return build_solo_candidates(
+        catalog, rank, prices, commander=COMMANDER_KEYS, profiles=profiles, policy_for_ramp=_policy,
+        priorities=_PRIORITIES, strategy_bonus=_strategy_bonus, tribe="Elf", land_utility=land_utility, utility_slots=2,
+        extra_roles=("Early Elves", "Repeatable Elf tokens", "Elf mana", "Team untap", "Elf recovery", "Ability haste", "Combat setup"))
 
 
 def game_plan(deck):

@@ -1549,7 +1549,8 @@ def _observed_bracket_restrictions(rating, metadata, *, audited_keys=()):
                      if name in {"early_combos", "late_combos"} else
                      {canonical(card) for card in observed.get(name, [])})
               for name in _SCORE_RESTRICTION_NAMES}
-    complete = external_restriction_evidence(rating) is not None
+    evidence = external_restriction_evidence(rating)
+    complete = evidence is not None and "chaining_extra_turns" in evidence
     if not complete:
         # Historical records used extra_turns for the site's restricted chaining
         # list. Keep their positive evidence without certifying missing groups.

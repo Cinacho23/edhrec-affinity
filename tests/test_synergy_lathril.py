@@ -47,9 +47,11 @@ def test_actual_elf_tokens_and_life_loss_are_distinct_board_payoffs():
 
 def test_other_tribes_do_not_supply_draw_for_lathrils_elf_board():
     beasts = classify_spell(spell("Whenever a Beast you control enters, draw a card."))
+    any_beast = classify_spell(spell("Whenever a Beast enters, you may draw a card."))
     elf_draw = classify_spell(spell("Whenever an Elf you control enters, draw a card."))
     ordinary_draw = classify_spell(spell("When this creature enters, draw a card."))
     assert beasts.roles == {"Early Elves", "Elf creatures"}
+    assert any_beast.roles == beasts.roles
     assert "Card advantage" in elf_draw.roles
     assert "Card advantage" in ordinary_draw.roles
 

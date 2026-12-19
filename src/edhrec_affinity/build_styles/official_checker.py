@@ -16,7 +16,10 @@ import threading
 import time
 from urllib.parse import urlencode, urlparse
 
-from .external_validation import cardlist_hash, record_external_validation, validation_record_key
+from .external_validation import (
+    CURRENT_RESTRICTION_CATEGORIES, RESTRICTION_CATEGORIES, cardlist_hash,
+    record_external_validation, validation_record_key,
+)
 from .sources import card_key
 
 _SOURCE = "edhpowerlevel.com"
@@ -25,7 +28,10 @@ _CATEGORIES = {
     "Extra Turns": "extra_turns", "Mass Land Denial": "mass_land_denial",
     "Early 2-Card Combos": "early_combos", "Late 2-Card Combos": "late_combos",
     "Game Changers": "game_changers",
+    "Extra Turn Copying": "extra_turn_copying", "Extra Turn Recursion": "extra_turn_recursion",
+    "2-Card Combos": "two_card_combos", "Permanent Fast Mana": "permanent_fast_mana",
 }
+_LEGACY_TRACKER_CATEGORIES = set(RESTRICTION_CATEGORIES) - {"chaining_extra_turns"}
 
 
 def _retry_delay(value) -> float:
@@ -89,7 +95,7 @@ def deck_url(deck: dict) -> str:
     validation_record_key(deck)  # Check exact 100 cards and commander roles.
     commanders = {card_key(c['name']) for c in deck['commanders']}
     def line(card):
-        name = re.sub(r"\s*(/+)\s*", r" \1 ", card['name'])
+        name = re.sub(r"\s*(//+)\s*", r" \1 ", card['name'])
         return f"{card.get('quantity', 1)} {name}"
     main = [line(c) for c in deck['cards'] if card_key(c['name']) not in commanders]
     command = [line(c) for c in deck['cards'] if card_key(c['name']) in commanders]
@@ -155,11 +161,12 @@ def parse_observation(deck: dict, snapshot: dict, *, source_url: str, script_sha
             restrictions[category] = combos
         else:
             restrictions[category] = list(dict.fromkeys(canonical(i['text']) for i in group['items']))
-    if set(restrictions) != set(_CATEGORIES.values()) or not isinstance(snapshot.get('chaining'), list):
+    if set(restrictions) == _LEGACY_TRACKER_CATEGORIES and isinstance(snapshot.get('chaining'), list):
+        restrictions['chaining_extra_turns'] = list(dict.fromkeys(canonical(n) for n in snapshot['chaining']))
+        if not set(restrictions['chaining_extra_turns']).issubset(restrictions['extra_turns']):
+            raise ValueError('EDHPowerLevel extra-turn tracker is inconsistent')
+    elif set(restrictions) != set(CURRENT_RESTRICTION_CATEGORIES):
         raise ValueError('EDHPowerLevel did not expose every restriction category')
-    restrictions['chaining_extra_turns'] = list(dict.fromkeys(canonical(n) for n in snapshot['chaining']))
-    if not set(restrictions['chaining_extra_turns']).issubset(restrictions['extra_turns']):
-        raise ValueError('EDHPowerLevel extra-turn tracker is inconsistent')
     bracket = re.search(r'Recommended Bracket:\s*([1-5])(?!\d)', snapshot.get('details', ''))
     power = snapshot.get('power', '')
     playability = snapshot.get('playability', '')
@@ -295,7 +302,9 @@ class OfficialDeckChecker:
                 if parsed.hostname == _SOURCE and re.fullmatch(r'/js/main-[\w-]+\.js', parsed.path):
                     try:
                         body = response.body()
-                        if b'bracket-tracker' in body and b'Restricted Extra Turn Cards' in body:
+                        legacy_tracker = b'Restricted Extra Turn Cards' in body
+                        current_tracker = b'Permanent Fast Mana' in body and b'Extra Turn Copying' in body
+                        if b'bracket-tracker' in body and (legacy_tracker or current_tracker):
                             scripts[response.url] = hashlib.sha256(body).hexdigest()
                     except Exception:
                         pass

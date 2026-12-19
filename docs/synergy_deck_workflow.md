@@ -153,6 +153,21 @@ Seven swaps made the list more directly useful to Lathril. Beast Whisperer repla
 
 The revised list has 35 lands at **$212.27** and nonlands at **$227.68** using the same Card Kingdom snapshot. The 12,000-draw benchmark cast Lathril by turn four in **78.9%** of draws. EDHPowerLevel checked the exact list at **7.18 power** and **77.4% playability**. Seedborn Muse is its sole Game Changer, and the combo check found no complete matches. The deck fits **Bracket 3 · Clash**. Its reviewed hash starts with `66c0a6d2e51a`. [Wizards’ bracket update](https://magic.wizards.com/en/news/announcements/commander-brackets-beta-update-december-14-2026) · [Published Lathril deck](https://cinacho23.github.io/edhrec-affinity/#/synergy-deck?commander=lathril-blade-of-the-elves)
 
+### December 19 Lathril rebuild
+
+The latest durable checkpoint had 2,027 preview files, including 36,692 loaded Lathril previews from 36,713 indexed decks. Historical observations contributed 73 more parsed previews. After deduplication and eligibility checks, 36,734 distinct Lathril lists entered the training arm. The 51,841-parameter models used 1,373,565 lists with Lathril and 1,336,831 in the control. On the same 1,200 held-out queries, top-ten inclusion recall was 53.3% and 54.3% respectively. The model trained with Lathril had the higher mean reciprocal rank, 0.2845 versus 0.2776. [Frozen collector run](https://github.com/Cinacho23/edhrec-affinity/actions/runs/50433894534)
+
+The search generated fresh lists across seven land counts for each arm. The per-card review removed Beast-dependent draw, redundant menace, and a search for a second copy of a singleton. It kept Taunting Elf and Ochran Assassin for combat, added repeatable Elf-based value and recovery, and tested color-fixing swaps. The selected list has 48 Elf creatures outside the command zone and both Quest for Renewal and Seedborn Muse to ready the board on opponents’ turns.
+
+| Checked list | Lands | Land subtotal | Nonland subtotal | EDHPowerLevel power | Playability | Lathril by turn four |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Previous published list, repriced | 35 | $216.17 | $234.34 | 7.18 | 77.4% | 80.4% |
+| December 19 rebuild | 34 | $194.93 | $231.06 | 7.18 | 76.3% | 76.6% |
+| Same rebuilt spells with pricier fixing | 34 | $215.97 | $231.06 | 7.21 | 76.5% | 76.8% |
+| Model without Lathril lists, comparable land count | 34 | $184.18 | $181.04 | 6.56 | 77.8% | |
+
+The opening comparison uses 12,000 draws per reviewed list and includes Arbor Elf’s Forest requirement. The selected mana base saves $21.04 against the pricier version of the same spell core, with a 0.2-point difference in simulated turn-four casts. The published list’s hash starts with `f132a219313c`, and its score and bracket were checked after the final changes. [Published Lathril deck](https://cinacho23.github.io/edhrec-affinity/#/synergy-deck?commander=lathril-blade-of-the-elves)
+
 ## Sita Varma, Masked Racer adaptation
 
 Sita adds counters to herself as exhaust resolves, then can give the other creatures her resulting power as their base power and toughness for that turn. Score early evasive bodies, repeatable token sources, mana that can pay for a larger X, and ways to increase Sita’s power before that resolution. Copy effects must work with an activated ability from a colored commander creature. Elvish Refueler can reopen an exhaust ability once on each of your turns. A blink can reset Sita’s exhaust by bringing her back as a new permanent. [Aetherdrift release notes](https://magic.wizards.com/en/news/feature/aetherdrift-release-notes)

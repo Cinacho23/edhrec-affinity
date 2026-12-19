@@ -1,1 +1,1942 @@
-{"schema_version":1,"generated_at":"2026-12-16T02:45:19.872797+00:00","deck":{"status":"generated","name":"Lathril, Blade of the Elves","card_count":100,"commanders":[{"name":"Lathril, Blade of the Elves","quantity":1,"type_line":"Legendary Creature — Elf Noble","mana_cost":"{2}{B}{G}","mana_value":4.0,"roles":["Commander"],"primary_role":"Commander","oracle_id":"9b568c34-ba0a-44a7-a0ee-bee3a37b3396","synergy_score":null,"synergy_signal":null,"scryfall_uri":"https://scryfall.com/card/fdn/242/lathril-blade-of-the-elves?utm_source=api","image_url":"https://cards.scryfall.io/normal/front/8/d/8d4e5480-a287-4a25-b855-a26dae555b1c.jpg?1783909053"}],"cards":[{"name":"Lathril, Blade of the Elves","quantity":1,"type_line":"Legendary Creature — Elf Noble","mana_cost":"{2}{B}{G}","mana_value":4.0,"roles":["Commander"],"primary_role":"Commander","oracle_id":"9b568c34-ba0a-44a7-a0ee-bee3a37b3396","synergy_score":null,"synergy_signal":null,"scryfall_uri":"https://scryfall.com/card/fdn/242/lathril-blade-of-the-elves?utm_source=api","image_url":"https://cards.scryfall.io/normal/front/8/d/8d4e5480-a287-4a25-b855-a26dae555b1c.jpg?1783909053"},{"name":"Bloodstained Mire","quantity":1,"type_line":"Land","mana_cost":"","mana_value":0.0,"roles":["Lands"],"primary_role":"Lands","oracle_id":"fc0707c7-d504-4ccf-a0d2-3eb6e26e7a57","synergy_score":null,"synergy_signal":null,"scryfall_uri":"https://scryfall.com/card/mh3/216/bloodstained-mire?utm_source=api"},{"name":"Blooming Marsh","quantity":1,"type_line":"Land","mana_cost":"","mana_value":0.0,"roles":["Lands"],"primary_role":"Lands","oracle_id":"66fa2326-1b5d-41fb-b919-83bf9f383577","synergy_score":null,"synergy_signal":null,"scryfall_uri":"https://scryfall.com/card/otj/266/blooming-marsh?utm_source=api"},{"name":"City of Brass","quantity":1,"type_line":"Land","mana_cost":"","mana_value":0.0,"roles":["Lands"],"primary_role":"Lands","oracle_id":"f25351e3-539b-4bbc-b92d-6480acf4d722","synergy_score":null,"synergy_signal":null,"scryfall_uri":"https://scryfall.com/card/tmc/62/city-of-brass?utm_source=api"},{"name":"Command Tower","quantity":1,"type_line":"Land","mana_cost":"","mana_value":0.0,"roles":["Lands"],"primary_role":"Lands","oracle_id":"0895c9b7-ae7d-4bb3-af17-3b75deb50a25","synergy_score":null,"synergy_signal":null,"scryfall_uri":"https://scryfall.com/card/trc/521/command-tower?utm_source=api"},{"name":"Darkbore Pathway // Slitherbore Pathway","quantity":1,"type_line":"Land // Land","mana_cost":"","mana_value":0.0,"roles":["Lands"],"primary_role":"Lands","oracle_id":"868e6e68-4367-4073-a864-235d5961ae56","synergy_score":null,"synergy_signal":null,"scryfall_uri":"https://scryfall.com/card/khm/254/darkbore-pathway-slitherbore-pathway?utm_source=api"},{"name":"Deathcap Glade","quantity":1,"type_line":"Land","mana_cost":"","mana_value":0.0,"roles":["Lands"],"primary_role":"Lands","oracle_id":"f6d24565-5b32-4eff-b2e0-6e2c25516ff0","synergy_score":null,"synergy_signal":null,"scryfall_uri":"https://scryfall.com/card/sos/253/deathcap-glade?utm_source=api"},{"name":"Exotic Orchard","quantity":1,"type_line":"Land","mana_cost":"","mana_value":0.0,"roles":["Lands"],"primary_role":"Lands","oracle_id":"27b047e3-0d41-45e2-98e9-9391d7923a1e","synergy_score":null,"synergy_signal":null,"scryfall_uri":"https://scryfall.com/card/trc/528/exotic-orchard?utm_source=api"},{"name":"Forest","quantity":9,"type_line":"Basic Land — Forest","mana_cost":"","mana_value":0.0,"roles":["Lands"],"primary_role":"Lands","oracle_id":"b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6","synergy_score":null,"synergy_signal":null,"scryfall_uri":"https://scryfall.com/card/mdd/301/forest?utm_source=api"},{"name":"Llanowar Wastes","quantity":1,"type_line":"Land","mana_cost":"","mana_value":0.0,"roles":["Lands"],"primary_role":"Lands","oracle_id":"32116127-cf96-4a1b-8896-a1ebc087b597","synergy_score":null,"synergy_signal":null,"scryfall_uri":"https://scryfall.com/card/soc/383/llanowar-wastes?utm_source=api"},{"name":"Nurturing Peatland","quantity":1,"type_line":"Land","mana_cost":"","mana_value":0.0,"roles":["Lands"],"primary_role":"Lands","oracle_id":"8ed932ff-986c-4592-ad70-53b3fac80d69","synergy_score":null,"synergy_signal":null,"scryfall_uri":"https://scryfall.com/card/mh1/243/nurturing-peatland?utm_source=api"},{"name":"Overgrown Tomb","quantity":1,"type_line":"Land — Swamp Forest","mana_cost":"","mana_value":0.0,"roles":["Lands"],"primary_role":"Lands","oracle_id":"975ec9a3-6f20-4177-8211-82526e092538","synergy_score":null,"synergy_signal":null,"scryfall_uri":"https://scryfall.com/card/trk/289/overgrown-tomb?utm_source=api"},{"name":"Polluted Delta","quantity":1,"type_line":"Land","mana_cost":"","mana_value":0.0,"roles":["Lands"],"primary_role":"Lands","oracle_id":"ef86989d-ce80-4e55-aece-7d11710eeffa","synergy_score":null,"synergy_signal":null,"scryfall_uri":"https://scryfall.com/card/mh3/224/polluted-delta?utm_source=api"},{"name":"Shizo, Death's Storehouse","quantity":1,"type_line":"Legendary Land","mana_cost":"","mana_value":0.0,"roles":["Lands"],"primary_role":"Lands","oracle_id":"008f2698-1721-45a3-8353-10f2f400dc8f","synergy_score":null,"synergy_signal":null,"scryfall_uri":"https://scryfall.com/card/dmc/233/shizo-deaths-storehouse?utm_source=api"},{"name":"Starting Town","quantity":1,"type_line":"Land — Town","mana_cost":"","mana_value":0.0,"roles":["Lands"],"primary_role":"Lands","oracle_id":"d04e0975-f401-41b8-a9db-9bcf9cbbce66","synergy_score":null,"synergy_signal":null,"scryfall_uri":"https://scryfall.com/card/fin/289/starting-town?utm_source=api"},{"name":"Swamp","quantity":8,"type_line":"Basic Land — Swamp","mana_cost":"","mana_value":0.0,"roles":["Lands"],"primary_role":"Lands","oracle_id":"56719f6a-1a6c-4c0a-8d21-18f7d7350b68","synergy_score":null,"synergy_signal":null,"scryfall_uri":"https://scryfall.com/card/mdd/296/swamp?utm_source=api"},{"name":"Undergrowth Stadium","quantity":1,"type_line":"Land","mana_cost":"","mana_value":0.0,"roles":["Lands"],"primary_role":"Lands","oracle_id":"7c69f718-acc8-4851-8e5d-0cbaaa86192c","synergy_score":null,"synergy_signal":null,"scryfall_uri":"https://scryfall.com/card/tmc/80/undergrowth-stadium?utm_source=api"},{"name":"Windswept Heath","quantity":1,"type_line":"Land","mana_cost":"","mana_value":0.0,"roles":["Lands"],"primary_role":"Lands","oracle_id":"29737a60-3ebd-40d9-b935-c4f54b90d45d","synergy_score":null,"synergy_signal":null,"scryfall_uri":"https://scryfall.com/card/mh3/235/windswept-heath?utm_source=api"},{"name":"Wirewood Lodge","quantity":1,"type_line":"Land","mana_cost":"","mana_value":0.0,"roles":["Lands"],"primary_role":"Lands","oracle_id":"1275653f-de4e-4fe9-aad8-88555fa11680","synergy_score":null,"synergy_signal":null,"scryfall_uri":"https://scryfall.com/card/evg/27/wirewood-lodge?utm_source=api"},{"name":"Wooded Foothills","quantity":1,"type_line":"Land","mana_cost":"","mana_value":0.0,"roles":["Lands"],"primary_role":"Lands","oracle_id":"6587a463-a108-4854-b6d1-944e89b8c8a4","synergy_score":null,"synergy_signal":null,"scryfall_uri":"https://scryfall.com/card/mh3/236/wooded-foothills?utm_source=api"},{"name":"Woodland Cemetery","quantity":1,"type_line":"Land","mana_cost":"","mana_value":0.0,"roles":["Lands"],"primary_role":"Lands","oracle_id":"c9fe1383-1331-4a58-a45a-3320250221a9","synergy_score":null,"synergy_signal":null,"scryfall_uri":"https://scryfall.com/card/soc/424/woodland-cemetery?utm_source=api"},{"name":"Beast Whisperer","quantity":1,"type_line":"Creature — Elf Druid","mana_cost":"{2}{G}{G}","mana_value":4.0,"roles":["Card advantage","Elf creatures"],"primary_role":"Card advantage","oracle_id":"5da7eea8-bb9e-47ce-a554-8a1ee058bd7a","synergy_score":1.1804,"synergy_signal":null,"scryfall_uri":"https://scryfall.com/card/clu/158/beast-whisperer?utm_source=api"},{"name":"Boreal Druid","quantity":1,"type_line":"Snow Creature — Elf Druid","mana_cost":"{G}","mana_value":1.0,"roles":["Early Elf mana","Early Elves","Early ramp","Elf creatures","Mana acceleration"],"primary_role":"Early Elf mana","oracle_id":"2fcc69ff-8ab5-4e14-afe3-db892049a872","synergy_score":2.172,"synergy_signal":"Accelerates Lathril while adding an Elf to the board for her drain.","scryfall_uri":"https://scryfall.com/card/csp/105/boreal-druid?utm_source=api"},{"name":"Deathrite Shaman","quantity":1,"type_line":"Creature — Elf Shaman","mana_cost":"{B/G}","mana_value":1.0,"roles":["Early Elves","Elf creatures","Interaction"],"primary_role":"Early Elves","oracle_id":"22f1a4a4-c423-4d1c-8775-0ed604a9fa51","synergy_score":1.3669,"synergy_signal":null,"scryfall_uri":"https://scryfall.com/card/rvr/175/deathrite-shaman?utm_source=api"},{"name":"Dionus, Elvish Archdruid","quantity":1,"type_line":"Legendary Creature — Elf Druid","mana_cost":"{3}{G}","mana_value":4.0,"roles":["Repeatable untap","Untap support","Elf creatures","Team untap"],"primary_role":"Repeatable untap","oracle_id":"d5e5cf55-eb9e-4f01-9056-791215411b27","synergy_score":1.9156,"synergy_signal":"Can ready Lathril or the Elf team again on later turns.","scryfall_uri":"https://scryfall.com/card/j25/52/dionus-elvish-archdruid?utm_source=api"},{"name":"Down in the Valley","quantity":1,"type_line":"Enchantment — Saga","mana_cost":"{2}{G}","mana_value":3.0,"roles":["Elf tokens","Combat setup","Elf anthem","Early combat setup","Repeatable Elf tokens"],"primary_role":"Elf tokens","oracle_id":"e3491542-569e-48a8-b625-fa7c4aa2792a","synergy_score":2.4298,"synergy_signal":"Adds Elves for tribal payoffs and Lathril’s tap cost.","scryfall_uri":"https://scryfall.com/card/hob/124/down-in-the-valley?utm_source=api"},{"name":"Dwynen's Elite","quantity":1,"type_line":"Creature — Elf Warrior","mana_cost":"{1}{G}","mana_value":2.0,"roles":["Elf tokens","Early Elves","Elf creatures"],"primary_role":"Elf tokens","oracle_id":"3d4a7dd3-9258-4bd1-adc4-08f0205e196a","synergy_score":1.66,"synergy_signal":"Adds Elves for tribal payoffs and Lathril’s tap cost.","scryfall_uri":"https://scryfall.com/card/fdn/218/dwynens-elite?utm_source=api"},{"name":"Dwynen, Gilt-Leaf Daen","quantity":1,"type_line":"Legendary Creature — Elf Warrior","mana_cost":"{2}{G}{G}","mana_value":4.0,"roles":["Combat setup","Elf anthem","Elf creatures"],"primary_role":"Combat setup","oracle_id":"30d0d75f-e94c-460b-b957-9f1d655c0f65","synergy_score":2.1506,"synergy_signal":"Helps Lathril connect or increases the number of tokens she makes when she does.","scryfall_uri":"https://scryfall.com/card/fdn/217/dwynen-gilt-leaf-daen?utm_source=api"},{"name":"Eclipsed Elf","quantity":1,"type_line":"Creature — Elf Scout","mana_cost":"{B/G}{B/G}{B/G}","mana_value":3.0,"roles":["Elf cards","Early Elves","Elf creatures"],"primary_role":"Elf cards","oracle_id":"7c89ef4d-b375-4644-ac8b-034effdbe98c","synergy_score":1.574,"synergy_signal":"Refills your hand or keeps Elf spells available after building a board.","scryfall_uri":"https://scryfall.com/card/ecl/218/eclipsed-elf?utm_source=api"},{"name":"Elves of Deep Shadow","quantity":1,"type_line":"Creature — Elf Druid","mana_cost":"{G}","mana_value":1.0,"roles":["Early Elf mana","Early Elves","Early ramp","Elf creatures","Mana acceleration"],"primary_role":"Early Elf mana","oracle_id":"20347559-95a9-4689-bb79-c5bb3809b719","synergy_score":2.2013,"synergy_signal":"Accelerates Lathril while adding an Elf to the board for her drain.","scryfall_uri":"https://scryfall.com/card/ddj/47/elves-of-deep-shadow?utm_source=api"},{"name":"Elvish Archdruid","quantity":1,"type_line":"Creature — Elf Druid","mana_cost":"{1}{G}{G}","mana_value":3.0,"roles":["Elf mana","Combat setup","Elf anthem","Early Elves","Early combat setup","Elf creatures","Mana acceleration"],"primary_role":"Elf mana","oracle_id":"6e2c2423-d854-4478-99e6-64f29851f026","synergy_score":3.0277,"synergy_signal":"Uses the Elf board to make mana for more threats or protection.","scryfall_uri":"https://scryfall.com/card/hoc/204/elvish-archdruid?utm_source=api"},{"name":"Elvish Mystic","quantity":1,"type_line":"Creature — Elf Druid","mana_cost":"{G}","mana_value":1.0,"roles":["Early Elf mana","Early Elves","Early ramp","Elf creatures","Mana acceleration"],"primary_role":"Early Elf mana","oracle_id":"3f3b2c10-21f8-4e13-be83-4ef3fa36e123","synergy_score":2.3381,"synergy_signal":"Accelerates Lathril while adding an Elf to the board for her drain.","scryfall_uri":"https://scryfall.com/card/hoc/205/elvish-mystic?utm_source=api"},{"name":"Elvish Promenade","quantity":1,"type_line":"Kindred Sorcery — Elf","mana_cost":"{3}{G}","mana_value":4.0,"roles":["Elf tokens","Multiple Elf tokens"],"primary_role":"Elf tokens","oracle_id":"7df3e379-c217-416e-a1c8-46338608c49e","synergy_score":1.5302,"synergy_signal":"Adds Elves for tribal payoffs and Lathril’s tap cost.","scryfall_uri":"https://scryfall.com/card/khc/59/elvish-promenade?utm_source=api"},{"name":"Elvish Warmaster","quantity":1,"type_line":"Creature — Elf Warrior","mana_cost":"{1}{G}","mana_value":2.0,"roles":["Elf tokens","Combat setup","Elf anthem","Early Elves","Early combat setup","Elf creatures","Repeatable Elf tokens"],"primary_role":"Elf tokens","oracle_id":"bda83ef4-e345-495d-878c-4da171f997ba","synergy_score":3.3509,"synergy_signal":"Adds Elves for tribal payoffs and Lathril’s tap cost.","scryfall_uri":"https://scryfall.com/card/khm/167/elvish-warmaster?utm_source=api"},{"name":"Ezuri, Renegade Leader","quantity":1,"type_line":"Legendary Creature — Elf Warrior","mana_cost":"{1}{G}{G}","mana_value":3.0,"roles":["Combat setup","Elf finish","Elf anthem","Early Elves","Early combat setup","Elf creatures","Evasion","Team pump finish"],"primary_role":"Combat setup","oracle_id":"6734497c-16f0-4c4b-ba24-337333511fc6","synergy_score":3.2079,"synergy_signal":"Helps Lathril connect or increases the number of tokens she makes when she does.","scryfall_uri":"https://scryfall.com/card/ddu/1/ezuri-renegade-leader?utm_source=api"},{"name":"Fyndhorn Elves","quantity":1,"type_line":"Creature — Elf Druid","mana_cost":"{G}","mana_value":1.0,"roles":["Early Elf mana","Early Elves","Early ramp","Elf creatures","Mana acceleration"],"primary_role":"Early Elf mana","oracle_id":"df317532-7d36-40fd-938f-e972749c8792","synergy_score":2.2579,"synergy_signal":"Accelerates Lathril while adding an Elf to the board for her drain.","scryfall_uri":"https://scryfall.com/card/cmr/228/fyndhorn-elves?utm_source=api"},{"name":"Galadhrim Brigade","quantity":1,"type_line":"Creature — Elf Soldier","mana_cost":"{2}{G}","mana_value":3.0,"roles":["Combat setup","Elf anthem","Early Elves","Early combat setup","Elf creatures"],"primary_role":"Combat setup","oracle_id":"da4bf807-93f3-41b7-8bfd-aa63a551754e","synergy_score":1.7318,"synergy_signal":"Helps Lathril connect or increases the number of tokens she makes when she does.","scryfall_uri":"https://scryfall.com/card/ltc/502/galadhrim-brigade?utm_source=api"},{"name":"Garruk Wildspeaker","quantity":1,"type_line":"Legendary Planeswalker — Garruk","mana_cost":"{2}{G}{G}","mana_value":4.0,"roles":["Combat setup","Elf finish","Evasion","Team pump finish"],"primary_role":"Combat setup","oracle_id":"186b4def-4fff-4a2b-bcbf-5318b0ac5fa9","synergy_score":1.9723,"synergy_signal":"Helps Lathril connect or increases the number of tokens she makes when she does.","scryfall_uri":"https://scryfall.com/card/cmd/157/garruk-wildspeaker?utm_source=api"},{"name":"Garruk's Uprising","quantity":1,"type_line":"Enchantment","mana_cost":"{2}{G}","mana_value":3.0,"roles":["Combat setup","Card advantage","Early combat setup","Evasion"],"primary_role":"Combat setup","oracle_id":"3127ae9b-a7a7-43ec-89d7-688f8445b33d","synergy_score":1.724,"synergy_signal":"Helps Lathril connect or increases the number of tokens she makes when she does.","scryfall_uri":"https://scryfall.com/card/ecc/109/garruks-uprising?utm_source=api"},{"name":"Glaring Spotlight","quantity":1,"type_line":"Artifact","mana_cost":"{1}","mana_value":1.0,"roles":["Combat setup","Team protection","Commander protection","Early combat setup","Evasion"],"primary_role":"Combat setup","oracle_id":"21570481-190e-4cfa-a5fd-a0642e2af569","synergy_score":2.0273,"synergy_signal":"Helps Lathril connect or increases the number of tokens she makes when she does.","scryfall_uri":"https://scryfall.com/card/gtc/229/glaring-spotlight?utm_source=api"},{"name":"Glissa Sunslayer","quantity":1,"type_line":"Legendary Creature — Phyrexian Zombie Elf","mana_cost":"{1}{B}{G}","mana_value":3.0,"roles":["Early Elves","Elf creatures","Interaction"],"primary_role":"Early Elves","oracle_id":"8859a692-d107-4de2-9110-4681fc2761c7","synergy_score":1.487,"synergy_signal":null,"scryfall_uri":"https://scryfall.com/card/ecc/122/glissa-sunslayer?utm_source=api"},{"name":"Gnarlroot Trapper","quantity":1,"type_line":"Creature — Elf Druid","mana_cost":"{B}","mana_value":1.0,"roles":["Early Elves","Elf creatures"],"primary_role":"Early Elves","oracle_id":"d3cc22ea-2ccf-409b-b471-51adb63c7fda","synergy_score":1.5075,"synergy_signal":null,"scryfall_uri":"https://scryfall.com/card/ori/100/gnarlroot-trapper?utm_source=api"},{"name":"Golgari Charm","quantity":1,"type_line":"Instant","mana_cost":"{B}{G}","mana_value":2.0,"roles":["Team protection","Interaction"],"primary_role":"Team protection","oracle_id":"f0ab7166-9fcf-46e5-af2c-b7f628db4789","synergy_score":2.1652,"synergy_signal":"Keeps the team through applicable removal and board wipes.","scryfall_uri":"https://scryfall.com/card/uma/201/golgari-charm?utm_source=api"},{"name":"Harald, King of Skemfar","quantity":1,"type_line":"Legendary Creature — Elf Warrior","mana_cost":"{1}{B}{G}","mana_value":3.0,"roles":["Elf cards","Early Elves","Elf creatures"],"primary_role":"Elf cards","oracle_id":"0089b07c-7f47-4a9a-9fb7-cc38ec9d7bcd","synergy_score":1.6117,"synergy_signal":"Refills your hand or keeps Elf spells available after building a board.","scryfall_uri":"https://scryfall.com/card/khm/212/harald-king-of-skemfar?utm_source=api"},{"name":"Herd Heirloom","quantity":1,"type_line":"Artifact","mana_cost":"{1}{G}","mana_value":2.0,"roles":["Card advantage","Early ramp","Mana acceleration"],"primary_role":"Card advantage","oracle_id":"78b6dd40-c182-4037-a4d3-9fd012b2c584","synergy_score":0.8777,"synergy_signal":null,"scryfall_uri":"https://scryfall.com/card/tdm/144/herd-heirloom?utm_source=api"},{"name":"Heroic Intervention","quantity":1,"type_line":"Instant","mana_cost":"{1}{G}","mana_value":2.0,"roles":["Team protection"],"primary_role":"Team protection","oracle_id":"24882fa2-3fe9-4c1b-aa3d-0e6488b9db27","synergy_score":1.3561,"synergy_signal":"Keeps the team through applicable removal and board wipes.","scryfall_uri":"https://scryfall.com/card/trc/465/heroic-intervention?utm_source=api"},{"name":"High Perfect Morcant","quantity":1,"type_line":"Legendary Creature — Elf Noble","mana_cost":"{2}{B}{G}","mana_value":4.0,"roles":["Elf creatures"],"primary_role":"Elf creatures","oracle_id":"dd27c5fa-4355-4e5c-8219-b74cfe209da0","synergy_score":1.6639,"synergy_signal":null,"scryfall_uri":"https://scryfall.com/card/ecl/229/high-perfect-morcant?utm_source=api"},{"name":"Imperious Perfect","quantity":1,"type_line":"Creature — Elf Warrior","mana_cost":"{2}{G}","mana_value":3.0,"roles":["Elf tokens","Combat setup","Elf anthem","Early Elves","Early combat setup","Elf creatures","Repeatable Elf tokens"],"primary_role":"Elf tokens","oracle_id":"3fa71348-fa4d-4f39-a451-cf1570591991","synergy_score":3.3411,"synergy_signal":"Adds Elves for tribal payoffs and Lathril’s tap cost.","scryfall_uri":"https://scryfall.com/card/fdn/719/imperious-perfect?utm_source=api"},{"name":"Joraga Treespeaker","quantity":1,"type_line":"Creature — Elf Druid","mana_cost":"{G}","mana_value":1.0,"roles":["Elf mana","Early Elves","Elf creatures","Mana acceleration"],"primary_role":"Elf mana","oracle_id":"a011aefe-5853-4435-b686-179e931ba897","synergy_score":1.8824,"synergy_signal":"Uses the Elf board to make mana for more threats or protection.","scryfall_uri":"https://scryfall.com/card/roe/190/joraga-treespeaker?utm_source=api"},{"name":"Joraga Warcaller","quantity":1,"type_line":"Creature — Elf Warrior","mana_cost":"{G}","mana_value":1.0,"roles":["Combat setup","Elf anthem","Early Elves","Early combat setup","Elf creatures"],"primary_role":"Combat setup","oracle_id":"8959a147-75b1-4f4a-a699-cb354ff55e59","synergy_score":2.1338,"synergy_signal":"Helps Lathril connect or increases the number of tokens she makes when she does.","scryfall_uri":"https://scryfall.com/card/cma/120/joraga-warcaller?utm_source=api"},{"name":"Leaf Gilder","quantity":1,"type_line":"Creature — Elf Druid","mana_cost":"{1}{G}","mana_value":2.0,"roles":["Early Elf mana","Early Elves","Early ramp","Elf creatures","Mana acceleration"],"primary_role":"Early Elf mana","oracle_id":"61324e37-4b79-4325-bf46-621b4270afe2","synergy_score":1.9479,"synergy_signal":"Accelerates Lathril while adding an Elf to the board for her drain.","scryfall_uri":"https://scryfall.com/card/jmp/408/leaf-gilder?utm_source=api"},{"name":"Leaf-Crowned Visionary","quantity":1,"type_line":"Creature — Elf Druid","mana_cost":"{G}{G}","mana_value":2.0,"roles":["Combat setup","Elf cards","Elf anthem","Early Elves","Early combat setup","Elf creatures"],"primary_role":"Combat setup","oracle_id":"ef693b9f-11e3-49bf-8387-b8f480b9007a","synergy_score":3.0065,"synergy_signal":"Helps Lathril connect or increases the number of tokens she makes when she does.","scryfall_uri":"https://scryfall.com/card/j25/683/leaf-crowned-visionary?utm_source=api"},{"name":"Llanowar Dead","quantity":1,"type_line":"Creature — Zombie Elf","mana_cost":"{B}{G}","mana_value":2.0,"roles":["Early Elf mana","Early Elves","Early ramp","Elf creatures","Mana acceleration"],"primary_role":"Early Elf mana","oracle_id":"3a48541a-240b-4406-945c-1d0d032eca25","synergy_score":2.0581,"synergy_signal":"Accelerates Lathril while adding an Elf to the board for her drain.","scryfall_uri":"https://scryfall.com/card/apc/109/llanowar-dead?utm_source=api"},{"name":"Llanowar Elves","quantity":1,"type_line":"Creature — Elf Druid","mana_cost":"{G}","mana_value":1.0,"roles":["Early Elf mana","Early Elves","Early ramp","Elf creatures","Mana acceleration"],"primary_role":"Early Elf mana","oracle_id":"68954295-54e3-4303-a6bc-fc4547a4e3a3","synergy_score":2.3352,"synergy_signal":"Accelerates Lathril while adding an Elf to the board for her drain.","scryfall_uri":"https://scryfall.com/card/fdn/227/llanowar-elves?utm_source=api"},{"name":"Llanowar Mentor","quantity":1,"type_line":"Creature — Elf Spellshaper","mana_cost":"{G}","mana_value":1.0,"roles":["Elf tokens","Early Elves","Elf creatures","Repeatable Elf tokens"],"primary_role":"Elf tokens","oracle_id":"bc7b6508-6522-4772-93b0-3985e7e75048","synergy_score":1.7852,"synergy_signal":"Adds Elves for tribal payoffs and Lathril’s tap cost.","scryfall_uri":"https://scryfall.com/card/tsr/216/llanowar-mentor?utm_source=api"},{"name":"Lys Alana Huntmaster","quantity":1,"type_line":"Creature — Elf Warrior","mana_cost":"{2}{G}{G}","mana_value":4.0,"roles":["Elf tokens","Elf creatures","Repeatable Elf tokens"],"primary_role":"Elf tokens","oracle_id":"3f3439e1-75ce-482d-881f-836492dca6e9","synergy_score":2.4083,"synergy_signal":"Adds Elves for tribal payoffs and Lathril’s tap cost.","scryfall_uri":"https://scryfall.com/card/khc/67/lys-alana-huntmaster?utm_source=api"},{"name":"Marwyn, the Nurturer","quantity":1,"type_line":"Legendary Creature — Elf Druid","mana_cost":"{2}{G}","mana_value":3.0,"roles":["Elf mana","Early Elves","Elf creatures","Mana acceleration"],"primary_role":"Elf mana","oracle_id":"ee35de1c-aef1-4bd4-85fd-fe77bc927790","synergy_score":2.1114,"synergy_signal":"Uses the Elf board to make mana for more threats or protection.","scryfall_uri":"https://scryfall.com/card/j25/687/marwyn-the-nurturer?utm_source=api"},{"name":"Miara, Thorn of the Glade","quantity":1,"type_line":"Legendary Creature — Elf Scout","mana_cost":"{1}{B}","mana_value":2.0,"roles":["Elf cards","Early Elves","Elf creatures"],"primary_role":"Elf cards","oracle_id":"6895d7a2-264b-4731-9294-c02e1e220384","synergy_score":2.0447,"synergy_signal":"Refills your hand or keeps Elf spells available after building a board.","scryfall_uri":"https://scryfall.com/card/khc/51/miara-thorn-of-the-glade?utm_source=api"},{"name":"Morcant's Loyalist","quantity":1,"type_line":"Creature — Elf Warrior","mana_cost":"{1}{B}{G}","mana_value":3.0,"roles":["Combat setup","Elf recovery","Elf anthem","Early Elves","Early combat setup","Elf creatures"],"primary_role":"Combat setup","oracle_id":"b2c30683-cc7f-4341-add1-b08cb9b93eeb","synergy_score":3.0921,"synergy_signal":"Helps Lathril connect or increases the number of tokens she makes when she does.","scryfall_uri":"https://scryfall.com/card/ecl/236/morcants-loyalist?utm_source=api"},{"name":"Nath of the Gilt-Leaf","quantity":1,"type_line":"Legendary Creature — Elf Warrior","mana_cost":"{3}{B}{G}","mana_value":5.0,"roles":["Elf tokens","Elf creatures","Repeatable Elf tokens"],"primary_role":"Elf tokens","oracle_id":"87a44a87-a2a5-4193-a163-e4846e5b8387","synergy_score":1.8375,"synergy_signal":"Adds Elves for tribal payoffs and Lathril’s tap cost.","scryfall_uri":"https://scryfall.com/card/c16/213/nath-of-the-gilt-leaf?utm_source=api"},{"name":"Oak Street Innkeeper","quantity":1,"type_line":"Creature — Elf","mana_cost":"{2}{G}","mana_value":3.0,"roles":["Commander protection","Early Elves","Elf creatures"],"primary_role":"Commander protection","oracle_id":"1fa94925-04e5-4073-91af-1857dbc09991","synergy_score":1.5835,"synergy_signal":null,"scryfall_uri":"https://scryfall.com/card/rtr/131/oak-street-innkeeper?utm_source=api"},{"name":"Priest of Titania","quantity":1,"type_line":"Creature — Elf Druid","mana_cost":"{1}{G}","mana_value":2.0,"roles":["Elf mana","Early Elves","Elf creatures","Mana acceleration"],"primary_role":"Elf mana","oracle_id":"3a198a16-17b9-481e-b516-5bc945c7e247","synergy_score":1.628,"synergy_signal":"Uses the Elf board to make mana for more threats or protection.","scryfall_uri":"https://scryfall.com/card/mh3/286/priest-of-titania?utm_source=api"},{"name":"Putrefy","quantity":1,"type_line":"Instant","mana_cost":"{1}{B}{G}","mana_value":3.0,"roles":["Interaction"],"primary_role":"Interaction","oracle_id":"9b271430-f53d-42d6-a547-2f286dd9bcb6","synergy_score":1.3775,"synergy_signal":null,"scryfall_uri":"https://scryfall.com/card/ecc/131/putrefy?utm_source=api"},{"name":"Quirion Ranger","quantity":1,"type_line":"Creature — Elf Ranger","mana_cost":"{G}","mana_value":1.0,"roles":["Repeatable untap","Untap support","Early Elves","Elf creatures"],"primary_role":"Repeatable untap","oracle_id":"3ecaefc8-ead2-47a3-a7ea-b030faab65a7","synergy_score":1.5699,"synergy_signal":"Can ready Lathril or the Elf team again on later turns.","scryfall_uri":"https://scryfall.com/card/mh2/285/quirion-ranger?utm_source=api"},{"name":"Rancor","quantity":1,"type_line":"Enchantment — Aura","mana_cost":"{G}","mana_value":1.0,"roles":["Combat setup","Early combat setup","Evasion"],"primary_role":"Combat setup","oracle_id":"9d2d6479-531c-4ce1-b52b-00e36fa63b64","synergy_score":0.917,"synergy_signal":"Helps Lathril connect or increases the number of tokens she makes when she does.","scryfall_uri":"https://scryfall.com/card/2x2/156/rancor?utm_source=api"},{"name":"Reclamation Sage","quantity":1,"type_line":"Creature — Elf Shaman","mana_cost":"{2}{G}","mana_value":3.0,"roles":["Early Elves","Elf creatures","Interaction"],"primary_role":"Early Elves","oracle_id":"032ec6e2-6cc3-4a97-9cc7-3233f5e11904","synergy_score":1.4724,"synergy_signal":null,"scryfall_uri":"https://scryfall.com/card/fdn/231/reclamation-sage?utm_source=api"},{"name":"Return of the Wildspeaker","quantity":1,"type_line":"Instant","mana_cost":"{4}{G}","mana_value":5.0,"roles":["Combat setup","Elf finish","Card advantage","Team pump finish"],"primary_role":"Combat setup","oracle_id":"2b76f9e9-cd28-4eaf-8674-215c34263f96","synergy_score":1.819,"synergy_signal":"Helps Lathril connect or increases the number of tokens she makes when she does.","scryfall_uri":"https://scryfall.com/card/ecc/115/return-of-the-wildspeaker?utm_source=api"},{"name":"Saryth, the Viper's Fang","quantity":1,"type_line":"Legendary Creature — Human Warlock","mana_cost":"{2}{G}{G}","mana_value":4.0,"roles":["Repeatable untap","Untap support","Commander protection"],"primary_role":"Repeatable untap","oracle_id":"4e07a0b3-f340-4ed1-a8a9-c25fe6f37fb3","synergy_score":1.5702,"synergy_signal":"Can ready Lathril or the Elf team again on later turns.","scryfall_uri":"https://scryfall.com/card/mkc/185/saryth-the-vipers-fang?utm_source=api"},{"name":"Seedborn Muse","quantity":1,"type_line":"Creature — Spirit","mana_cost":"{3}{G}{G}","mana_value":5.0,"roles":["Repeatable untap","Untap support","Team untap"],"primary_role":"Repeatable untap","oracle_id":"463865bc-087e-477b-9e86-84e77f1ad931","synergy_score":1.614,"synergy_signal":"Can ready Lathril or the Elf team again on later turns.","scryfall_uri":"https://scryfall.com/card/tdc/268/seedborn-muse?utm_source=api"},{"name":"Seeker of Skybreak","quantity":1,"type_line":"Creature — Elf","mana_cost":"{1}{G}","mana_value":2.0,"roles":["Repeatable untap","Untap support","Early Elves","Elf creatures"],"primary_role":"Repeatable untap","oracle_id":"704723f3-0490-4d96-930a-aacc6d19ba8d","synergy_score":1.4909,"synergy_signal":"Can ready Lathril or the Elf team again on later turns.","scryfall_uri":"https://scryfall.com/card/7ed/268/seeker-of-skybreak?utm_source=api"},{"name":"Shaman of the Pack","quantity":1,"type_line":"Creature — Elf Shaman","mana_cost":"{1}{B}{G}","mana_value":3.0,"roles":["Elf finish","Early Elves","Elf creatures"],"primary_role":"Elf finish","oracle_id":"39c7d2cc-4fd1-4f1a-be1a-a6ae56d2356d","synergy_score":2.1048,"synergy_signal":"Converts a developed Elf board into a closing attack or direct life loss.","scryfall_uri":"https://scryfall.com/card/khc/92/shaman-of-the-pack?utm_source=api"},{"name":"Skemfar Avenger","quantity":1,"type_line":"Creature — Elf Berserker","mana_cost":"{1}{B}","mana_value":2.0,"roles":["Elf cards","Card advantage","Early Elves","Elf creatures"],"primary_role":"Elf cards","oracle_id":"47c67df1-52f5-459f-b83e-6b971be9b294","synergy_score":2.1914,"synergy_signal":"Refills your hand or keeps Elf spells available after building a board.","scryfall_uri":"https://scryfall.com/card/khm/109/skemfar-avenger?utm_source=api"},{"name":"Skemfar Shadowsage","quantity":1,"type_line":"Creature — Elf Cleric","mana_cost":"{3}{B}","mana_value":4.0,"roles":["Elf finish","Elf creatures"],"primary_role":"Elf finish","oracle_id":"496ecb73-f508-4ac7-b101-23e03404580f","synergy_score":1.5218,"synergy_signal":"Converts a developed Elf board into a closing attack or direct life loss.","scryfall_uri":"https://scryfall.com/card/j25/489/skemfar-shadowsage?utm_source=api"},{"name":"Taunting Elf","quantity":1,"type_line":"Creature — Elf","mana_cost":"{G}","mana_value":1.0,"roles":["Combat setup","Early Elves","Early combat setup","Elf creatures","Evasion"],"primary_role":"Combat setup","oracle_id":"aef07e62-ac7f-4a5b-9732-136052d88a06","synergy_score":2.0005,"synergy_signal":"Helps Lathril connect or increases the number of tokens she makes when she does.","scryfall_uri":"https://scryfall.com/card/ons/290/taunting-elf?utm_source=api"},{"name":"Timberwatch Elf","quantity":1,"type_line":"Creature — Elf","mana_cost":"{2}{G}","mana_value":3.0,"roles":["Combat setup","Early Elves","Early combat setup","Elf creatures"],"primary_role":"Combat setup","oracle_id":"50cee3ac-cba0-4abb-babf-de1928b1590e","synergy_score":0.6836,"synergy_signal":"Helps Lathril connect or increases the number of tokens she makes when she does.","scryfall_uri":"https://scryfall.com/card/khc/76/timberwatch-elf?utm_source=api"},{"name":"Tyvar Kell","quantity":1,"type_line":"Legendary Planeswalker — Tyvar","mana_cost":"{2}{G}{G}","mana_value":4.0,"roles":["Elf mana","Elf tokens","Repeatable untap","Untap support","Mana acceleration"],"primary_role":"Elf mana","oracle_id":"14c8a590-88ec-4982-ad7b-36a219ff6de7","synergy_score":2.9454,"synergy_signal":"Uses the Elf board to make mana for more threats or protection.","scryfall_uri":"https://scryfall.com/card/j25/734/tyvar-kell?utm_source=api"},{"name":"Tyvar, Jubilant Brawler","quantity":1,"type_line":"Legendary Planeswalker — Tyvar","mana_cost":"{1}{B}{G}","mana_value":3.0,"roles":["Repeatable untap","Untap support","Ability haste"],"primary_role":"Repeatable untap","oracle_id":"848c2b8f-8086-4047-8ad0-24b701dc4d0d","synergy_score":1.9634,"synergy_signal":"Can ready Lathril or the Elf team again on later turns.","scryfall_uri":"https://scryfall.com/card/one/218/tyvar-jubilant-brawler?utm_source=api"},{"name":"Tyvar, the Pummeler","quantity":1,"type_line":"Legendary Creature — Elf Warrior","mana_cost":"{1}{G}{G}","mana_value":3.0,"roles":["Combat setup","Elf finish","Early Elves","Early combat setup","Elf creatures","Team pump finish"],"primary_role":"Combat setup","oracle_id":"5a242eab-204c-4411-860f-c0f3582a8f38","synergy_score":1.9272,"synergy_signal":"Helps Lathril connect or increases the number of tokens she makes when she does.","scryfall_uri":"https://scryfall.com/card/dsk/202/tyvar-the-pummeler?utm_source=api"},{"name":"Vitalize","quantity":1,"type_line":"Instant","mana_cost":"{G}","mana_value":1.0,"roles":["Untap support","Team untap"],"primary_role":"Untap support","oracle_id":"cd3226c6-bd47-4246-8ab3-01316c5d1809","synergy_score":1.5857,"synergy_signal":"Can untap Lathril or a key mana creature.","scryfall_uri":"https://scryfall.com/card/6ed/265/vitalize?utm_source=api"},{"name":"Wirewood Elf","quantity":1,"type_line":"Creature — Elf Druid","mana_cost":"{1}{G}","mana_value":2.0,"roles":["Early Elf mana","Early Elves","Early ramp","Elf creatures","Mana acceleration"],"primary_role":"Early Elf mana","oracle_id":"4aab6794-506f-413c-91e0-d886e0019dce","synergy_score":1.9365,"synergy_signal":"Accelerates Lathril while adding an Elf to the board for her drain.","scryfall_uri":"https://scryfall.com/card/ons/301/wirewood-elf?utm_source=api"},{"name":"Wirewood Hivemaster","quantity":1,"type_line":"Creature — Elf","mana_cost":"{1}{G}","mana_value":2.0,"roles":["Early Elves","Elf creatures"],"primary_role":"Early Elves","oracle_id":"20339b68-b617-45a6-b569-cc6231641e88","synergy_score":1.9092,"synergy_signal":null,"scryfall_uri":"https://scryfall.com/card/lgn/145/wirewood-hivemaster?utm_source=api"},{"name":"Wirewood Symbiote","quantity":1,"type_line":"Creature — Insect","mana_cost":"{G}","mana_value":1.0,"roles":["Repeatable untap","Untap support"],"primary_role":"Repeatable untap","oracle_id":"67a52a74-9474-4f4e-8785-6ff54078a8ca","synergy_score":1.0893,"synergy_signal":"Can ready Lathril or the Elf team again on later turns.","scryfall_uri":"https://scryfall.com/card/mh3/288/wirewood-symbiote?utm_source=api"},{"name":"Witherbloom Charm","quantity":1,"type_line":"Instant","mana_cost":"{B}{G}","mana_value":2.0,"roles":["Card advantage","Interaction"],"primary_role":"Card advantage","oracle_id":"ee1db746-f5c1-4dce-82eb-24b273cc9507","synergy_score":1.6118,"synergy_signal":null,"scryfall_uri":"https://scryfall.com/card/sos/244/witherbloom-charm?utm_source=api"},{"name":"Wolverine Riders","quantity":1,"type_line":"Creature — Elf Warrior","mana_cost":"{4}{G}{G}","mana_value":6.0,"roles":["Elf tokens","Elf creatures","Repeatable Elf tokens"],"primary_role":"Elf tokens","oracle_id":"09070db6-01f6-4a8a-b167-a7825e6959f4","synergy_score":1.8103,"synergy_signal":"Adds Elves for tribal payoffs and Lathril’s tap cost.","scryfall_uri":"https://scryfall.com/card/khc/14/wolverine-riders?utm_source=api"},{"name":"Woodland Mystic","quantity":1,"type_line":"Creature — Elf Druid","mana_cost":"{1}{G}","mana_value":2.0,"roles":["Early Elf mana","Early Elves","Early ramp","Elf creatures","Mana acceleration"],"primary_role":"Early Elf mana","oracle_id":"6996c354-d3fa-40c3-8534-27d2f5b74756","synergy_score":2.0131,"synergy_signal":"Accelerates Lathril while adding an Elf to the board for her drain.","scryfall_uri":"https://scryfall.com/card/m20/344/woodland-mystic?utm_source=api"}],"deck_text":"1 Lathril, Blade of the Elves *CMDR*\n1 Bloodstained Mire\n1 Blooming Marsh\n1 City of Brass\n1 Command Tower\n1 Darkbore Pathway // Slitherbore Pathway\n1 Deathcap Glade\n1 Exotic Orchard\n9 Forest\n1 Llanowar Wastes\n1 Nurturing Peatland\n1 Overgrown Tomb\n1 Polluted Delta\n1 Shizo, Death's Storehouse\n1 Starting Town\n8 Swamp\n1 Undergrowth Stadium\n1 Windswept Heath\n1 Wirewood Lodge\n1 Wooded Foothills\n1 Woodland Cemetery\n1 Beast Whisperer\n1 Boreal Druid\n1 Deathrite Shaman\n1 Dionus, Elvish Archdruid\n1 Down in the Valley\n1 Dwynen's Elite\n1 Dwynen, Gilt-Leaf Daen\n1 Eclipsed Elf\n1 Elves of Deep Shadow\n1 Elvish Archdruid\n1 Elvish Mystic\n1 Elvish Promenade\n1 Elvish Warmaster\n1 Ezuri, Renegade Leader\n1 Fyndhorn Elves\n1 Galadhrim Brigade\n1 Garruk Wildspeaker\n1 Garruk's Uprising\n1 Glaring Spotlight\n1 Glissa Sunslayer\n1 Gnarlroot Trapper\n1 Golgari Charm\n1 Harald, King of Skemfar\n1 Herd Heirloom\n1 Heroic Intervention\n1 High Perfect Morcant\n1 Imperious Perfect\n1 Joraga Treespeaker\n1 Joraga Warcaller\n1 Leaf Gilder\n1 Leaf-Crowned Visionary\n1 Llanowar Dead\n1 Llanowar Elves\n1 Llanowar Mentor\n1 Lys Alana Huntmaster\n1 Marwyn, the Nurturer\n1 Miara, Thorn of the Glade\n1 Morcant's Loyalist\n1 Nath of the Gilt-Leaf\n1 Oak Street Innkeeper\n1 Priest of Titania\n1 Putrefy\n1 Quirion Ranger\n1 Rancor\n1 Reclamation Sage\n1 Return of the Wildspeaker\n1 Saryth, the Viper's Fang\n1 Seedborn Muse\n1 Seeker of Skybreak\n1 Shaman of the Pack\n1 Skemfar Avenger\n1 Skemfar Shadowsage\n1 Taunting Elf\n1 Timberwatch Elf\n1 Tyvar Kell\n1 Tyvar, Jubilant Brawler\n1 Tyvar, the Pummeler\n1 Vitalize\n1 Wirewood Elf\n1 Wirewood Hivemaster\n1 Wirewood Symbiote\n1 Witherbloom Charm\n1 Wolverine Riders\n1 Woodland Mystic\n","export_text":"1 Lathril, Blade of the Elves *CMDR*\n1 Bloodstained Mire\n1 Blooming Marsh\n1 City of Brass\n1 Command Tower\n1 Darkbore Pathway // Slitherbore Pathway\n1 Deathcap Glade\n1 Exotic Orchard\n9 Forest\n1 Llanowar Wastes\n1 Nurturing Peatland\n1 Overgrown Tomb\n1 Polluted Delta\n1 Shizo, Death's Storehouse\n1 Starting Town\n8 Swamp\n1 Undergrowth Stadium\n1 Windswept Heath\n1 Wirewood Lodge\n1 Wooded Foothills\n1 Woodland Cemetery\n1 Beast Whisperer\n1 Boreal Druid\n1 Deathrite Shaman\n1 Dionus, Elvish Archdruid\n1 Down in the Valley\n1 Dwynen's Elite\n1 Dwynen, Gilt-Leaf Daen\n1 Eclipsed Elf\n1 Elves of Deep Shadow\n1 Elvish Archdruid\n1 Elvish Mystic\n1 Elvish Promenade\n1 Elvish Warmaster\n1 Ezuri, Renegade Leader\n1 Fyndhorn Elves\n1 Galadhrim Brigade\n1 Garruk Wildspeaker\n1 Garruk's Uprising\n1 Glaring Spotlight\n1 Glissa Sunslayer\n1 Gnarlroot Trapper\n1 Golgari Charm\n1 Harald, King of Skemfar\n1 Herd Heirloom\n1 Heroic Intervention\n1 High Perfect Morcant\n1 Imperious Perfect\n1 Joraga Treespeaker\n1 Joraga Warcaller\n1 Leaf Gilder\n1 Leaf-Crowned Visionary\n1 Llanowar Dead\n1 Llanowar Elves\n1 Llanowar Mentor\n1 Lys Alana Huntmaster\n1 Marwyn, the Nurturer\n1 Miara, Thorn of the Glade\n1 Morcant's Loyalist\n1 Nath of the Gilt-Leaf\n1 Oak Street Innkeeper\n1 Priest of Titania\n1 Putrefy\n1 Quirion Ranger\n1 Rancor\n1 Reclamation Sage\n1 Return of the Wildspeaker\n1 Saryth, the Viper's Fang\n1 Seedborn Muse\n1 Seeker of Skybreak\n1 Shaman of the Pack\n1 Skemfar Avenger\n1 Skemfar Shadowsage\n1 Taunting Elf\n1 Timberwatch Elf\n1 Tyvar Kell\n1 Tyvar, Jubilant Brawler\n1 Tyvar, the Pummeler\n1 Vitalize\n1 Wirewood Elf\n1 Wirewood Hivemaster\n1 Wirewood Symbiote\n1 Witherbloom Charm\n1 Wolverine Riders\n1 Woodland Mystic\n","synergy_score":2.0637,"validation":{"valid":true,"checks":{"card_count":true,"commander_identity":true,"metadata_complete":true,"color_identity":true,"singleton":true,"commander_legality":true,"legal_catalog":true},"errors":[],"external_rating":{"schema_version":1,"deck_sha256":"66c0a6d2e51a58f4a20e58cc16fba9f1c852c6e88bf218f52a0262e1f3ca584c","source":"edhpowerlevel.com","checked_at":"2026-12-16T02:46:36.814496+00:00","card_count":100,"playability_pct":77.4,"bracket":3,"source_url":"https://edhpowerlevel.com/?d=1+Bloodstained+Mire~1+Blooming+Marsh~1+City+of+Brass~1+Command+Tower~1+Darkbore+Pathway+%2F%2F+Slitherbore+Pathway~1+Deathcap+Glade~1+Exotic+Orchard~9+Forest~1+Llanowar+Wastes~1+Nurturing+Peatland~1+Overgrown+Tomb~1+Polluted+Delta~1+Shizo%2C+Death%27s+Storehouse~1+Starting+Town~8+Swamp~1+Undergrowth+Stadium~1+Windswept+Heath~1+Wirewood+Lodge~1+Wooded+Foothills~1+Woodland+Cemetery~1+Beast+Whisperer~1+Boreal+Druid~1+Deathrite+Shaman~1+Dionus%2C+Elvish+Archdruid~1+Down+in+the+Valley~1+Dwynen%27s+Elite~1+Dwynen%2C+Gilt-Leaf+Daen~1+Eclipsed+Elf~1+Elves+of+Deep+Shadow~1+Elvish+Archdruid~1+Elvish+Mystic~1+Elvish+Promenade~1+Elvish+Warmaster~1+Ezuri%2C+Renegade+Leader~1+Fyndhorn+Elves~1+Galadhrim+Brigade~1+Garruk+Wildspeaker~1+Garruk%27s+Uprising~1+Glaring+Spotlight~1+Glissa+Sunslayer~1+Gnarlroot+Trapper~1+Golgari+Charm~1+Harald%2C+King+of+Skemfar~1+Herd+Heirloom~1+Heroic+Intervention~1+High+Perfect+Morcant~1+Imperious+Perfect~1+Joraga+Treespeaker~1+Joraga+Warcaller~1+Leaf+Gilder~1+Leaf-Crowned+Visionary~1+Llanowar+Dead~1+Llanowar+Elves~1+Llanowar+Mentor~1+Lys+Alana+Huntmaster~1+Marwyn%2C+the+Nurturer~1+Miara%2C+Thorn+of+the+Glade~1+Morcant%27s+Loyalist~1+Nath+of+the+Gilt-Leaf~1+Oak+Street+Innkeeper~1+Priest+of+Titania~1+Putrefy~1+Quirion+Ranger~1+Rancor~1+Reclamation+Sage~1+Return+of+the+Wildspeaker~1+Saryth%2C+the+Viper%27s+Fang~1+Seedborn+Muse~1+Seeker+of+Skybreak~1+Shaman+of+the+Pack~1+Skemfar+Avenger~1+Skemfar+Shadowsage~1+Taunting+Elf~1+Timberwatch+Elf~1+Tyvar+Kell~1+Tyvar%2C+Jubilant+Brawler~1+Tyvar%2C+the+Pummeler~1+Vitalize~1+Wirewood+Elf~1+Wirewood+Hivemaster~1+Wirewood+Symbiote~1+Witherbloom+Charm~1+Wolverine+Riders~1+Woodland+Mystic~~1+Lathril%2C+Blade+of+the+Elves~Z~","power_level":"7.18","score_bracket":3,"bracket_restrictions":{"extra_turns":[],"mass_land_denial":[],"early_combos":[],"late_combos":[],"game_changers":["Seedborn Muse"],"chaining_extra_turns":[]},"restriction_check":{"status":"complete","method":"edhpowerlevel_page","source_script_sha256":"e809e542712a177c31e4bc4a728bc4a246d9a2239db1b3578b9e79941e5d3d5a","commander_names":["Lathril, Blade of the Elves"]},"status":"verified"}},"mana_diagnostics":{"land_count":35,"suggested_land_count":34,"average_nonland_mana_value":2.546875,"role_counts":{"Protection":5,"Ramp":18,"Removal":6,"Leftover":25,"Card Advantage":12,"Fast Mana":1,"Recursion":3},"colored_land_sources":{"B":25,"G":25},"colored_source_targets":{"B":25,"G":29},"mana_base_risk":1.09,"structural_risk_score":2.0900000000000003,"interpretation":"Native construction heuristic; lower risk is preferred. This is not an EDHPowerLevel percentage or a playtest result.","early_colored_land_sources_adjusted":{"B":22.5,"G":22.5},"elf_cast_sources_adjusted":{"B":22.5,"G":22.5}},"construction":{"candidate_spell_count":12218,"spell_role_counts":{"Early ramp":10,"Early Elf mana":9,"Elf creatures":46,"Elf tokens":10,"Early combat setup":15,"Evasion":6,"Untap support":9,"Repeatable untap":8,"Elf cards":5,"Card advantage":6,"Interaction":6,"Team protection":3,"Elf finish":6,"Mana acceleration":15,"Team untap":3,"Team pump finish":4,"Time counters":0,"Library setup":0,"Attack setup":0,"Early Elves":38,"Elf mana":5,"Combat setup":18,"Repeatable Elf tokens":7,"Elf recovery":1,"Ability haste":1},"spell_role_targets":{"Early ramp":9,"Early Elf mana":5,"Elf creatures":33,"Elf tokens":6,"Early combat setup":5,"Evasion":2,"Untap support":5,"Repeatable untap":3,"Elf cards":4,"Card advantage":6,"Interaction":6,"Team protection":2,"Elf finish":2},"spell_role_limits":{"Mana acceleration":14,"Team untap":4,"Team pump finish":4},"color_identity":["B","G"],"search_starts":1,"candidate_fit_scores":[2.0637],"accepted_refinements":1,"failed_starts":[],"score_explanation":"Re-evaluated with the saved neural ranker and corrected roles after reviewing the published deck for false positives.","land_allocation":{"share_of_nonland_price":0.9323,"estimated_cents":21227,"nonland_estimated_cents":22768}},"deck_sha256":"66c0a6d2e51a58f4a20e58cc16fba9f1c852c6e88bf218f52a0262e1f3ca584c"},"synergy":{"summary":"Ramp with Elves, turn Lathril’s combat damage into more Elves, then use the board for mana, attacks, or her table-wide drain.","highlights":[{"title":"Develop the Elf board","description":"Start with a cheap mana Elf and a route to both colors. Priest of Titania and Elvish Archdruid scale with the board, and Beast Whisperer draws whenever you cast a creature spell."},{"title":"Turn one hit into a team","description":"Attack the same player with Taunting Elf and Lathril to draw eligible blockers away from her. Rancor gives Lathril trample and extra power. Once you know which attackers get through, Timberwatch Elf can increase Lathril’s damage and the number of Elf Warriors she makes."},{"title":"Protect the team and repeat the drain","description":"Hold Heroic Intervention for a destroy effect. When Lathril and ten other Elves are untapped, drain the table. Vitalize, Dionus, and Seedborn Muse can ready the board for another activation. Wirewood Symbiote and Wirewood Lodge can untap a key Elf."}],"model":"The neural ranker scores Oracle text, card types, mana costs, color identity, power, toughness, and collected decklists. The optimizer connects early Elf mana, ways to get Lathril through combat, Elf token production, and ways to untap or reuse the board.","objective_score":2.0637,"evaluated_decks":6,"catalog_cards":32652,"catalog_updated_at":"2026-12-14T10:01:59.718+00:00","seed":42,"epochs":2,"evaluation":{"queries":1200,"max_candidates_per_query":100,"held_out_identities":2038,"neural_context":{"recall_at_10":0.52,"mean_reciprocal_rank":0.2637},"neural_commander_only":{"recall_at_10":0.4275,"mean_reciprocal_rank":0.1784},"text_similarity":{"recall_at_10":0.2633,"mean_reciprocal_rank":0.1235}},"public_index_decks":36461,"current_previews_attempted":6402,"current_previews_loaded":6402,"historical_previews_added":8,"complete_current_index":false,"frozen_preview_count":6410,"target_dataset_sha256":"2a310b8b329fc03b43bce02129adc4e1d43e86a4ac82ce07dd16cbe1826a5fa2","training_decks":974716,"heldout_decks":124693,"target_commander_training_decks":6408,"target_commander_eligible_decks":6408,"target_duplicate_decks":1,"target_unavailable_previews":0,"target_ineligible_decks":1,"target_index_source_at":"2026-12-06T17:04:53.182543+00:00","parameters":51841,"typed_feature_version":1,"training_checkpoint_run_id":49247165932,"opening_benchmark":{"trials":12000,"commander_by_turn_3":46.7,"commander_by_turn_4":78.9,"commander_by_turn_5":85.4}},"external_rating":{"schema_version":1,"deck_sha256":"66c0a6d2e51a58f4a20e58cc16fba9f1c852c6e88bf218f52a0262e1f3ca584c","source":"edhpowerlevel.com","checked_at":"2026-12-16T02:46:36.814496+00:00","card_count":100,"playability_pct":77.4,"bracket":3,"source_url":"https://edhpowerlevel.com/?d=1+Bloodstained+Mire~1+Blooming+Marsh~1+City+of+Brass~1+Command+Tower~1+Darkbore+Pathway+%2F%2F+Slitherbore+Pathway~1+Deathcap+Glade~1+Exotic+Orchard~9+Forest~1+Llanowar+Wastes~1+Nurturing+Peatland~1+Overgrown+Tomb~1+Polluted+Delta~1+Shizo%2C+Death%27s+Storehouse~1+Starting+Town~8+Swamp~1+Undergrowth+Stadium~1+Windswept+Heath~1+Wirewood+Lodge~1+Wooded+Foothills~1+Woodland+Cemetery~1+Beast+Whisperer~1+Boreal+Druid~1+Deathrite+Shaman~1+Dionus%2C+Elvish+Archdruid~1+Down+in+the+Valley~1+Dwynen%27s+Elite~1+Dwynen%2C+Gilt-Leaf+Daen~1+Eclipsed+Elf~1+Elves+of+Deep+Shadow~1+Elvish+Archdruid~1+Elvish+Mystic~1+Elvish+Promenade~1+Elvish+Warmaster~1+Ezuri%2C+Renegade+Leader~1+Fyndhorn+Elves~1+Galadhrim+Brigade~1+Garruk+Wildspeaker~1+Garruk%27s+Uprising~1+Glaring+Spotlight~1+Glissa+Sunslayer~1+Gnarlroot+Trapper~1+Golgari+Charm~1+Harald%2C+King+of+Skemfar~1+Herd+Heirloom~1+Heroic+Intervention~1+High+Perfect+Morcant~1+Imperious+Perfect~1+Joraga+Treespeaker~1+Joraga+Warcaller~1+Leaf+Gilder~1+Leaf-Crowned+Visionary~1+Llanowar+Dead~1+Llanowar+Elves~1+Llanowar+Mentor~1+Lys+Alana+Huntmaster~1+Marwyn%2C+the+Nurturer~1+Miara%2C+Thorn+of+the+Glade~1+Morcant%27s+Loyalist~1+Nath+of+the+Gilt-Leaf~1+Oak+Street+Innkeeper~1+Priest+of+Titania~1+Putrefy~1+Quirion+Ranger~1+Rancor~1+Reclamation+Sage~1+Return+of+the+Wildspeaker~1+Saryth%2C+the+Viper%27s+Fang~1+Seedborn+Muse~1+Seeker+of+Skybreak~1+Shaman+of+the+Pack~1+Skemfar+Avenger~1+Skemfar+Shadowsage~1+Taunting+Elf~1+Timberwatch+Elf~1+Tyvar+Kell~1+Tyvar%2C+Jubilant+Brawler~1+Tyvar%2C+the+Pummeler~1+Vitalize~1+Wirewood+Elf~1+Wirewood+Hivemaster~1+Wirewood+Symbiote~1+Witherbloom+Charm~1+Wolverine+Riders~1+Woodland+Mystic~~1+Lathril%2C+Blade+of+the+Elves~Z~","power_level":"7.18","score_bracket":3,"bracket_restrictions":{"extra_turns":[],"mass_land_denial":[],"early_combos":[],"late_combos":[],"game_changers":["Seedborn Muse"],"chaining_extra_turns":[]},"restriction_check":{"status":"complete","method":"edhpowerlevel_page","source_script_sha256":"e809e542712a177c31e4bc4a728bc4a246d9a2239db1b3578b9e79941e5d3d5a","commander_names":["Lathril, Blade of the Elves"]},"status":"verified"},"external_url":"https://edhpowerlevel.com/?d=1+Bloodstained+Mire~1+Blooming+Marsh~1+City+of+Brass~1+Command+Tower~1+Darkbore+Pathway+%2F%2F+Slitherbore+Pathway~1+Deathcap+Glade~1+Exotic+Orchard~9+Forest~1+Llanowar+Wastes~1+Nurturing+Peatland~1+Overgrown+Tomb~1+Polluted+Delta~1+Shizo%2C+Death%27s+Storehouse~1+Starting+Town~8+Swamp~1+Undergrowth+Stadium~1+Windswept+Heath~1+Wirewood+Lodge~1+Wooded+Foothills~1+Woodland+Cemetery~1+Beast+Whisperer~1+Boreal+Druid~1+Deathrite+Shaman~1+Dionus%2C+Elvish+Archdruid~1+Down+in+the+Valley~1+Dwynen%27s+Elite~1+Dwynen%2C+Gilt-Leaf+Daen~1+Eclipsed+Elf~1+Elves+of+Deep+Shadow~1+Elvish+Archdruid~1+Elvish+Mystic~1+Elvish+Promenade~1+Elvish+Warmaster~1+Ezuri%2C+Renegade+Leader~1+Fyndhorn+Elves~1+Galadhrim+Brigade~1+Garruk+Wildspeaker~1+Garruk%27s+Uprising~1+Glaring+Spotlight~1+Glissa+Sunslayer~1+Gnarlroot+Trapper~1+Golgari+Charm~1+Harald%2C+King+of+Skemfar~1+Herd+Heirloom~1+Heroic+Intervention~1+High+Perfect+Morcant~1+Imperious+Perfect~1+Joraga+Treespeaker~1+Joraga+Warcaller~1+Leaf+Gilder~1+Leaf-Crowned+Visionary~1+Llanowar+Dead~1+Llanowar+Elves~1+Llanowar+Mentor~1+Lys+Alana+Huntmaster~1+Marwyn%2C+the+Nurturer~1+Miara%2C+Thorn+of+the+Glade~1+Morcant%27s+Loyalist~1+Nath+of+the+Gilt-Leaf~1+Oak+Street+Innkeeper~1+Priest+of+Titania~1+Putrefy~1+Quirion+Ranger~1+Rancor~1+Reclamation+Sage~1+Return+of+the+Wildspeaker~1+Saryth%2C+the+Viper%27s+Fang~1+Seedborn+Muse~1+Seeker+of+Skybreak~1+Shaman+of+the+Pack~1+Skemfar+Avenger~1+Skemfar+Shadowsage~1+Taunting+Elf~1+Timberwatch+Elf~1+Tyvar+Kell~1+Tyvar%2C+Jubilant+Brawler~1+Tyvar%2C+the+Pummeler~1+Vitalize~1+Wirewood+Elf~1+Wirewood+Hivemaster~1+Wirewood+Symbiote~1+Witherbloom+Charm~1+Wolverine+Riders~1+Woodland+Mystic~~1+Lathril%2C+Blade+of+the+Elves~Z~","pricing":{"lands_cents":21227,"nonlands_cents":22768,"total_cents":43995,"unpriced":[],"source":"Card Kingdom","source_url":"https://api.cardkingdom.com/api/v2/pricelist","checked_at":"2026-12-14T12:53:35.733473+00:00","source_created_at":"2026-12-14 04:06:43"},"false_positive_review":{"deck_sha256":"66c0a6d2e51a58f4a20e58cc16fba9f1c852c6e88bf218f52a0262e1f3ca584c","previous_deck_sha256":"1e4c7dd0cde82c33d5a1cc9d8ee0cba2ada8c5da8fc5667079a26db55ec67506","reviewed_at":"2026-12-16T02:49:01.507017+00:00","reviewed_cards":100,"changes":[{"removed":"Woodland Liege","added":"Beast Whisperer","reason":"Garruk was the only source of Beast tokens. Beast Whisperer draws when you cast a creature and adds an Elf to the board."},{"removed":"Elvish Clancaller","added":"Priest of Titania","reason":"Singleton leaves Clancaller without a second copy to find. Priest turns the Elf board into green mana."},{"removed":"Emil, Vastlands Roamer","added":"Timberwatch Elf","reason":"Emil needs a counter on Lathril to give her trample. Timberwatch can increase her power directly based on the Elves already in play."},{"removed":"Korozda Guildmage","added":"Taunting Elf","reason":"The Guildmage spends three mana to grant intimidate and makes Saprolings. Taunting Elf can pull blockers away from Lathril when they attack the same player."},{"removed":"Swarm Guildmage","added":"Wirewood Symbiote","reason":"The five-mana team menace ability overlaps with Lathril’s own menace. Symbiote returns an Elf to hand and untaps Lathril or a mana creature."},{"removed":"Waxing Moon","added":"Rancor","reason":"Waxing Moon gives the team trample for one turn. Rancor gives Lathril ongoing trample and another two power. It returns to your hand when it goes from the battlefield to the graveyard."},{"removed":"Bedrock Tortoise","added":"Heroic Intervention","reason":"The Tortoise gives hexproof during your turn. Heroic Intervention can protect the whole Elf board from destroy effects on any turn."}],"retained_notes":{"Herd Heirloom":"It pays for Elf creature spells. Its trample and draw mode needs a creature with at least four power.","Wirewood Hivemaster":"It contributes as an Elf and supplies Insect attackers. Its Insect tokens never pay Lathril’s Elf tap cost."}},"commander_bracket":{"bracket":3,"label":"Bracket 3 · Clash","deck_sha256":"66c0a6d2e51a58f4a20e58cc16fba9f1c852c6e88bf218f52a0262e1f3ca584c","rules_published_at":"2026-12-14","source_url":"https://magic.wizards.com/en/news/announcements/commander-brackets-beta-update-december-14-2026","game_changers":["Seedborn Muse"],"summary":"This Elf deck builds a board before closing with combat damage and repeated life drain. Seedborn Muse is its sole Game Changer under Wizards’ December 14 guidance and untaps the Elf board on opponents’ turns."}}
+{
+    "schema_version": 1,
+    "generated_at": "2026-12-19T16:10:40.740723+00:00",
+    "deck": {
+        "status": "generated",
+        "name": "Lathril, Blade of the Elves",
+        "card_count": 100,
+        "commanders": [
+            {
+                "name": "Lathril, Blade of the Elves",
+                "quantity": 1,
+                "type_line": "Legendary Creature — Elf Noble",
+                "mana_cost": "{2}{B}{G}",
+                "mana_value": 4.0,
+                "roles": [
+                    "Commander"
+                ],
+                "primary_role": "Commander",
+                "oracle_id": "9b568c34-ba0a-44a7-a0ee-bee3a37b3396",
+                "synergy_score": null,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/fdn/242/lathril-blade-of-the-elves?utm_source=api",
+                "image_url": "https://cards.scryfall.io/normal/front/8/d/8d4e5480-a287-4a25-b855-a26dae555b1c.jpg?1783909053"
+            }
+        ],
+        "cards": [
+            {
+                "name": "Lathril, Blade of the Elves",
+                "quantity": 1,
+                "type_line": "Legendary Creature — Elf Noble",
+                "mana_cost": "{2}{B}{G}",
+                "mana_value": 4.0,
+                "roles": [
+                    "Commander"
+                ],
+                "primary_role": "Commander",
+                "oracle_id": "9b568c34-ba0a-44a7-a0ee-bee3a37b3396",
+                "synergy_score": null,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/fdn/242/lathril-blade-of-the-elves?utm_source=api",
+                "image_url": "https://cards.scryfall.io/normal/front/8/d/8d4e5480-a287-4a25-b855-a26dae555b1c.jpg?1783909053"
+            },
+            {
+                "name": "Bloodstained Mire",
+                "quantity": 1,
+                "type_line": "Land",
+                "mana_cost": "",
+                "mana_value": 0.0,
+                "roles": [
+                    "Lands"
+                ],
+                "primary_role": "Lands",
+                "oracle_id": "fc0707c7-d504-4ccf-a0d2-3eb6e26e7a57",
+                "synergy_score": null,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/mh3/216/bloodstained-mire?utm_source=api"
+            },
+            {
+                "name": "Blooming Marsh",
+                "quantity": 1,
+                "type_line": "Land",
+                "mana_cost": "",
+                "mana_value": 0.0,
+                "roles": [
+                    "Lands"
+                ],
+                "primary_role": "Lands",
+                "oracle_id": "66fa2326-1b5d-41fb-b919-83bf9f383577",
+                "synergy_score": null,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/otj/266/blooming-marsh?utm_source=api"
+            },
+            {
+                "name": "City of Brass",
+                "quantity": 1,
+                "type_line": "Land",
+                "mana_cost": "",
+                "mana_value": 0.0,
+                "roles": [
+                    "Lands"
+                ],
+                "primary_role": "Lands",
+                "oracle_id": "f25351e3-539b-4bbc-b92d-6480acf4d722",
+                "synergy_score": null,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/tmc/62/city-of-brass?utm_source=api"
+            },
+            {
+                "name": "Command Tower",
+                "quantity": 1,
+                "type_line": "Land",
+                "mana_cost": "",
+                "mana_value": 0.0,
+                "roles": [
+                    "Lands"
+                ],
+                "primary_role": "Lands",
+                "oracle_id": "0895c9b7-ae7d-4bb3-af17-3b75deb50a25",
+                "synergy_score": null,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/frc/22/command-tower?utm_source=api"
+            },
+            {
+                "name": "Darkbore Pathway // Slitherbore Pathway",
+                "quantity": 1,
+                "type_line": "Land // Land",
+                "mana_cost": "",
+                "mana_value": 0.0,
+                "roles": [
+                    "Lands"
+                ],
+                "primary_role": "Lands",
+                "oracle_id": "868e6e68-4367-4073-a864-235d5961ae56",
+                "synergy_score": null,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/khm/254/darkbore-pathway-slitherbore-pathway?utm_source=api"
+            },
+            {
+                "name": "Deathcap Glade",
+                "quantity": 1,
+                "type_line": "Land",
+                "mana_cost": "",
+                "mana_value": 0.0,
+                "roles": [
+                    "Lands"
+                ],
+                "primary_role": "Lands",
+                "oracle_id": "f6d24565-5b32-4eff-b2e0-6e2c25516ff0",
+                "synergy_score": null,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/sos/253/deathcap-glade?utm_source=api"
+            },
+            {
+                "name": "Exotic Orchard",
+                "quantity": 1,
+                "type_line": "Land",
+                "mana_cost": "",
+                "mana_value": 0.0,
+                "roles": [
+                    "Lands"
+                ],
+                "primary_role": "Lands",
+                "oracle_id": "27b047e3-0d41-45e2-98e9-9391d7923a1e",
+                "synergy_score": null,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/frc/70/exotic-orchard?utm_source=api"
+            },
+            {
+                "name": "Forest",
+                "quantity": 9,
+                "type_line": "Basic Land — Forest",
+                "mana_cost": "",
+                "mana_value": 0.0,
+                "roles": [
+                    "Lands"
+                ],
+                "primary_role": "Lands",
+                "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+                "synergy_score": null,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/mdd/301/forest?utm_source=api"
+            },
+            {
+                "name": "Llanowar Wastes",
+                "quantity": 1,
+                "type_line": "Land",
+                "mana_cost": "",
+                "mana_value": 0.0,
+                "roles": [
+                    "Lands"
+                ],
+                "primary_role": "Lands",
+                "oracle_id": "32116127-cf96-4a1b-8896-a1ebc087b597",
+                "synergy_score": null,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/soc/383/llanowar-wastes?utm_source=api"
+            },
+            {
+                "name": "Nurturing Peatland",
+                "quantity": 1,
+                "type_line": "Land",
+                "mana_cost": "",
+                "mana_value": 0.0,
+                "roles": [
+                    "Lands"
+                ],
+                "primary_role": "Lands",
+                "oracle_id": "8ed932ff-986c-4592-ad70-53b3fac80d69",
+                "synergy_score": null,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/mh1/243/nurturing-peatland?utm_source=api"
+            },
+            {
+                "name": "Overgrown Tomb",
+                "quantity": 1,
+                "type_line": "Land — Swamp Forest",
+                "mana_cost": "",
+                "mana_value": 0.0,
+                "roles": [
+                    "Lands"
+                ],
+                "primary_role": "Lands",
+                "oracle_id": "975ec9a3-6f20-4177-8211-82526e092538",
+                "synergy_score": null,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/trk/289/overgrown-tomb?utm_source=api"
+            },
+            {
+                "name": "Polluted Delta",
+                "quantity": 1,
+                "type_line": "Land",
+                "mana_cost": "",
+                "mana_value": 0.0,
+                "roles": [
+                    "Lands"
+                ],
+                "primary_role": "Lands",
+                "oracle_id": "ef86989d-ce80-4e55-aece-7d11710eeffa",
+                "synergy_score": null,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/mh3/224/polluted-delta?utm_source=api"
+            },
+            {
+                "name": "Shizo, Death's Storehouse",
+                "quantity": 1,
+                "type_line": "Legendary Land",
+                "mana_cost": "",
+                "mana_value": 0.0,
+                "roles": [
+                    "Lands"
+                ],
+                "primary_role": "Lands",
+                "oracle_id": "008f2698-1721-45a3-8353-10f2f400dc8f",
+                "synergy_score": null,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/dmc/233/shizo-deaths-storehouse?utm_source=api"
+            },
+            {
+                "name": "Swamp",
+                "quantity": 8,
+                "type_line": "Basic Land — Swamp",
+                "mana_cost": "",
+                "mana_value": 0.0,
+                "roles": [
+                    "Lands"
+                ],
+                "primary_role": "Lands",
+                "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+                "synergy_score": null,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/mdd/296/swamp?utm_source=api"
+            },
+            {
+                "name": "Undergrowth Stadium",
+                "quantity": 1,
+                "type_line": "Land",
+                "mana_cost": "",
+                "mana_value": 0.0,
+                "roles": [
+                    "Lands"
+                ],
+                "primary_role": "Lands",
+                "oracle_id": "7c69f718-acc8-4851-8e5d-0cbaaa86192c",
+                "synergy_score": null,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/tmc/80/undergrowth-stadium?utm_source=api"
+            },
+            {
+                "name": "Windswept Heath",
+                "quantity": 1,
+                "type_line": "Land",
+                "mana_cost": "",
+                "mana_value": 0.0,
+                "roles": [
+                    "Lands"
+                ],
+                "primary_role": "Lands",
+                "oracle_id": "29737a60-3ebd-40d9-b935-c4f54b90d45d",
+                "synergy_score": null,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/mh3/235/windswept-heath?utm_source=api"
+            },
+            {
+                "name": "Wirewood Lodge",
+                "quantity": 1,
+                "type_line": "Land",
+                "mana_cost": "",
+                "mana_value": 0.0,
+                "roles": [
+                    "Lands"
+                ],
+                "primary_role": "Lands",
+                "oracle_id": "1275653f-de4e-4fe9-aad8-88555fa11680",
+                "synergy_score": null,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/evg/27/wirewood-lodge?utm_source=api"
+            },
+            {
+                "name": "Wooded Foothills",
+                "quantity": 1,
+                "type_line": "Land",
+                "mana_cost": "",
+                "mana_value": 0.0,
+                "roles": [
+                    "Lands"
+                ],
+                "primary_role": "Lands",
+                "oracle_id": "6587a463-a108-4854-b6d1-944e89b8c8a4",
+                "synergy_score": null,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/mh3/236/wooded-foothills?utm_source=api"
+            },
+            {
+                "name": "Woodland Cemetery",
+                "quantity": 1,
+                "type_line": "Land",
+                "mana_cost": "",
+                "mana_value": 0.0,
+                "roles": [
+                    "Lands"
+                ],
+                "primary_role": "Lands",
+                "oracle_id": "c9fe1383-1331-4a58-a45a-3320250221a9",
+                "synergy_score": null,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/soc/424/woodland-cemetery?utm_source=api"
+            },
+            {
+                "name": "Arbor Elf",
+                "quantity": 1,
+                "type_line": "Creature — Elf Druid",
+                "mana_cost": "{G}",
+                "mana_value": 1.0,
+                "roles": [
+                    "Early Elf mana",
+                    "Early Elves",
+                    "Early ramp",
+                    "Elf creatures",
+                    "Mana acceleration"
+                ],
+                "primary_role": "Early Elf mana",
+                "oracle_id": "4567a528-75f0-4ea6-b927-3a500caf76ac",
+                "synergy_score": 2.4257,
+                "synergy_signal": "Accelerates Lathril while adding an Elf to the board for her drain.",
+                "scryfall_uri": "https://scryfall.com/card/a25/160/arbor-elf?utm_source=api"
+            },
+            {
+                "name": "Assassin's Trophy",
+                "quantity": 1,
+                "type_line": "Instant",
+                "mana_cost": "{B}{G}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Interaction"
+                ],
+                "primary_role": "Interaction",
+                "oracle_id": "ac10d218-f9a6-4058-9cda-a15ca1b0b7b5",
+                "synergy_score": 1.1922,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/soc/294/assassins-trophy?utm_source=api"
+            },
+            {
+                "name": "Beast Whisperer",
+                "quantity": 1,
+                "type_line": "Creature — Elf Druid",
+                "mana_cost": "{2}{G}{G}",
+                "mana_value": 4.0,
+                "roles": [
+                    "Card advantage",
+                    "Elf creatures"
+                ],
+                "primary_role": "Card advantage",
+                "oracle_id": "5da7eea8-bb9e-47ce-a554-8a1ee058bd7a",
+                "synergy_score": 1.3614,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/clu/158/beast-whisperer?utm_source=api"
+            },
+            {
+                "name": "Beast Within",
+                "quantity": 1,
+                "type_line": "Instant",
+                "mana_cost": "{2}{G}",
+                "mana_value": 3.0,
+                "roles": [
+                    "Interaction"
+                ],
+                "primary_role": "Interaction",
+                "oracle_id": "7735eeba-693b-47e2-bd51-414379cf1016",
+                "synergy_score": 1.1963,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/msc/169/beast-within?utm_source=api"
+            },
+            {
+                "name": "Canopy Tactician",
+                "quantity": 1,
+                "type_line": "Creature — Elf Warrior",
+                "mana_cost": "{3}{G}",
+                "mana_value": 4.0,
+                "roles": [
+                    "Combat setup",
+                    "Elf anthem",
+                    "Elf creatures",
+                    "Mana acceleration"
+                ],
+                "primary_role": "Combat setup",
+                "oracle_id": "8b20d6f4-6322-4435-92d5-acaae74774f4",
+                "synergy_score": 2.1771,
+                "synergy_signal": "Helps Lathril connect or increases the number of tokens she makes when she does.",
+                "scryfall_uri": "https://scryfall.com/card/khm/378/canopy-tactician?utm_source=api"
+            },
+            {
+                "name": "Dionus, Elvish Archdruid",
+                "quantity": 1,
+                "type_line": "Legendary Creature — Elf Druid",
+                "mana_cost": "{3}{G}",
+                "mana_value": 4.0,
+                "roles": [
+                    "Repeatable untap",
+                    "Untap support",
+                    "Elf creatures",
+                    "Team untap"
+                ],
+                "primary_role": "Repeatable untap",
+                "oracle_id": "d5e5cf55-eb9e-4f01-9056-791215411b27",
+                "synergy_score": 2.1971,
+                "synergy_signal": "Can ready Lathril or the Elf team again on later turns.",
+                "scryfall_uri": "https://scryfall.com/card/j25/52/dionus-elvish-archdruid?utm_source=api"
+            },
+            {
+                "name": "Down in the Valley",
+                "quantity": 1,
+                "type_line": "Enchantment — Saga",
+                "mana_cost": "{2}{G}",
+                "mana_value": 3.0,
+                "roles": [
+                    "Elf tokens",
+                    "Combat setup",
+                    "Elf anthem",
+                    "Early combat setup",
+                    "Repeatable Elf tokens"
+                ],
+                "primary_role": "Elf tokens",
+                "oracle_id": "e3491542-569e-48a8-b625-fa7c4aa2792a",
+                "synergy_score": 2.4003,
+                "synergy_signal": "Adds Elves for tribal payoffs and Lathril’s tap cost.",
+                "scryfall_uri": "https://scryfall.com/card/hob/124/down-in-the-valley?utm_source=api"
+            },
+            {
+                "name": "Dwynen's Elite",
+                "quantity": 1,
+                "type_line": "Creature — Elf Warrior",
+                "mana_cost": "{1}{G}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Elf tokens",
+                    "Early Elves",
+                    "Elf creatures"
+                ],
+                "primary_role": "Elf tokens",
+                "oracle_id": "3d4a7dd3-9258-4bd1-adc4-08f0205e196a",
+                "synergy_score": 1.6838,
+                "synergy_signal": "Adds Elves for tribal payoffs and Lathril’s tap cost.",
+                "scryfall_uri": "https://scryfall.com/card/fdn/218/dwynens-elite?utm_source=api"
+            },
+            {
+                "name": "Elves of Deep Shadow",
+                "quantity": 1,
+                "type_line": "Creature — Elf Druid",
+                "mana_cost": "{G}",
+                "mana_value": 1.0,
+                "roles": [
+                    "Early Elf mana",
+                    "Early Elves",
+                    "Early ramp",
+                    "Elf creatures",
+                    "Mana acceleration"
+                ],
+                "primary_role": "Early Elf mana",
+                "oracle_id": "20347559-95a9-4689-bb79-c5bb3809b719",
+                "synergy_score": 2.2985,
+                "synergy_signal": "Accelerates Lathril while adding an Elf to the board for her drain.",
+                "scryfall_uri": "https://scryfall.com/card/ddj/47/elves-of-deep-shadow?utm_source=api"
+            },
+            {
+                "name": "Elvish Archdruid",
+                "quantity": 1,
+                "type_line": "Creature — Elf Druid",
+                "mana_cost": "{1}{G}{G}",
+                "mana_value": 3.0,
+                "roles": [
+                    "Elf mana",
+                    "Combat setup",
+                    "Elf anthem",
+                    "Early Elves",
+                    "Early combat setup",
+                    "Elf creatures",
+                    "Mana acceleration"
+                ],
+                "primary_role": "Elf mana",
+                "oracle_id": "6e2c2423-d854-4478-99e6-64f29851f026",
+                "synergy_score": 3.2679,
+                "synergy_signal": "Uses the Elf board to make mana for more threats or protection.",
+                "scryfall_uri": "https://scryfall.com/card/hoc/204/elvish-archdruid?utm_source=api"
+            },
+            {
+                "name": "Elvish Harbinger",
+                "quantity": 1,
+                "type_line": "Creature — Elf Druid",
+                "mana_cost": "{2}{G}",
+                "mana_value": 3.0,
+                "roles": [
+                    "Elf cards",
+                    "Early Elves",
+                    "Early ramp",
+                    "Elf creatures",
+                    "Mana acceleration"
+                ],
+                "primary_role": "Elf cards",
+                "oracle_id": "28ddc23c-5b0b-4747-9a33-6845acf27bec",
+                "synergy_score": 2.0047,
+                "synergy_signal": "Refills your hand or keeps Elf spells available after building a board.",
+                "scryfall_uri": "https://scryfall.com/card/evg/4/elvish-harbinger?utm_source=api"
+            },
+            {
+                "name": "Elvish Herder",
+                "quantity": 1,
+                "type_line": "Creature — Elf",
+                "mana_cost": "{G}",
+                "mana_value": 1.0,
+                "roles": [
+                    "Combat setup",
+                    "Early Elves",
+                    "Early combat setup",
+                    "Elf creatures",
+                    "Evasion"
+                ],
+                "primary_role": "Combat setup",
+                "oracle_id": "7832b90a-23b9-448c-9019-8ee2e8dfab31",
+                "synergy_score": 1.9773,
+                "synergy_signal": "Helps Lathril connect or increases the number of tokens she makes when she does.",
+                "scryfall_uri": "https://scryfall.com/card/usg/247/elvish-herder?utm_source=api"
+            },
+            {
+                "name": "Elvish Mystic",
+                "quantity": 1,
+                "type_line": "Creature — Elf Druid",
+                "mana_cost": "{G}",
+                "mana_value": 1.0,
+                "roles": [
+                    "Early Elf mana",
+                    "Early Elves",
+                    "Early ramp",
+                    "Elf creatures",
+                    "Mana acceleration"
+                ],
+                "primary_role": "Early Elf mana",
+                "oracle_id": "3f3b2c10-21f8-4e13-be83-4ef3fa36e123",
+                "synergy_score": 2.2018,
+                "synergy_signal": "Accelerates Lathril while adding an Elf to the board for her drain.",
+                "scryfall_uri": "https://scryfall.com/card/hoc/205/elvish-mystic?utm_source=api"
+            },
+            {
+                "name": "Elvish Promenade",
+                "quantity": 1,
+                "type_line": "Kindred Sorcery — Elf",
+                "mana_cost": "{3}{G}",
+                "mana_value": 4.0,
+                "roles": [
+                    "Elf tokens",
+                    "Multiple Elf tokens"
+                ],
+                "primary_role": "Elf tokens",
+                "oracle_id": "7df3e379-c217-416e-a1c8-46338608c49e",
+                "synergy_score": 1.6614,
+                "synergy_signal": "Adds Elves for tribal payoffs and Lathril’s tap cost.",
+                "scryfall_uri": "https://scryfall.com/card/khc/59/elvish-promenade?utm_source=api"
+            },
+            {
+                "name": "Elvish Vanguard",
+                "quantity": 1,
+                "type_line": "Creature — Elf Warrior",
+                "mana_cost": "{1}{G}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Early Elves",
+                    "Elf creatures"
+                ],
+                "primary_role": "Early Elves",
+                "oracle_id": "4163aa30-7e3d-424f-b003-f4a300f0071e",
+                "synergy_score": 1.5797,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/ddu/8/elvish-vanguard?utm_source=api"
+            },
+            {
+                "name": "Elvish Visionary",
+                "quantity": 1,
+                "type_line": "Creature — Elf Shaman",
+                "mana_cost": "{1}{G}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Card advantage",
+                    "Early Elves",
+                    "Elf creatures"
+                ],
+                "primary_role": "Card advantage",
+                "oracle_id": "c6a3a882-a127-4590-93d7-679ef4313efe",
+                "synergy_score": 1.6911,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/hoc/206/elvish-visionary?utm_source=api"
+            },
+            {
+                "name": "Elvish Warmaster",
+                "quantity": 1,
+                "type_line": "Creature — Elf Warrior",
+                "mana_cost": "{1}{G}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Elf tokens",
+                    "Combat setup",
+                    "Elf anthem",
+                    "Early Elves",
+                    "Early combat setup",
+                    "Elf creatures",
+                    "Repeatable Elf tokens"
+                ],
+                "primary_role": "Elf tokens",
+                "oracle_id": "bda83ef4-e345-495d-878c-4da171f997ba",
+                "synergy_score": 3.3478,
+                "synergy_signal": "Adds Elves for tribal payoffs and Lathril’s tap cost.",
+                "scryfall_uri": "https://scryfall.com/card/khm/167/elvish-warmaster?utm_source=api"
+            },
+            {
+                "name": "Ezuri, Renegade Leader",
+                "quantity": 1,
+                "type_line": "Legendary Creature — Elf Warrior",
+                "mana_cost": "{1}{G}{G}",
+                "mana_value": 3.0,
+                "roles": [
+                    "Combat setup",
+                    "Elf finish",
+                    "Elf anthem",
+                    "Early Elves",
+                    "Early combat setup",
+                    "Elf creatures",
+                    "Evasion",
+                    "Team pump finish"
+                ],
+                "primary_role": "Combat setup",
+                "oracle_id": "6734497c-16f0-4c4b-ba24-337333511fc6",
+                "synergy_score": 3.4697,
+                "synergy_signal": "Helps Lathril connect or increases the number of tokens she makes when she does.",
+                "scryfall_uri": "https://scryfall.com/card/ddu/1/ezuri-renegade-leader?utm_source=api"
+            },
+            {
+                "name": "Fyndhorn Elves",
+                "quantity": 1,
+                "type_line": "Creature — Elf Druid",
+                "mana_cost": "{G}",
+                "mana_value": 1.0,
+                "roles": [
+                    "Early Elf mana",
+                    "Early Elves",
+                    "Early ramp",
+                    "Elf creatures",
+                    "Mana acceleration"
+                ],
+                "primary_role": "Early Elf mana",
+                "oracle_id": "df317532-7d36-40fd-938f-e972749c8792",
+                "synergy_score": 2.1525,
+                "synergy_signal": "Accelerates Lathril while adding an Elf to the board for her drain.",
+                "scryfall_uri": "https://scryfall.com/card/cmr/228/fyndhorn-elves?utm_source=api"
+            },
+            {
+                "name": "Galadhrim Brigade",
+                "quantity": 1,
+                "type_line": "Creature — Elf Soldier",
+                "mana_cost": "{2}{G}",
+                "mana_value": 3.0,
+                "roles": [
+                    "Elf tokens",
+                    "Combat setup",
+                    "Elf anthem",
+                    "Early Elves",
+                    "Early combat setup",
+                    "Elf creatures",
+                    "Multiple Elf tokens"
+                ],
+                "primary_role": "Elf tokens",
+                "oracle_id": "da4bf807-93f3-41b7-8bfd-aa63a551754e",
+                "synergy_score": 3.1466,
+                "synergy_signal": "Adds Elves for tribal payoffs and Lathril’s tap cost.",
+                "scryfall_uri": "https://scryfall.com/card/ltc/502/galadhrim-brigade?utm_source=api"
+            },
+            {
+                "name": "Glaring Spotlight",
+                "quantity": 1,
+                "type_line": "Artifact",
+                "mana_cost": "{1}",
+                "mana_value": 1.0,
+                "roles": [
+                    "Combat setup",
+                    "Team protection",
+                    "Commander protection",
+                    "Early combat setup",
+                    "Evasion"
+                ],
+                "primary_role": "Combat setup",
+                "oracle_id": "21570481-190e-4cfa-a5fd-a0642e2af569",
+                "synergy_score": 1.8931,
+                "synergy_signal": "Helps Lathril connect or increases the number of tokens she makes when she does.",
+                "scryfall_uri": "https://scryfall.com/card/gtc/229/glaring-spotlight?utm_source=api"
+            },
+            {
+                "name": "Glissa Sunslayer",
+                "quantity": 1,
+                "type_line": "Legendary Creature — Phyrexian Zombie Elf",
+                "mana_cost": "{1}{B}{G}",
+                "mana_value": 3.0,
+                "roles": [
+                    "Early Elves",
+                    "Elf creatures",
+                    "Interaction"
+                ],
+                "primary_role": "Early Elves",
+                "oracle_id": "8859a692-d107-4de2-9110-4681fc2761c7",
+                "synergy_score": 1.4229,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/ecc/122/glissa-sunslayer?utm_source=api"
+            },
+            {
+                "name": "Gnarlroot Trapper",
+                "quantity": 1,
+                "type_line": "Creature — Elf Druid",
+                "mana_cost": "{B}",
+                "mana_value": 1.0,
+                "roles": [
+                    "Early Elf mana",
+                    "Early Elves",
+                    "Early ramp",
+                    "Elf creatures",
+                    "Mana acceleration"
+                ],
+                "primary_role": "Early Elf mana",
+                "oracle_id": "d3cc22ea-2ccf-409b-b471-51adb63c7fda",
+                "synergy_score": 2.2162,
+                "synergy_signal": "Accelerates Lathril while adding an Elf to the board for her drain.",
+                "scryfall_uri": "https://scryfall.com/card/ori/100/gnarlroot-trapper?utm_source=api"
+            },
+            {
+                "name": "Golgari Charm",
+                "quantity": 1,
+                "type_line": "Instant",
+                "mana_cost": "{B}{G}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Team protection",
+                    "Interaction"
+                ],
+                "primary_role": "Team protection",
+                "oracle_id": "f0ab7166-9fcf-46e5-af2c-b7f628db4789",
+                "synergy_score": 1.9503,
+                "synergy_signal": "Keeps the team through applicable removal and board wipes.",
+                "scryfall_uri": "https://scryfall.com/card/uma/201/golgari-charm?utm_source=api"
+            },
+            {
+                "name": "Heroic Intervention",
+                "quantity": 1,
+                "type_line": "Instant",
+                "mana_cost": "{1}{G}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Team protection"
+                ],
+                "primary_role": "Team protection",
+                "oracle_id": "24882fa2-3fe9-4c1b-aa3d-0e6488b9db27",
+                "synergy_score": 1.3019,
+                "synergy_signal": "Keeps the team through applicable removal and board wipes.",
+                "scryfall_uri": "https://scryfall.com/card/cmm/295/heroic-intervention?utm_source=api"
+            },
+            {
+                "name": "Imperious Perfect",
+                "quantity": 1,
+                "type_line": "Creature — Elf Warrior",
+                "mana_cost": "{2}{G}",
+                "mana_value": 3.0,
+                "roles": [
+                    "Elf tokens",
+                    "Combat setup",
+                    "Elf anthem",
+                    "Early Elves",
+                    "Early combat setup",
+                    "Elf creatures",
+                    "Repeatable Elf tokens"
+                ],
+                "primary_role": "Elf tokens",
+                "oracle_id": "3fa71348-fa4d-4f39-a451-cf1570591991",
+                "synergy_score": 3.3385,
+                "synergy_signal": "Adds Elves for tribal payoffs and Lathril’s tap cost.",
+                "scryfall_uri": "https://scryfall.com/card/fdn/719/imperious-perfect?utm_source=api"
+            },
+            {
+                "name": "Joraga Warcaller",
+                "quantity": 1,
+                "type_line": "Creature — Elf Warrior",
+                "mana_cost": "{G}",
+                "mana_value": 1.0,
+                "roles": [
+                    "Combat setup",
+                    "Elf anthem",
+                    "Early Elves",
+                    "Early combat setup",
+                    "Elf creatures"
+                ],
+                "primary_role": "Combat setup",
+                "oracle_id": "8959a147-75b1-4f4a-a699-cb354ff55e59",
+                "synergy_score": 2.5043,
+                "synergy_signal": "Helps Lathril connect or increases the number of tokens she makes when she does.",
+                "scryfall_uri": "https://scryfall.com/card/cma/120/joraga-warcaller?utm_source=api"
+            },
+            {
+                "name": "Leaf-Crowned Visionary",
+                "quantity": 1,
+                "type_line": "Creature — Elf Druid",
+                "mana_cost": "{G}{G}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Combat setup",
+                    "Elf cards",
+                    "Elf anthem",
+                    "Early Elves",
+                    "Early combat setup",
+                    "Elf creatures"
+                ],
+                "primary_role": "Combat setup",
+                "oracle_id": "ef693b9f-11e3-49bf-8387-b8f480b9007a",
+                "synergy_score": 3.2485,
+                "synergy_signal": "Helps Lathril connect or increases the number of tokens she makes when she does.",
+                "scryfall_uri": "https://scryfall.com/card/j25/683/leaf-crowned-visionary?utm_source=api"
+            },
+            {
+                "name": "Llanowar Dead",
+                "quantity": 1,
+                "type_line": "Creature — Zombie Elf",
+                "mana_cost": "{B}{G}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Early Elf mana",
+                    "Early Elves",
+                    "Early ramp",
+                    "Elf creatures",
+                    "Mana acceleration"
+                ],
+                "primary_role": "Early Elf mana",
+                "oracle_id": "3a48541a-240b-4406-945c-1d0d032eca25",
+                "synergy_score": 2.1686,
+                "synergy_signal": "Accelerates Lathril while adding an Elf to the board for her drain.",
+                "scryfall_uri": "https://scryfall.com/card/apc/109/llanowar-dead?utm_source=api"
+            },
+            {
+                "name": "Llanowar Elves",
+                "quantity": 1,
+                "type_line": "Creature — Elf Druid",
+                "mana_cost": "{G}",
+                "mana_value": 1.0,
+                "roles": [
+                    "Early Elf mana",
+                    "Early Elves",
+                    "Early ramp",
+                    "Elf creatures",
+                    "Mana acceleration"
+                ],
+                "primary_role": "Early Elf mana",
+                "oracle_id": "68954295-54e3-4303-a6bc-fc4547a4e3a3",
+                "synergy_score": 2.2322,
+                "synergy_signal": "Accelerates Lathril while adding an Elf to the board for her drain.",
+                "scryfall_uri": "https://scryfall.com/card/fdn/227/llanowar-elves?utm_source=api"
+            },
+            {
+                "name": "Llanowar Mentor",
+                "quantity": 1,
+                "type_line": "Creature — Elf Spellshaper",
+                "mana_cost": "{G}",
+                "mana_value": 1.0,
+                "roles": [
+                    "Elf tokens",
+                    "Early Elves",
+                    "Elf creatures",
+                    "Repeatable Elf tokens"
+                ],
+                "primary_role": "Elf tokens",
+                "oracle_id": "bc7b6508-6522-4772-93b0-3985e7e75048",
+                "synergy_score": 1.8794,
+                "synergy_signal": "Adds Elves for tribal payoffs and Lathril’s tap cost.",
+                "scryfall_uri": "https://scryfall.com/card/tsr/216/llanowar-mentor?utm_source=api"
+            },
+            {
+                "name": "Llanowar Visionary",
+                "quantity": 1,
+                "type_line": "Creature — Elf Druid",
+                "mana_cost": "{2}{G}",
+                "mana_value": 3.0,
+                "roles": [
+                    "Card advantage",
+                    "Early Elves",
+                    "Early ramp",
+                    "Elf creatures",
+                    "Mana acceleration"
+                ],
+                "primary_role": "Card advantage",
+                "oracle_id": "f75ed312-3a23-4624-80c5-03980aa22d0b",
+                "synergy_score": 1.9006,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/j25/684/llanowar-visionary?utm_source=api"
+            },
+            {
+                "name": "Lys Alana Huntmaster",
+                "quantity": 1,
+                "type_line": "Creature — Elf Warrior",
+                "mana_cost": "{2}{G}{G}",
+                "mana_value": 4.0,
+                "roles": [
+                    "Elf tokens",
+                    "Elf creatures",
+                    "Repeatable Elf tokens"
+                ],
+                "primary_role": "Elf tokens",
+                "oracle_id": "3f3439e1-75ce-482d-881f-836492dca6e9",
+                "synergy_score": 2.4903,
+                "synergy_signal": "Adds Elves for tribal payoffs and Lathril’s tap cost.",
+                "scryfall_uri": "https://scryfall.com/card/khc/67/lys-alana-huntmaster?utm_source=api"
+            },
+            {
+                "name": "Marwyn, the Nurturer",
+                "quantity": 1,
+                "type_line": "Legendary Creature — Elf Druid",
+                "mana_cost": "{2}{G}",
+                "mana_value": 3.0,
+                "roles": [
+                    "Elf mana",
+                    "Early Elves",
+                    "Elf creatures",
+                    "Mana acceleration"
+                ],
+                "primary_role": "Elf mana",
+                "oracle_id": "ee35de1c-aef1-4bd4-85fd-fe77bc927790",
+                "synergy_score": 2.1168,
+                "synergy_signal": "Uses the Elf board to make mana for more threats or protection.",
+                "scryfall_uri": "https://scryfall.com/card/j25/687/marwyn-the-nurturer?utm_source=api"
+            },
+            {
+                "name": "Miara, Thorn of the Glade",
+                "quantity": 1,
+                "type_line": "Legendary Creature — Elf Scout",
+                "mana_cost": "{1}{B}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Elf cards",
+                    "Early Elves",
+                    "Elf creatures"
+                ],
+                "primary_role": "Elf cards",
+                "oracle_id": "6895d7a2-264b-4731-9294-c02e1e220384",
+                "synergy_score": 2.0238,
+                "synergy_signal": "Refills your hand or keeps Elf spells available after building a board.",
+                "scryfall_uri": "https://scryfall.com/card/khc/51/miara-thorn-of-the-glade?utm_source=api"
+            },
+            {
+                "name": "Morcant's Loyalist",
+                "quantity": 1,
+                "type_line": "Creature — Elf Warrior",
+                "mana_cost": "{1}{B}{G}",
+                "mana_value": 3.0,
+                "roles": [
+                    "Combat setup",
+                    "Elf recovery",
+                    "Elf anthem",
+                    "Early Elves",
+                    "Early combat setup",
+                    "Elf creatures"
+                ],
+                "primary_role": "Combat setup",
+                "oracle_id": "b2c30683-cc7f-4341-add1-b08cb9b93eeb",
+                "synergy_score": 2.9904,
+                "synergy_signal": "Helps Lathril connect or increases the number of tokens she makes when she does.",
+                "scryfall_uri": "https://scryfall.com/card/ecl/236/morcants-loyalist?utm_source=api"
+            },
+            {
+                "name": "Nature's Lore",
+                "quantity": 1,
+                "type_line": "Sorcery",
+                "mana_cost": "{1}{G}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Early ramp",
+                    "Mana acceleration"
+                ],
+                "primary_role": "Early ramp",
+                "oracle_id": "78826359-fe63-44ad-adc4-a17ffcd710e4",
+                "synergy_score": 0.8714,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/msc/177/natures-lore?utm_source=api"
+            },
+            {
+                "name": "Nullmage Shepherd",
+                "quantity": 1,
+                "type_line": "Creature — Elf Shaman",
+                "mana_cost": "{3}{G}",
+                "mana_value": 4.0,
+                "roles": [
+                    "Elf creatures",
+                    "Interaction"
+                ],
+                "primary_role": "Elf creatures",
+                "oracle_id": "4dcfd397-9d29-420c-8fd8-c7c2a99de122",
+                "synergy_score": 1.5188,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/khc/70/nullmage-shepherd?utm_source=api"
+            },
+            {
+                "name": "Ochran Assassin",
+                "quantity": 1,
+                "type_line": "Creature — Elf Assassin",
+                "mana_cost": "{1}{B}{G}",
+                "mana_value": 3.0,
+                "roles": [
+                    "Combat setup",
+                    "Early Elves",
+                    "Early combat setup",
+                    "Elf creatures",
+                    "Evasion"
+                ],
+                "primary_role": "Combat setup",
+                "oracle_id": "ef6ecb67-7e49-4d40-84f2-1e7c02960a0d",
+                "synergy_score": 2.25,
+                "synergy_signal": "Helps Lathril connect or increases the number of tokens she makes when she does.",
+                "scryfall_uri": "https://scryfall.com/card/grn/194/ochran-assassin?utm_source=api"
+            },
+            {
+                "name": "Priest of Titania",
+                "quantity": 1,
+                "type_line": "Creature — Elf Druid",
+                "mana_cost": "{1}{G}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Elf mana",
+                    "Early Elves",
+                    "Elf creatures",
+                    "Mana acceleration"
+                ],
+                "primary_role": "Elf mana",
+                "oracle_id": "3a198a16-17b9-481e-b516-5bc945c7e247",
+                "synergy_score": 2.1602,
+                "synergy_signal": "Uses the Elf board to make mana for more threats or protection.",
+                "scryfall_uri": "https://scryfall.com/card/mh3/286/priest-of-titania?utm_source=api"
+            },
+            {
+                "name": "Quest for Renewal",
+                "quantity": 1,
+                "type_line": "Enchantment",
+                "mana_cost": "{1}{G}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Repeatable untap",
+                    "Untap support",
+                    "Team untap"
+                ],
+                "primary_role": "Repeatable untap",
+                "oracle_id": "cba4ab80-09e8-4868-a082-a9a3bade9571",
+                "synergy_score": 1.5469,
+                "synergy_signal": "Can ready Lathril or the Elf team again on later turns.",
+                "scryfall_uri": "https://scryfall.com/card/wwk/110/quest-for-renewal?utm_source=api"
+            },
+            {
+                "name": "Quirion Ranger",
+                "quantity": 1,
+                "type_line": "Creature — Elf Ranger",
+                "mana_cost": "{G}",
+                "mana_value": 1.0,
+                "roles": [
+                    "Repeatable untap",
+                    "Untap support",
+                    "Early Elves",
+                    "Elf creatures"
+                ],
+                "primary_role": "Repeatable untap",
+                "oracle_id": "3ecaefc8-ead2-47a3-a7ea-b030faab65a7",
+                "synergy_score": 2.1753,
+                "synergy_signal": "Can ready Lathril or the Elf team again on later turns.",
+                "scryfall_uri": "https://scryfall.com/card/mh2/285/quirion-ranger?utm_source=api"
+            },
+            {
+                "name": "Rancor",
+                "quantity": 1,
+                "type_line": "Enchantment — Aura",
+                "mana_cost": "{G}",
+                "mana_value": 1.0,
+                "roles": [
+                    "Combat setup",
+                    "Early combat setup",
+                    "Evasion"
+                ],
+                "primary_role": "Combat setup",
+                "oracle_id": "9d2d6479-531c-4ce1-b52b-00e36fa63b64",
+                "synergy_score": 1.0604,
+                "synergy_signal": "Helps Lathril connect or increases the number of tokens she makes when she does.",
+                "scryfall_uri": "https://scryfall.com/card/2x2/156/rancor?utm_source=api"
+            },
+            {
+                "name": "Realmwalker",
+                "quantity": 1,
+                "type_line": "Creature — Shapeshifter",
+                "mana_cost": "{2}{G}",
+                "mana_value": 3.0,
+                "roles": [
+                    "Elf cards",
+                    "Early Elves",
+                    "Elf creatures"
+                ],
+                "primary_role": "Elf cards",
+                "oracle_id": "b81eaa2f-0554-41c6-bdf6-d1cb73b8f56f",
+                "synergy_score": 1.5153,
+                "synergy_signal": "Refills your hand or keeps Elf spells available after building a board.",
+                "scryfall_uri": "https://scryfall.com/card/ecc/114/realmwalker?utm_source=api"
+            },
+            {
+                "name": "Reclamation Sage",
+                "quantity": 1,
+                "type_line": "Creature — Elf Shaman",
+                "mana_cost": "{2}{G}",
+                "mana_value": 3.0,
+                "roles": [
+                    "Early Elves",
+                    "Elf creatures",
+                    "Interaction"
+                ],
+                "primary_role": "Early Elves",
+                "oracle_id": "032ec6e2-6cc3-4a97-9cc7-3233f5e11904",
+                "synergy_score": 1.787,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/fdn/231/reclamation-sage?utm_source=api"
+            },
+            {
+                "name": "Return of the Wildspeaker",
+                "quantity": 1,
+                "type_line": "Instant",
+                "mana_cost": "{4}{G}",
+                "mana_value": 5.0,
+                "roles": [
+                    "Combat setup",
+                    "Elf finish",
+                    "Card advantage",
+                    "Team pump finish"
+                ],
+                "primary_role": "Combat setup",
+                "oracle_id": "2b76f9e9-cd28-4eaf-8674-215c34263f96",
+                "synergy_score": 1.7696,
+                "synergy_signal": "Helps Lathril connect or increases the number of tokens she makes when she does.",
+                "scryfall_uri": "https://scryfall.com/card/ecc/115/return-of-the-wildspeaker?utm_source=api"
+            },
+            {
+                "name": "Seedborn Muse",
+                "quantity": 1,
+                "type_line": "Creature — Spirit",
+                "mana_cost": "{3}{G}{G}",
+                "mana_value": 5.0,
+                "roles": [
+                    "Repeatable untap",
+                    "Untap support",
+                    "Team untap"
+                ],
+                "primary_role": "Repeatable untap",
+                "oracle_id": "463865bc-087e-477b-9e86-84e77f1ad931",
+                "synergy_score": 1.8419,
+                "synergy_signal": "Can ready Lathril or the Elf team again on later turns.",
+                "scryfall_uri": "https://scryfall.com/card/tdc/268/seedborn-muse?utm_source=api"
+            },
+            {
+                "name": "Seeker of Skybreak",
+                "quantity": 1,
+                "type_line": "Creature — Elf",
+                "mana_cost": "{1}{G}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Repeatable untap",
+                    "Untap support",
+                    "Early Elves",
+                    "Elf creatures"
+                ],
+                "primary_role": "Repeatable untap",
+                "oracle_id": "704723f3-0490-4d96-930a-aacc6d19ba8d",
+                "synergy_score": 2.1343,
+                "synergy_signal": "Can ready Lathril or the Elf team again on later turns.",
+                "scryfall_uri": "https://scryfall.com/card/7ed/268/seeker-of-skybreak?utm_source=api"
+            },
+            {
+                "name": "Selfless Safewright",
+                "quantity": 1,
+                "type_line": "Creature — Elf Warrior",
+                "mana_cost": "{3}{G}{G}",
+                "mana_value": 5.0,
+                "roles": [
+                    "Team protection",
+                    "Elf creatures"
+                ],
+                "primary_role": "Team protection",
+                "oracle_id": "ce19b337-9266-471d-bec3-49eb7f0e62ac",
+                "synergy_score": 1.7117,
+                "synergy_signal": "Keeps the team through applicable removal and board wipes.",
+                "scryfall_uri": "https://scryfall.com/card/ecl/193/selfless-safewright?utm_source=api"
+            },
+            {
+                "name": "Shaman of the Pack",
+                "quantity": 1,
+                "type_line": "Creature — Elf Shaman",
+                "mana_cost": "{1}{B}{G}",
+                "mana_value": 3.0,
+                "roles": [
+                    "Elf finish",
+                    "Early Elves",
+                    "Elf creatures"
+                ],
+                "primary_role": "Elf finish",
+                "oracle_id": "39c7d2cc-4fd1-4f1a-be1a-a6ae56d2356d",
+                "synergy_score": 1.9596,
+                "synergy_signal": "Converts a developed Elf board into a closing attack or direct life loss.",
+                "scryfall_uri": "https://scryfall.com/card/khc/92/shaman-of-the-pack?utm_source=api"
+            },
+            {
+                "name": "Skemfar Avenger",
+                "quantity": 1,
+                "type_line": "Creature — Elf Berserker",
+                "mana_cost": "{1}{B}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Elf cards",
+                    "Card advantage",
+                    "Early Elves",
+                    "Elf creatures"
+                ],
+                "primary_role": "Elf cards",
+                "oracle_id": "47c67df1-52f5-459f-b83e-6b971be9b294",
+                "synergy_score": 2.3352,
+                "synergy_signal": "Refills your hand or keeps Elf spells available after building a board.",
+                "scryfall_uri": "https://scryfall.com/card/khm/109/skemfar-avenger?utm_source=api"
+            },
+            {
+                "name": "Skemfar Shadowsage",
+                "quantity": 1,
+                "type_line": "Creature — Elf Cleric",
+                "mana_cost": "{3}{B}",
+                "mana_value": 4.0,
+                "roles": [
+                    "Elf finish",
+                    "Elf creatures"
+                ],
+                "primary_role": "Elf finish",
+                "oracle_id": "496ecb73-f508-4ac7-b101-23e03404580f",
+                "synergy_score": 1.873,
+                "synergy_signal": "Converts a developed Elf board into a closing attack or direct life loss.",
+                "scryfall_uri": "https://scryfall.com/card/j25/489/skemfar-shadowsage?utm_source=api"
+            },
+            {
+                "name": "Taunting Elf",
+                "quantity": 1,
+                "type_line": "Creature — Elf",
+                "mana_cost": "{G}",
+                "mana_value": 1.0,
+                "roles": [
+                    "Combat setup",
+                    "Early Elves",
+                    "Early combat setup",
+                    "Elf creatures",
+                    "Evasion"
+                ],
+                "primary_role": "Combat setup",
+                "oracle_id": "aef07e62-ac7f-4a5b-9732-136052d88a06",
+                "synergy_score": 2.2791,
+                "synergy_signal": "Helps Lathril connect or increases the number of tokens she makes when she does.",
+                "scryfall_uri": "https://scryfall.com/card/ons/290/taunting-elf?utm_source=api"
+            },
+            {
+                "name": "Timberwatch Elf",
+                "quantity": 1,
+                "type_line": "Creature — Elf",
+                "mana_cost": "{2}{G}",
+                "mana_value": 3.0,
+                "roles": [
+                    "Combat setup",
+                    "Early Elves",
+                    "Early combat setup",
+                    "Elf creatures"
+                ],
+                "primary_role": "Combat setup",
+                "oracle_id": "50cee3ac-cba0-4abb-babf-de1928b1590e",
+                "synergy_score": 1.5012,
+                "synergy_signal": "Helps Lathril connect or increases the number of tokens she makes when she does.",
+                "scryfall_uri": "https://scryfall.com/card/khc/76/timberwatch-elf?utm_source=api"
+            },
+            {
+                "name": "Tyvar Kell",
+                "quantity": 1,
+                "type_line": "Legendary Planeswalker — Tyvar",
+                "mana_cost": "{2}{G}{G}",
+                "mana_value": 4.0,
+                "roles": [
+                    "Elf mana",
+                    "Elf tokens",
+                    "Repeatable untap",
+                    "Untap support",
+                    "Mana acceleration"
+                ],
+                "primary_role": "Elf mana",
+                "oracle_id": "14c8a590-88ec-4982-ad7b-36a219ff6de7",
+                "synergy_score": 2.6873,
+                "synergy_signal": "Uses the Elf board to make mana for more threats or protection.",
+                "scryfall_uri": "https://scryfall.com/card/j25/734/tyvar-kell?utm_source=api"
+            },
+            {
+                "name": "Tyvar, Jubilant Brawler",
+                "quantity": 1,
+                "type_line": "Legendary Planeswalker — Tyvar",
+                "mana_cost": "{1}{B}{G}",
+                "mana_value": 3.0,
+                "roles": [
+                    "Repeatable untap",
+                    "Untap support",
+                    "Ability haste"
+                ],
+                "primary_role": "Repeatable untap",
+                "oracle_id": "848c2b8f-8086-4047-8ad0-24b701dc4d0d",
+                "synergy_score": 2.0257,
+                "synergy_signal": "Can ready Lathril or the Elf team again on later turns.",
+                "scryfall_uri": "https://scryfall.com/card/one/218/tyvar-jubilant-brawler?utm_source=api"
+            },
+            {
+                "name": "Tyvar, the Pummeler",
+                "quantity": 1,
+                "type_line": "Legendary Creature — Elf Warrior",
+                "mana_cost": "{1}{G}{G}",
+                "mana_value": 3.0,
+                "roles": [
+                    "Combat setup",
+                    "Elf finish",
+                    "Early Elves",
+                    "Early combat setup",
+                    "Elf creatures",
+                    "Team pump finish"
+                ],
+                "primary_role": "Combat setup",
+                "oracle_id": "5a242eab-204c-4411-860f-c0f3582a8f38",
+                "synergy_score": 1.9073,
+                "synergy_signal": "Helps Lathril connect or increases the number of tokens she makes when she does.",
+                "scryfall_uri": "https://scryfall.com/card/dsk/202/tyvar-the-pummeler?utm_source=api"
+            },
+            {
+                "name": "Victimize",
+                "quantity": 1,
+                "type_line": "Sorcery",
+                "mana_cost": "{2}{B}",
+                "mana_value": 3.0,
+                "roles": [
+                    "Support"
+                ],
+                "primary_role": "Support",
+                "oracle_id": "240e85d3-e495-4877-8609-4b4056c402f7",
+                "synergy_score": 0.1012,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/tdc/198/victimize?utm_source=api"
+            },
+            {
+                "name": "Vitalize",
+                "quantity": 1,
+                "type_line": "Instant",
+                "mana_cost": "{G}",
+                "mana_value": 1.0,
+                "roles": [
+                    "Untap support",
+                    "Team untap"
+                ],
+                "primary_role": "Untap support",
+                "oracle_id": "cd3226c6-bd47-4246-8ab3-01316c5d1809",
+                "synergy_score": 1.8161,
+                "synergy_signal": "Can untap Lathril or a key mana creature.",
+                "scryfall_uri": "https://scryfall.com/card/6ed/265/vitalize?utm_source=api"
+            },
+            {
+                "name": "Voice of Many",
+                "quantity": 1,
+                "type_line": "Creature — Elf Druid",
+                "mana_cost": "{2}{G}{G}",
+                "mana_value": 4.0,
+                "roles": [
+                    "Card advantage",
+                    "Elf creatures"
+                ],
+                "primary_role": "Card advantage",
+                "oracle_id": "9b40faad-1b96-4461-89d8-9a207b58e832",
+                "synergy_score": 1.5025,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/khc/77/voice-of-many?utm_source=api"
+            },
+            {
+                "name": "Wirewood Herald",
+                "quantity": 1,
+                "type_line": "Creature — Elf",
+                "mana_cost": "{1}{G}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Elf cards",
+                    "Early Elves",
+                    "Elf creatures"
+                ],
+                "primary_role": "Elf cards",
+                "oracle_id": "7a838374-fc40-4fb6-9d38-a96f01e7038a",
+                "synergy_score": 1.6738,
+                "synergy_signal": "Refills your hand or keeps Elf spells available after building a board.",
+                "scryfall_uri": "https://scryfall.com/card/evg/16/wirewood-herald?utm_source=api"
+            },
+            {
+                "name": "Wirewood Symbiote",
+                "quantity": 1,
+                "type_line": "Creature — Insect",
+                "mana_cost": "{G}",
+                "mana_value": 1.0,
+                "roles": [
+                    "Repeatable untap",
+                    "Untap support"
+                ],
+                "primary_role": "Repeatable untap",
+                "oracle_id": "67a52a74-9474-4f4e-8785-6ff54078a8ca",
+                "synergy_score": 1.514,
+                "synergy_signal": "Can ready Lathril or the Elf team again on later turns.",
+                "scryfall_uri": "https://scryfall.com/card/mh3/288/wirewood-symbiote?utm_source=api"
+            },
+            {
+                "name": "Wolverine Riders",
+                "quantity": 1,
+                "type_line": "Creature — Elf Warrior",
+                "mana_cost": "{4}{G}{G}",
+                "mana_value": 6.0,
+                "roles": [
+                    "Elf tokens",
+                    "Elf creatures",
+                    "Repeatable Elf tokens"
+                ],
+                "primary_role": "Elf tokens",
+                "oracle_id": "09070db6-01f6-4a8a-b167-a7825e6959f4",
+                "synergy_score": 1.8224,
+                "synergy_signal": "Adds Elves for tribal payoffs and Lathril’s tap cost.",
+                "scryfall_uri": "https://scryfall.com/card/khc/14/wolverine-riders?utm_source=api"
+            },
+            {
+                "name": "Woodland Mystic",
+                "quantity": 1,
+                "type_line": "Creature — Elf Druid",
+                "mana_cost": "{1}{G}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Early Elf mana",
+                    "Early Elves",
+                    "Early ramp",
+                    "Elf creatures",
+                    "Mana acceleration"
+                ],
+                "primary_role": "Early Elf mana",
+                "oracle_id": "6996c354-d3fa-40c3-8534-27d2f5b74756",
+                "synergy_score": 1.8947,
+                "synergy_signal": "Accelerates Lathril while adding an Elf to the board for her drain.",
+                "scryfall_uri": "https://scryfall.com/card/m20/344/woodland-mystic?utm_source=api"
+            },
+            {
+                "name": "Woodland Weavemaster",
+                "quantity": 1,
+                "type_line": "Creature — Elf Druid",
+                "mana_cost": "{1}{G}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Elf mana",
+                    "Early Elves",
+                    "Elf creatures",
+                    "Mana acceleration"
+                ],
+                "primary_role": "Elf mana",
+                "oracle_id": "28ffddca-a3c4-467d-a2dc-2c5e62393e11",
+                "synergy_score": 1.9614,
+                "synergy_signal": "Uses the Elf board to make mana for more threats or protection.",
+                "scryfall_uri": "https://scryfall.com/card/hob/143/woodland-weavemaster?utm_source=api"
+            }
+        ],
+        "deck_text": "1 Lathril, Blade of the Elves *CMDR*\n1 Bloodstained Mire\n1 Blooming Marsh\n1 City of Brass\n1 Command Tower\n1 Darkbore Pathway // Slitherbore Pathway\n1 Deathcap Glade\n1 Exotic Orchard\n9 Forest\n1 Llanowar Wastes\n1 Nurturing Peatland\n1 Overgrown Tomb\n1 Polluted Delta\n1 Shizo, Death's Storehouse\n8 Swamp\n1 Undergrowth Stadium\n1 Windswept Heath\n1 Wirewood Lodge\n1 Wooded Foothills\n1 Woodland Cemetery\n1 Arbor Elf\n1 Assassin's Trophy\n1 Beast Whisperer\n1 Beast Within\n1 Canopy Tactician\n1 Dionus, Elvish Archdruid\n1 Down in the Valley\n1 Dwynen's Elite\n1 Elves of Deep Shadow\n1 Elvish Archdruid\n1 Elvish Harbinger\n1 Elvish Herder\n1 Elvish Mystic\n1 Elvish Promenade\n1 Elvish Vanguard\n1 Elvish Visionary\n1 Elvish Warmaster\n1 Ezuri, Renegade Leader\n1 Fyndhorn Elves\n1 Galadhrim Brigade\n1 Glaring Spotlight\n1 Glissa Sunslayer\n1 Gnarlroot Trapper\n1 Golgari Charm\n1 Heroic Intervention\n1 Imperious Perfect\n1 Joraga Warcaller\n1 Leaf-Crowned Visionary\n1 Llanowar Dead\n1 Llanowar Elves\n1 Llanowar Mentor\n1 Llanowar Visionary\n1 Lys Alana Huntmaster\n1 Marwyn, the Nurturer\n1 Miara, Thorn of the Glade\n1 Morcant's Loyalist\n1 Nature's Lore\n1 Nullmage Shepherd\n1 Ochran Assassin\n1 Priest of Titania\n1 Quest for Renewal\n1 Quirion Ranger\n1 Rancor\n1 Realmwalker\n1 Reclamation Sage\n1 Return of the Wildspeaker\n1 Seedborn Muse\n1 Seeker of Skybreak\n1 Selfless Safewright\n1 Shaman of the Pack\n1 Skemfar Avenger\n1 Skemfar Shadowsage\n1 Taunting Elf\n1 Timberwatch Elf\n1 Tyvar Kell\n1 Tyvar, Jubilant Brawler\n1 Tyvar, the Pummeler\n1 Victimize\n1 Vitalize\n1 Voice of Many\n1 Wirewood Herald\n1 Wirewood Symbiote\n1 Wolverine Riders\n1 Woodland Mystic\n1 Woodland Weavemaster\n",
+        "export_text": "1 Lathril, Blade of the Elves *CMDR*\n1 Bloodstained Mire\n1 Blooming Marsh\n1 City of Brass\n1 Command Tower\n1 Darkbore Pathway // Slitherbore Pathway\n1 Deathcap Glade\n1 Exotic Orchard\n9 Forest\n1 Llanowar Wastes\n1 Nurturing Peatland\n1 Overgrown Tomb\n1 Polluted Delta\n1 Shizo, Death's Storehouse\n8 Swamp\n1 Undergrowth Stadium\n1 Windswept Heath\n1 Wirewood Lodge\n1 Wooded Foothills\n1 Woodland Cemetery\n1 Arbor Elf\n1 Assassin's Trophy\n1 Beast Whisperer\n1 Beast Within\n1 Canopy Tactician\n1 Dionus, Elvish Archdruid\n1 Down in the Valley\n1 Dwynen's Elite\n1 Elves of Deep Shadow\n1 Elvish Archdruid\n1 Elvish Harbinger\n1 Elvish Herder\n1 Elvish Mystic\n1 Elvish Promenade\n1 Elvish Vanguard\n1 Elvish Visionary\n1 Elvish Warmaster\n1 Ezuri, Renegade Leader\n1 Fyndhorn Elves\n1 Galadhrim Brigade\n1 Glaring Spotlight\n1 Glissa Sunslayer\n1 Gnarlroot Trapper\n1 Golgari Charm\n1 Heroic Intervention\n1 Imperious Perfect\n1 Joraga Warcaller\n1 Leaf-Crowned Visionary\n1 Llanowar Dead\n1 Llanowar Elves\n1 Llanowar Mentor\n1 Llanowar Visionary\n1 Lys Alana Huntmaster\n1 Marwyn, the Nurturer\n1 Miara, Thorn of the Glade\n1 Morcant's Loyalist\n1 Nature's Lore\n1 Nullmage Shepherd\n1 Ochran Assassin\n1 Priest of Titania\n1 Quest for Renewal\n1 Quirion Ranger\n1 Rancor\n1 Realmwalker\n1 Reclamation Sage\n1 Return of the Wildspeaker\n1 Seedborn Muse\n1 Seeker of Skybreak\n1 Selfless Safewright\n1 Shaman of the Pack\n1 Skemfar Avenger\n1 Skemfar Shadowsage\n1 Taunting Elf\n1 Timberwatch Elf\n1 Tyvar Kell\n1 Tyvar, Jubilant Brawler\n1 Tyvar, the Pummeler\n1 Victimize\n1 Vitalize\n1 Voice of Many\n1 Wirewood Herald\n1 Wirewood Symbiote\n1 Wolverine Riders\n1 Woodland Mystic\n1 Woodland Weavemaster\n",
+        "synergy_score": 2.1508,
+        "validation": {
+            "valid": true,
+            "checks": {
+                "card_count": true,
+                "commander_identity": true,
+                "metadata_complete": true,
+                "color_identity": true,
+                "singleton": true,
+                "commander_legality": true,
+                "legal_catalog": true
+            },
+            "errors": [],
+            "external_rating": {
+                "schema_version": 1,
+                "deck_sha256": "f132a219313cd71107941e25369bbc04319a2e93cf0dfed3437c904ce18fd9cf",
+                "source": "edhpowerlevel.com",
+                "checked_at": "2026-12-19T16:11:37.530239+00:00",
+                "card_count": 100,
+                "playability_pct": 76.3,
+                "bracket": 3,
+                "source_url": "https://edhpowerlevel.com/?d=1+Bloodstained+Mire~1+Blooming+Marsh~1+City+of+Brass~1+Command+Tower~1+Darkbore+Pathway+%2F%2F+Slitherbore+Pathway~1+Deathcap+Glade~1+Exotic+Orchard~9+Forest~1+Llanowar+Wastes~1+Nurturing+Peatland~1+Overgrown+Tomb~1+Polluted+Delta~1+Shizo%2C+Death%27s+Storehouse~8+Swamp~1+Undergrowth+Stadium~1+Windswept+Heath~1+Wirewood+Lodge~1+Wooded+Foothills~1+Woodland+Cemetery~1+Arbor+Elf~1+Assassin%27s+Trophy~1+Beast+Whisperer~1+Beast+Within~1+Canopy+Tactician~1+Dionus%2C+Elvish+Archdruid~1+Down+in+the+Valley~1+Dwynen%27s+Elite~1+Elves+of+Deep+Shadow~1+Elvish+Archdruid~1+Elvish+Harbinger~1+Elvish+Herder~1+Elvish+Mystic~1+Elvish+Promenade~1+Elvish+Vanguard~1+Elvish+Visionary~1+Elvish+Warmaster~1+Ezuri%2C+Renegade+Leader~1+Fyndhorn+Elves~1+Galadhrim+Brigade~1+Glaring+Spotlight~1+Glissa+Sunslayer~1+Gnarlroot+Trapper~1+Golgari+Charm~1+Heroic+Intervention~1+Imperious+Perfect~1+Joraga+Warcaller~1+Leaf-Crowned+Visionary~1+Llanowar+Dead~1+Llanowar+Elves~1+Llanowar+Mentor~1+Llanowar+Visionary~1+Lys+Alana+Huntmaster~1+Marwyn%2C+the+Nurturer~1+Miara%2C+Thorn+of+the+Glade~1+Morcant%27s+Loyalist~1+Nature%27s+Lore~1+Nullmage+Shepherd~1+Ochran+Assassin~1+Priest+of+Titania~1+Quest+for+Renewal~1+Quirion+Ranger~1+Rancor~1+Realmwalker~1+Reclamation+Sage~1+Return+of+the+Wildspeaker~1+Seedborn+Muse~1+Seeker+of+Skybreak~1+Selfless+Safewright~1+Shaman+of+the+Pack~1+Skemfar+Avenger~1+Skemfar+Shadowsage~1+Taunting+Elf~1+Timberwatch+Elf~1+Tyvar+Kell~1+Tyvar%2C+Jubilant+Brawler~1+Tyvar%2C+the+Pummeler~1+Victimize~1+Vitalize~1+Voice+of+Many~1+Wirewood+Herald~1+Wirewood+Symbiote~1+Wolverine+Riders~1+Woodland+Mystic~1+Woodland+Weavemaster~~1+Lathril%2C+Blade+of+the+Elves~Z~",
+                "power_level": "7.18",
+                "score_bracket": 3,
+                "bracket_restrictions": {
+                    "extra_turns": [],
+                    "extra_turn_copying": [],
+                    "extra_turn_recursion": [],
+                    "mass_land_denial": [],
+                    "two_card_combos": [],
+                    "game_changers": [
+                        "Seedborn Muse"
+                    ],
+                    "permanent_fast_mana": []
+                },
+                "restriction_check": {
+                    "status": "complete",
+                    "method": "edhpowerlevel_page",
+                    "source_script_sha256": "798874a06a0f48fd591c714ea04decd2f2629fee3bd636e7d79aa45527dd0f9d",
+                    "commander_names": [
+                        "Lathril, Blade of the Elves"
+                    ]
+                },
+                "status": "verified"
+            }
+        },
+        "mana_diagnostics": {
+            "land_count": 34,
+            "suggested_land_count": 34,
+            "average_nonland_mana_value": 2.5384615384615383,
+            "role_counts": {
+                "Leftover": 27,
+                "Ramp": 16,
+                "Recursion": 4,
+                "Tutor": 2,
+                "Removal": 6,
+                "Card Advantage": 10,
+                "Protection": 4
+            },
+            "colored_land_sources": {
+                "G": 24,
+                "B": 24
+            },
+            "colored_source_targets": {
+                "B": 25,
+                "G": 29
+            },
+            "mana_base_risk": 1.4000000000000001,
+            "structural_risk_score": 1.4000000000000001,
+            "interpretation": "Native construction heuristic; lower risk is preferred. This is not an EDHPowerLevel percentage or a playtest result.",
+            "early_colored_land_sources_adjusted": {
+                "B": 21.7,
+                "G": 21.7
+            },
+            "elf_cast_sources_adjusted": {
+                "B": 21.7,
+                "G": 21.7
+            }
+        },
+        "construction": {
+            "candidate_spell_count": 12288,
+            "spell_role_counts": {
+                "Early ramp": 11,
+                "Early Elf mana": 8,
+                "Elf creatures": 48,
+                "Elf tokens": 10,
+                "Early combat setup": 16,
+                "Evasion": 6,
+                "Untap support": 9,
+                "Repeatable untap": 8,
+                "Elf cards": 6,
+                "Card advantage": 6,
+                "Interaction": 6,
+                "Team protection": 4,
+                "Elf finish": 5,
+                "Mana acceleration": 17,
+                "Team untap": 4,
+                "Team pump finish": 3,
+                "Time counters": 0,
+                "Library setup": 0,
+                "Attack setup": 0,
+                "Early Elves": 39,
+                "Repeatable Elf tokens": 6,
+                "Elf mana": 5,
+                "Elf recovery": 1,
+                "Ability haste": 1,
+                "Combat setup": 18
+            },
+            "spell_role_targets": {
+                "Early ramp": 10,
+                "Early Elf mana": 5,
+                "Elf creatures": 33,
+                "Elf tokens": 6,
+                "Early combat setup": 5,
+                "Evasion": 2,
+                "Untap support": 5,
+                "Repeatable untap": 3,
+                "Elf cards": 4,
+                "Card advantage": 6,
+                "Interaction": 6,
+                "Team protection": 2,
+                "Elf finish": 2
+            },
+            "spell_role_limits": {
+                "Mana acceleration": 15,
+                "Team untap": 4,
+                "Team pump finish": 4
+            },
+            "color_identity": [
+                "B",
+                "G"
+            ],
+            "search_starts": 3,
+            "candidate_fit_scores": [
+                2.199,
+                2.2117,
+                2.1619
+            ],
+            "accepted_refinements": 0,
+            "failed_starts": [],
+            "score_explanation": "The search pairs Elf density with combat access, token production, untaps, and payoffs.",
+            "land_allocation": {
+                "share_of_nonland_price": 0.846,
+                "estimated_cents": 19543,
+                "nonland_estimated_cents": 23106
+            }
+        },
+        "deck_sha256": "f132a219313cd71107941e25369bbc04319a2e93cf0dfed3437c904ce18fd9cf"
+    },
+    "synergy": {
+        "summary": "Grow an Elf board with early mana and Lathril’s first hit, then close with repeated table-wide drains or a trample attack.",
+        "highlights": [
+            {
+                "title": "Start with green and a route to black",
+                "description": "Lead with a mana Elf or use Nature’s Lore to find Overgrown Tomb for black. Gnarlroot Trapper can help cast Lathril from a black opening. Keep a hand that can keep adding Elves if the commander is removed."
+            },
+            {
+                "title": "Make Lathril’s first hit count",
+                "description": "Attack with Taunting Elf or Ochran Assassin to draw blockers away, or put Rancor on Lathril to push damage through. Timberwatch Elf can add power after blockers. Every point of combat damage Lathril deals to a player becomes an Elf Warrior."
+            },
+            {
+                "title": "Save an untap for the drain",
+                "description": "Lathril needs to be ready and you need ten other untapped Elves. Fresh tokens can pay that part of the cost. Wirewood Lodge or Wirewood Symbiote can ready Lathril. Quest for Renewal with four counters or Seedborn Muse can ready the team across opponents’ turns."
+            },
+            {
+                "title": "Keep a second route to a win",
+                "description": "Ezuri can give the team trample and Shaman of the Pack or Skemfar Shadowsage can finish through blockers. Hold Heroic Intervention against a destroy spell. Victimize can rebuild from two creature cards already in the graveyard and a spare body to sacrifice."
+            }
+        ],
+        "model": "The neural ranker scores Oracle text, card types, mana costs, color identity, power, toughness, and collected decklists. The optimizer connects early Elf mana, ways to get Lathril through combat, Elf token production, and ways to untap or reuse the board.",
+        "objective_score": 2.1508,
+        "evaluated_decks": 21,
+        "catalog_cards": 32654,
+        "catalog_updated_at": "2026-12-19T10:02:06.732+00:00",
+        "seed": 42,
+        "epochs": 2,
+        "evaluation": {
+            "queries": 1200,
+            "max_candidates_per_query": 100,
+            "held_out_identities": 1809,
+            "neural_context": {
+                "recall_at_10": 0.5333,
+                "mean_reciprocal_rank": 0.2845
+            },
+            "neural_commander_only": {
+                "recall_at_10": 0.4517,
+                "mean_reciprocal_rank": 0.2303
+            },
+            "text_similarity": {
+                "recall_at_10": 0.28,
+                "mean_reciprocal_rank": 0.1445
+            }
+        },
+        "public_index_decks": 36713,
+        "current_previews_attempted": 36713,
+        "current_previews_loaded": 36692,
+        "historical_previews_added": 73,
+        "complete_current_index": true,
+        "frozen_preview_count": 36785,
+        "target_dataset_sha256": "2c28e0badbd9c69aa9d3dd933f11b5b6b633d2645d5d3441a3bf387fad774b5d",
+        "training_decks": 1373565,
+        "heldout_decks": 162472,
+        "target_commander_training_decks": 36734,
+        "target_commander_eligible_decks": 36734,
+        "target_duplicate_decks": 28,
+        "target_unavailable_previews": 20,
+        "target_ineligible_decks": 3,
+        "target_index_source_at": "2026-12-18T05:09:35.305655+00:00",
+        "parameters": 51841,
+        "typed_feature_version": 1,
+        "training_arm": "with-lathril",
+        "opening_benchmark": {
+            "trials": 12000,
+            "commander_by_turn_3": 42.1,
+            "commander_by_turn_4": 76.6,
+            "commander_by_turn_5": 83.7
+        },
+        "training_comparison": {
+            "collector_run_id": 50433894534,
+            "with_commander_top_10_recall": 0.5333,
+            "control_top_10_recall": 0.5425,
+            "queries": 1200,
+            "with_commander_mean_reciprocal_rank": 0.2845,
+            "control_mean_reciprocal_rank": 0.2776,
+            "control_deck_sha256": "2238d468e85ef0b6e4d962d44a45d186863778b907524c731db37faebe8886a7",
+            "control_power_level": "6.56",
+            "control_playability_pct": 77.8,
+            "previous_deck_sha256": "66c0a6d2e51a58f4a20e58cc16fba9f1c852c6e88bf218f52a0262e1f3ca584c",
+            "previous_power_level": "7.18",
+            "previous_playability_pct": 77.4,
+            "previous_commander_by_turn_4": 80.4
+        }
+    },
+    "external_rating": {
+        "schema_version": 1,
+        "deck_sha256": "f132a219313cd71107941e25369bbc04319a2e93cf0dfed3437c904ce18fd9cf",
+        "source": "edhpowerlevel.com",
+        "checked_at": "2026-12-19T16:11:37.530239+00:00",
+        "card_count": 100,
+        "playability_pct": 76.3,
+        "bracket": 3,
+        "source_url": "https://edhpowerlevel.com/?d=1+Bloodstained+Mire~1+Blooming+Marsh~1+City+of+Brass~1+Command+Tower~1+Darkbore+Pathway+%2F%2F+Slitherbore+Pathway~1+Deathcap+Glade~1+Exotic+Orchard~9+Forest~1+Llanowar+Wastes~1+Nurturing+Peatland~1+Overgrown+Tomb~1+Polluted+Delta~1+Shizo%2C+Death%27s+Storehouse~8+Swamp~1+Undergrowth+Stadium~1+Windswept+Heath~1+Wirewood+Lodge~1+Wooded+Foothills~1+Woodland+Cemetery~1+Arbor+Elf~1+Assassin%27s+Trophy~1+Beast+Whisperer~1+Beast+Within~1+Canopy+Tactician~1+Dionus%2C+Elvish+Archdruid~1+Down+in+the+Valley~1+Dwynen%27s+Elite~1+Elves+of+Deep+Shadow~1+Elvish+Archdruid~1+Elvish+Harbinger~1+Elvish+Herder~1+Elvish+Mystic~1+Elvish+Promenade~1+Elvish+Vanguard~1+Elvish+Visionary~1+Elvish+Warmaster~1+Ezuri%2C+Renegade+Leader~1+Fyndhorn+Elves~1+Galadhrim+Brigade~1+Glaring+Spotlight~1+Glissa+Sunslayer~1+Gnarlroot+Trapper~1+Golgari+Charm~1+Heroic+Intervention~1+Imperious+Perfect~1+Joraga+Warcaller~1+Leaf-Crowned+Visionary~1+Llanowar+Dead~1+Llanowar+Elves~1+Llanowar+Mentor~1+Llanowar+Visionary~1+Lys+Alana+Huntmaster~1+Marwyn%2C+the+Nurturer~1+Miara%2C+Thorn+of+the+Glade~1+Morcant%27s+Loyalist~1+Nature%27s+Lore~1+Nullmage+Shepherd~1+Ochran+Assassin~1+Priest+of+Titania~1+Quest+for+Renewal~1+Quirion+Ranger~1+Rancor~1+Realmwalker~1+Reclamation+Sage~1+Return+of+the+Wildspeaker~1+Seedborn+Muse~1+Seeker+of+Skybreak~1+Selfless+Safewright~1+Shaman+of+the+Pack~1+Skemfar+Avenger~1+Skemfar+Shadowsage~1+Taunting+Elf~1+Timberwatch+Elf~1+Tyvar+Kell~1+Tyvar%2C+Jubilant+Brawler~1+Tyvar%2C+the+Pummeler~1+Victimize~1+Vitalize~1+Voice+of+Many~1+Wirewood+Herald~1+Wirewood+Symbiote~1+Wolverine+Riders~1+Woodland+Mystic~1+Woodland+Weavemaster~~1+Lathril%2C+Blade+of+the+Elves~Z~",
+        "power_level": "7.18",
+        "score_bracket": 3,
+        "bracket_restrictions": {
+            "extra_turns": [],
+            "extra_turn_copying": [],
+            "extra_turn_recursion": [],
+            "mass_land_denial": [],
+            "two_card_combos": [],
+            "game_changers": [
+                "Seedborn Muse"
+            ],
+            "permanent_fast_mana": []
+        },
+        "restriction_check": {
+            "status": "complete",
+            "method": "edhpowerlevel_page",
+            "source_script_sha256": "798874a06a0f48fd591c714ea04decd2f2629fee3bd636e7d79aa45527dd0f9d",
+            "commander_names": [
+                "Lathril, Blade of the Elves"
+            ]
+        },
+        "status": "verified"
+    },
+    "external_url": "https://edhpowerlevel.com/?d=1+Bloodstained+Mire~1+Blooming+Marsh~1+City+of+Brass~1+Command+Tower~1+Darkbore+Pathway+%2F%2F+Slitherbore+Pathway~1+Deathcap+Glade~1+Exotic+Orchard~9+Forest~1+Llanowar+Wastes~1+Nurturing+Peatland~1+Overgrown+Tomb~1+Polluted+Delta~1+Shizo%2C+Death%27s+Storehouse~8+Swamp~1+Undergrowth+Stadium~1+Windswept+Heath~1+Wirewood+Lodge~1+Wooded+Foothills~1+Woodland+Cemetery~1+Arbor+Elf~1+Assassin%27s+Trophy~1+Beast+Whisperer~1+Beast+Within~1+Canopy+Tactician~1+Dionus%2C+Elvish+Archdruid~1+Down+in+the+Valley~1+Dwynen%27s+Elite~1+Elves+of+Deep+Shadow~1+Elvish+Archdruid~1+Elvish+Harbinger~1+Elvish+Herder~1+Elvish+Mystic~1+Elvish+Promenade~1+Elvish+Vanguard~1+Elvish+Visionary~1+Elvish+Warmaster~1+Ezuri%2C+Renegade+Leader~1+Fyndhorn+Elves~1+Galadhrim+Brigade~1+Glaring+Spotlight~1+Glissa+Sunslayer~1+Gnarlroot+Trapper~1+Golgari+Charm~1+Heroic+Intervention~1+Imperious+Perfect~1+Joraga+Warcaller~1+Leaf-Crowned+Visionary~1+Llanowar+Dead~1+Llanowar+Elves~1+Llanowar+Mentor~1+Llanowar+Visionary~1+Lys+Alana+Huntmaster~1+Marwyn%2C+the+Nurturer~1+Miara%2C+Thorn+of+the+Glade~1+Morcant%27s+Loyalist~1+Nature%27s+Lore~1+Nullmage+Shepherd~1+Ochran+Assassin~1+Priest+of+Titania~1+Quest+for+Renewal~1+Quirion+Ranger~1+Rancor~1+Realmwalker~1+Reclamation+Sage~1+Return+of+the+Wildspeaker~1+Seedborn+Muse~1+Seeker+of+Skybreak~1+Selfless+Safewright~1+Shaman+of+the+Pack~1+Skemfar+Avenger~1+Skemfar+Shadowsage~1+Taunting+Elf~1+Timberwatch+Elf~1+Tyvar+Kell~1+Tyvar%2C+Jubilant+Brawler~1+Tyvar%2C+the+Pummeler~1+Victimize~1+Vitalize~1+Voice+of+Many~1+Wirewood+Herald~1+Wirewood+Symbiote~1+Wolverine+Riders~1+Woodland+Mystic~1+Woodland+Weavemaster~~1+Lathril%2C+Blade+of+the+Elves~Z~",
+    "pricing": {
+        "lands_cents": 19493,
+        "nonlands_cents": 23106,
+        "total_cents": 42599,
+        "unpriced": [],
+        "source": "Card Kingdom",
+        "source_url": "https://api.cardkingdom.com/api/v2/pricelist",
+        "checked_at": "2026-12-19T15:50:37.127677+00:00",
+        "source_created_at": "2026-12-19 07:07:02"
+    },
+    "false_positive_review": {
+        "deck_sha256": "f132a219313cd71107941e25369bbc04319a2e93cf0dfed3437c904ce18fd9cf",
+        "previous_deck_sha256": "6a2e5234f313457b7b3b4d263d8f977536f41305aed740bf6af114c40a26ce62",
+        "reviewed_at": "2026-12-19T16:15:35.779004+00:00",
+        "reviewed_cards": 100,
+        "changes": [
+            {
+                "removed": "Wirewood Savage",
+                "added": "Beast Whisperer",
+                "reason": "The new Elf board does not supply Beast entries. Beast Whisperer draws from casting the deck's creature spells and is itself an Elf."
+            },
+            {
+                "removed": "Elvish Clancaller",
+                "added": "Realmwalker",
+                "reason": "Clancaller is a functional anthem and its activated search has no second copy. Realmwalker is an Elf through changeling and lets you cast Elf creature spells from the top."
+            },
+            {
+                "removed": "Elvish Bard",
+                "added": "Timberwatch Elf",
+                "reason": "Taunting Elf and Ochran Assassin already force blocks for less mana. Once ready, Timberwatch can add power equal to the Elf count without asking that the target be untapped."
+            },
+            {
+                "removed": "Korozda Guildmage",
+                "added": "Rancor",
+                "reason": "Intimidate still allows artifact and same-color blockers, and the Guildmage's tokens are Saprolings. Rancor gives Lathril two more power and trample at a one-mana setup cost."
+            },
+            {
+                "removed": "Swarm Guildmage",
+                "added": "Wirewood Symbiote",
+                "reason": "The five-mana menace mode repeats Lathril's existing evasion. The Symbiote can instead return an Elf you control to untap Lathril, an Elf mana source, or Timberwatch once each turn."
+            },
+            {
+                "removed": "Elvish Lyrist",
+                "added": "Beast Within",
+                "reason": "The draft already answers artifacts and enchantments. Beast Within can hit a large creature or another troublesome permanent at instant speed, with a 3/3 token as the tradeoff."
+            },
+            {
+                "removed": "Overrun",
+                "added": "Heroic Intervention",
+                "reason": "Ezuri, Return of the Wildspeaker, and Tyvar cover the team-pump slot. Heroic Intervention can protect Lathril and the whole board on another player's turn when two mana is open."
+            },
+            {
+                "removed": "Elderfang Ritualist",
+                "added": "Victimize",
+                "reason": "A single Elf back to hand is modest recovery. Victimize can trade a spare Elf token for two creature cards already in the graveyard, bringing them back tapped."
+            },
+            {
+                "removed": "Wirewood Hivemaster",
+                "added": "Quest for Renewal",
+                "reason": "The Hivemaster's Insect tokens cannot pay Lathril's Elf cost. Once four creatures have become tapped, Quest can ready Lathril and the other Elves on each opponent's untap step."
+            },
+            {
+                "removed": "Boreal Druid",
+                "added": "Gnarlroot Trapper",
+                "reason": "Trapper adds green for Elf spells, which can help cast Lathril, and can give an attacking Elf deathtouch. Start with black to deploy it."
+            },
+            {
+                "removed": "Dwynen, Gilt-Leaf Daen",
+                "added": "Nature's Lore",
+                "reason": "The list has several Elf anthems. This two-mana spell adds an untapped Forest or finds Overgrown Tomb for black, and the land survives most creature wipes."
+            },
+            {
+                "removed": "Elvish Scrapper",
+                "added": "Assassin's Trophy",
+                "reason": "The deck already answers artifacts through several other cards. Trophy can remove a permanent an opponent controls at instant speed, with a basic land as the tradeoff."
+            }
+        ],
+        "retained_notes": {
+            "Glaring Spotlight": "Reserve three mana and the artifact for its protection or unblockable mode. It can be cast earlier.",
+            "Nullmage Shepherd": "Tapping four creatures can use fresh tokens, but those creatures will be unavailable for Lathril until they untap.",
+            "Woodland Weavemaster": "Its mana can cast Elf spells or activate abilities from Elf sources such as Lathril. It cannot pay for Heroic Intervention.",
+            "Down in the Valley": "Chapter I gets a basic to hand. Token production starts only after chapter II resolves and needs subsequent land entries.",
+            "Golgari Charm": "Regeneration covers destroy effects. Its minus-one mode can kill your Elf tokens.",
+            "Shizo, Death's Storehouse": "Fear can help Lathril connect, with artifact or black creatures still eligible to block under menace."
+        },
+        "slot_notes": {
+            "Lathril, Blade of the Elves": "The first player-damage hit supplies Elves. Activating the drain needs an untapped, ready commander and ten other untapped Elves.",
+            "Bloodstained Mire": "Finds Swamp or Overgrown Tomb at the cost of one life.",
+            "Blooming Marsh": "Both colors early. Enters tapped when you control three or more other lands.",
+            "City of Brass": "Reliable access to either color with damage each time it is tapped.",
+            "Command Tower": "Untapped access to both commander colors.",
+            "Darkbore Pathway // Slitherbore Pathway": "Choose black or green as it enters. It stays on the chosen face.",
+            "Deathcap Glade": "Both colors and enters untapped from the third land onward.",
+            "Exotic Orchard": "Provides colors available from opposing lands. Early colors depend on the pod.",
+            "Forest": "Provides early green and a target for Arbor Elf, Quirion Ranger, and Forest search effects.",
+            "Llanowar Wastes": "Untapped access to both colors. Use colorless when a pip is unnecessary to save life.",
+            "Nurturing Peatland": "Fixes both colors for one life each time. Can turn into a card in the late game.",
+            "Overgrown Tomb": "Typed Forest and Swamp that works with all four fetches, Nature’s Lore, Arbor Elf, and Quirion Ranger. Pay two life if it needs to enter untapped.",
+            "Polluted Delta": "Finds Swamp or Overgrown Tomb for one life.",
+            "Shizo, Death's Storehouse": "Supplies black. Spend an additional black and tap it before blockers to give Lathril fear.",
+            "Swamp": "Reliable black for Lathril and interaction. The two black-side fetches can find it.",
+            "Undergrowth Stadium": "Enters untapped with at least two opponents and makes either commander color.",
+            "Windswept Heath": "Finds Forest or Overgrown Tomb for one life.",
+            "Wirewood Lodge": "Colorless source. Spend green and tap it to untap Lathril or another Elf.",
+            "Wooded Foothills": "Finds Forest or Overgrown Tomb for one life.",
+            "Woodland Cemetery": "Both colors. A Forest or Swamp already in play lets it enter untapped.",
+            "Arbor Elf": "One green up front and a Forest on the battlefield make this an additional mana source once ready.",
+            "Assassin's Trophy": "Two-mana instant answer to an opposing permanent. Its controller can search for a basic land.",
+            "Beast Whisperer": "Draws on creature casts. The deck has enough creature spells to make this a refill.",
+            "Beast Within": "Flexible instant removal for any permanent, leaving its controller a 3/3 Beast.",
+            "Canopy Tactician": "Pumps other Elves and can supply three green once it is ready.",
+            "Dionus, Elvish Archdruid": "Each Elf can untap once after becoming tapped on your turn. Put the ability to work through mana, attacking, or the drain.",
+            "Down in the Valley": "Secures a basic land to hand. Chapter II starts making Elves on later land entries. The final chapters grant power and vigilance for that turn.",
+            "Dwynen's Elite": "Makes a second Elf on entry when another Elf is already present.",
+            "Elves of Deep Shadow": "Turns an early green land into black for Lathril. Each activation deals one damage to you.",
+            "Elvish Archdruid": "Gives other Elves an anthem and produces green for each Elf you control once it is ready.",
+            "Elvish Harbinger": "Places an Elf on top of the library on entry. Its any-color mana ability needs it to be ready.",
+            "Elvish Herder": "One green gives a target creature trample. It can be activated as soon as Herder is on the battlefield.",
+            "Elvish Mystic": "One-drop green mana Elf and eventual drain body.",
+            "Elvish Promenade": "Turns each Elf you already control into an additional Elf token.",
+            "Elvish Vanguard": "Grows on other Elf entries and can carry an attack. Its counters stay on Vanguard.",
+            "Elvish Visionary": "Draws on entry and can be recast after returning it to hand with Wirewood Symbiote.",
+            "Elvish Warmaster": "After another Elf or group of Elves enters, makes a token once each turn. The seven-mana anthem is a late combat option.",
+            "Ezuri, Renegade Leader": "One green regenerates another Elf. Five mana gives the Elf board +3/+3 and trample.",
+            "Fyndhorn Elves": "One-drop green mana Elf and eventual drain body.",
+            "Galadhrim Brigade": "Pumps the other Elves. Each extra {1}{G} spent on squad gives another Elf copy and anthem.",
+            "Glaring Spotlight": "A three-mana activation and sacrifice gives the current team hexproof and makes it unblockable for the turn.",
+            "Glissa Sunslayer": "First strike and deathtouch pressure blockers. Drawing, disenchanting, or removing counters requires combat damage to a player.",
+            "Gnarlroot Trapper": "Starts on black and produces green for Elf creature spells at one life. Its second tap ability can give an attacking Elf deathtouch.",
+            "Golgari Charm": "You can protect from destruction by regenerating the team or remove an enchantment. The small sweeper also hits your tokens.",
+            "Heroic Intervention": "Two-mana instant protection for your permanents against destruction and opposing targeted effects.",
+            "Imperious Perfect": "It pumps other Elves and can make one Elf per green mana and tap once ready.",
+            "Joraga Warcaller": "Pay one or more {1}{G} multikickers or add counters later with Tyvar Kell and Dionus to make its anthem matter.",
+            "Leaf-Crowned Visionary": "Pumps other Elves and offers a draw for each Elf spell when you can pay a green mana.",
+            "Llanowar Dead": "An Elf that makes black after it comes online. Needs black and green to cast.",
+            "Llanowar Elves": "One-drop green mana Elf and eventual drain body.",
+            "Llanowar Mentor": "Spend green, tap, and discard a spare card to make an Elf mana token.",
+            "Llanowar Visionary": "Draws on entry and makes green once ready.",
+            "Lys Alana Huntmaster": "Makes an Elf on each Elf spell cast. The deck can chain Elf spells with its mana and draw engines.",
+            "Marwyn, the Nurturer": "Elf entries increase her power and her green mana output once ready. Lathril tokens can grow her in a batch.",
+            "Miara, Thorn of the Glade": "You may pay a mana and a life when Miara or another qualifying nontoken Elf or Berserker dies.",
+            "Morcant's Loyalist": "Pumps other Elves and can return another target Elf card to hand when it dies.",
+            "Nature's Lore": "Adds an actual Forest to the battlefield. Overgrown Tomb is an option when black is missing.",
+            "Nullmage Shepherd": "Tap four untapped creatures, including fresh tokens, to destroy an artifact or enchantment. This uses bodies that could otherwise drain.",
+            "Ochran Assassin": "Attack the same player as Lathril to pull available blockers into a deathtouch fight.",
+            "Priest of Titania": "Once ready, makes green for every Elf on the battlefield, including Elves controlled by opponents.",
+            "Quest for Renewal": "Builds four counters from your creatures becoming tapped. Once active, it readies creatures in opposing untap steps.",
+            "Quirion Ranger": "Return a Forest you control to hand to untap a creature once each turn. Preserve a land drop when possible.",
+            "Rancor": "Two power and trample help Lathril deal player damage. It returns only when it goes from the battlefield to a graveyard.",
+            "Realmwalker": "Changeling supplies an Elf body. Choose Elf to cast Elf creature spells from the top of the library.",
+            "Reclamation Sage": "Destroys a target artifact or enchantment on entry when desired, then leaves an Elf for the board.",
+            "Return of the Wildspeaker": "Lathril and the other non-Humans benefit from the team pump, or you can draw based on the biggest non-Human you control.",
+            "Seedborn Muse": "Untaps your permanents during each opponent’s untap step, including Lathril and her other ten Elves.",
+            "Seeker of Skybreak": "Tap this ready Elf to untap Lathril or a mana creature. Keep it out of the ten if it needs to pay for the untap.",
+            "Selfless Safewright": "At flash speed, grants hexproof and indestructible to the other chosen Elf permanents. Convoke can tap fresh creatures to help pay.",
+            "Shaman of the Pack": "On entry, one opponent loses life equal to your Elf count.",
+            "Skemfar Avenger": "Draws and costs a life when another nontoken Elf or Berserker you control dies.",
+            "Skemfar Shadowsage": "Uses the largest shared creature-type group you control for its table-wide life loss or life gain.",
+            "Taunting Elf": "Attack the same player as Lathril to pull forced blockers to Taunting Elf.",
+            "Timberwatch Elf": "Once ready, taps to give any target creature power and toughness equal to every Elf in play. Can wait until after blockers.",
+            "Tyvar Kell": "Untaps and grows an Elf with +1, can make a token with zero, and turns ready Elves into black mana.",
+            "Tyvar, Jubilant Brawler": "Lets creatures pay their own tap costs on the turn they enter. Also offers an untap and a way to recover small creatures.",
+            "Tyvar, the Pummeler": "Uses another untapped creature for self-protection and can pump the full team based on the greatest power for five mana.",
+            "Victimize": "Needs two target creature cards already in the graveyard and a creature to sacrifice on resolution. The two returns enter tapped.",
+            "Vitalize": "One green untaps Lathril and the other Elves in one effect. Lathril needs to be allowed to tap before a second drain.",
+            "Voice of Many": "Counts opponents with fewer creatures than you at entry. A wide Elf board can draw several cards.",
+            "Wirewood Herald": "Dies into an Elf card of your choice from the library to hand.",
+            "Wirewood Symbiote": "Can bounce an Elf to untap a creature once each turn without mana. Preserve a different Elf for the ten if the board is tight.",
+            "Wolverine Riders": "Makes an Elf every upkeep, including opposing turns, and gains life on other Elf entries.",
+            "Woodland Mystic": "A two-mana Elf that taps for green once ready.",
+            "Woodland Weavemaster": "Adds mana equal to its power for Elf spells and abilities from Elf sources. Elf entries can raise that power during the turn."
+        }
+    },
+    "commander_bracket": {
+        "bracket": 3,
+        "label": "Bracket 3 · Clash",
+        "deck_sha256": "f132a219313cd71107941e25369bbc04319a2e93cf0dfed3437c904ce18fd9cf",
+        "rules_published_at": "2026-12-14",
+        "source_url": "https://magic.wizards.com/en/news/announcements/commander-brackets-beta-update-december-14-2026",
+        "game_changers": [
+            "Seedborn Muse"
+        ],
+        "summary": "The deck develops an Elf board and wins through combat or Lathril’s drain. Seedborn Muse is its sole Game Changer. The reviewed list has no two-card combo, extra-turn plan, or mass land denial."
+    }
+}
