@@ -193,3 +193,36 @@ The original mana base used a Forest and an Island in place of two pricier lands
 Nine swaps removed effects that needed loyalty abilities, Gates, a full party, or a different combat plan. Slither Blade and Invisible Stalker supply built-in evasion. Enduring Curiosity draws from the whole attacking board, and Tendershoot Dryad and Hornet Queen supply future attackers. Tyvar’s Stand protects Sita and can add to her power before exhaust resolves. Ilysian Caryatid produces colored mana for the activation. La Forge received credit for creating flyers, while Battery Bearer earned its slot as a way to pay the generic part of exhaust.
 
 The revised list has 36 lands at **$76.93** and nonlands at **$114.06** using the same Card Kingdom snapshot. In 12,000 draws, mana for an X=2 exhaust by turn five increased from **68.3%** to **70.1%**. EDHPowerLevel checked the exact list at **5.29 power** and **77.5% playability**. The list has zero Game Changers and the combo check found no complete matches. The deck fits **Bracket 2 · Battlecruiser**. Its reviewed hash starts with `5b8cc86c7263`. [Wizards’ bracket update](https://magic.wizards.com/en/news/announcements/commander-brackets-beta-update-december-14-2026) · [Published Sita deck](https://cinacho23.github.io/edhrec-affinity/#/synergy-deck?commander=sita-varma-masked-racer)
+
+## Hakbal of the Surging Soul adaptation
+
+Build a board of cheap Merfolk and make Merfolk tokens to increase the number of explores on each of your combats. Score ways to protect the current board and put its +1/+1 counters to use. Islandwalk needs a defending player to control an Island. Master of the Pearl Trident can work with Tide Shaper or Aquitect’s Will. Herald of Secret Streams needs actual +1/+1 counters. [The Lost Caverns of Ixalan release notes](https://magic.wizards.com/en/news/feature/the-lost-caverns-of-ixalan-release-notes)
+
+Use the shared pipeline with `--commander hakbal-of-the-surging-soul`. The December 19 checkpoint saved 26,329 of 26,333 indexed previews. Twelve duplicates and two ineligible lists left 26,315 distinct Hakbal training examples. The full model trained on 1,372,441 lists and the control on 1,346,126. Top-ten recall on the same 1,200 held-out queries was 53.17% with Hakbal and 53.25% in the control. [Frozen collector run](https://github.com/Cinacho23/edhrec-affinity/actions/runs/50433894534)
+
+The rules review removed Illusion-specific protection, a Jace-dependent attacker, and unrelated land-creature bonuses. The selected list uses Path of Discovery to explore independently of Hakbal, Herald of Secret Streams for the marked team, and Heroic Intervention for broad protection. The more expensive finalist used Roaming Throne, which can double both of Hakbal’s triggers. The published list spends less and keeps two independent sources of team-wide evasion. It has 44 Merfolk creatures outside the command zone.
+
+| Checked finalist | Lands | Land subtotal | Nonland subtotal | EDHPowerLevel power | Playability | Hakbal by turn four |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Published deck | 35 | $95.22 | $129.78 | 6.16 | 75.5% | 73.5% |
+| Same spells with a larger land allocation | 35 | $119.45 | $129.78 | 6.26 | 76.2% | 72.8% |
+| Roaming Throne finalist, lower land allocation | 34 | $150.99 | $191.19 | 6.35 | 74.7% | 73.9% |
+
+The control’s comparable finalist scored 5.77 power and 78.4% playability. It included Grandmother Goby, which had no in-stock quote in the Card Kingdom snapshot. The published list was checked at **Bracket 2 · Battlecruiser** and its hash starts with `ffc82059f863`. [Published Hakbal deck](https://cinacho23.github.io/edhrec-affinity/#/synergy-deck?commander=hakbal-of-the-surging-soul)
+
+## Yuna, Grand Summoner adaptation
+
+Build for two distinct events. Grand Summon adds counters to the next creature spell you cast that turn. Multiple activations can apply to the same cast. When another permanent goes from your battlefield to a graveyard, Yuna can convert its counters, including lore, nest, and charge counters, into +1/+1 counters for a creature. Use Sagas and creature sacrifice outlets to control the timing, and give the recipient a way to turn those counters into damage, mana, or cards. [Final Fantasy release notes](https://magic.wizards.com/en/news/feature/final-fantasy-release-notes)
+
+Use the shared pipeline with `--commander yuna-grand-summoner`. The December 19 checkpoint saved all 13,194 indexed previews. Nine duplicates and four ineligible lists left 13,181 distinct Yuna training examples. The full model trained on 1,380,336 lists and the control on 1,367,155. On the same 1,200 held-out queries, top-ten recall was 55.83% with Yuna and 56.58% in the control. [Frozen collector run](https://github.com/Cinacho23/edhrec-affinity/actions/runs/50433894534)
+
+Vigean Graftmage required Yuna to already have a +1/+1 counter to untap her, and EDHPowerLevel found mana loops with both Incubation Druid and Kami of Whispered Hopes in the original draft. The optimizer now distinguishes untaps with target requirements. The reviewed list uses Kiora’s Follower and Kelpie Guide for additional Grand Summon activations. The card review also removed unsupported Squirrel and Food scoring and replaced Phantasmal Sphere with Hangarback Walker, which leaves the Yuna player with the tokens. The final list has 11 Sagas and uses The Ozolith to save counters through creature removal.
+
+| Checked finalist | Lands | Land subtotal | Nonland subtotal | EDHPowerLevel power | Playability | Yuna by turn four |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Published deck | 35 | $152.36 | $196.28 | 6.67 | 76.2% | 73.3% |
+| Same spells with a larger land allocation | 35 | $182.54 | $196.28 | 6.84 | 76.6% | 73.8% |
+| Ozolith, the Shattered Spire finalist | 35 | $123.37 | $129.28 | 6.50 | 75.9% | 71.8% |
+| Control finalist | 36 | $83.88 | $84.87 | 5.17 | 76.4% | |
+
+The selected deck keeps The Ozolith for counter recovery and saves $30.18 on lands compared with the more expensive version of the same spell core. EDHPowerLevel put it in **Bracket 2 · Battlecruiser**. The checked list’s hash starts with `f0e2d6147349`. [Published Yuna deck](https://cinacho23.github.io/edhrec-affinity/#/synergy-deck?commander=yuna-grand-summoner)

@@ -23,9 +23,10 @@ MODEL_DESCRIPTION = (
 )
 
 _SAGA_EXILE = re.compile(r"\bexile (?:this saga|this enchantment|this permanent|it), then return\b|\bexile (?:this saga|this enchantment)\b")
-_COUNTER_MARK = re.compile(r"\b(?:this (?:creature|permanent|artifact|enchantment) )?enters with\b[^.\n]{0,60}\bcounters? on it\b|"
+_COUNTER_MARK = re.compile(r"(?:^|\n)this (?:creature|permanent|artifact|enchantment) enters with\b[^.\n]{0,60}\bcounters? on it\b|"
                            r"\bput\b[^.\n]{0,42}\bcounters? on this (?:creature|permanent|artifact|enchantment)\b")
-_PLUS_MARK = re.compile(r"\bput (?:a|one|two|three|x|that many) \+1/\+1 counters? on (?:each|target|another|it)\b|"
+_PLUS_MARK = re.compile(r"\bput (?:a|one|two|three|x|that many) \+1/\+1 counters? on "
+                        r"(?:it\b|(?:each (?:of up to \w+ )?)?(?:another )?(?:target )?(?:creatures?|permanents?)\b)|"
                         r"\b(?:other )?creature[s]? you control enters? with (?:an additional|a) \+1/\+1 counter\b")
 _AMPLIFIER = re.compile(r"\bif one or more \+1/\+1 counters would be put on (?:another |a )?(?:creatures?|permanents?) you control\b")
 _OUTLET = re.compile(r"(?:^|\n)(?:[^:\n]{0,45}, )?sacrifice (?:an? (?:artifact|enchantment|creature|permanent)|"
@@ -42,13 +43,16 @@ _COUNTER_VALUE = re.compile(r"\bwhen(?:ever)? (?:one or more |a )?\+1/\+1 counte
 _COUNTER_ACCESS = re.compile(r"\b(?:creatures? you control with (?:one or more|a) \+1/\+1 counters? on (?:them|it))[^.\n]{0,55}"
                              r"(?:have|has|gain) (?:flying|trample|lifelink|hexproof|indestructible|unblockable)\b|"
                              r"\bcreatures with power less than this creature's power can't block creatures you control\b")
-_SAVE_COUNTERS = re.compile(r"\bwhenever (?:a|another) (?:creature|permanent) you control leaves the battlefield, if it had counters on it\b|"
-                            r"\b(it|this creature) (?:dies|is put into a graveyard)[^.\n]{0,88}\b\+1/\+1 counters? (?:on|from) (?:this creature|it)\b")
+_DEPARTURE = re.compile(r"\bwhenever (?:a|another) (?:creature|permanent) you control leaves the battlefield, if it had counters on it\b")
+_SAVE_COUNTERS = re.compile(r"\b(?:put those counters on|move any number of counters from)\b")
 _INTERACTION = re.compile(r"\b(?:counter|destroy|exile|return) (?:up to (?:one|two) )?target (?:non\w+ |tapped )?"
-                          r"(?:spell|artifact|enchantment|creature|permanent)\b(?! you control)|"
+                          r"(?:spell|artifact|enchantment|creature|permanent)\b(?! (?:card|you control))|"
                           r"\btarget creature an opponent controls\b|\bloses all abilities\b")
-_PROTECTION = re.compile(r"\b(?:creatures?|permanents?) you control[^.\n]{0,65}\b(?:hexproof|indestructible|phase out)\b|"
-                         r"\bthose creatures gain indestructible\b|\bthose permanents phase out\b")
+_PROTECTION = re.compile(r"(?:^|[.,:—]\s*|\ball )(?:creatures|permanents) you control (?:with counters on them )?"
+                         r"(?:(?:gain|have) (?:hexproof|indestructible)|phase out)\b|"
+                         r"\bthose (?:creatures gain indestructible|permanents phase out)\b", re.M)
+_COMMANDER_PROTECTION = re.compile(r"\btarget (?:creature|permanent)(?: you control)? gains?\b[^.\n]{0,45}\b(?:hexproof|indestructible)\b|"
+                                   r"\bput a shield counter on (?:another )?target creature you control\b")
 _ATTRITION_DRAW = re.compile(r"\b(?:draw cards equal to|draw a card for each|draw two cards)\b(?!, then discard)|"
                              r"\bdraw a card\b[^.\n]{0,75}\b\+1/\+1 counters?\b")
 _EVADE = {"Flying", "Trample", "Menace", "Shadow", "Lifelink", "Double strike"}
@@ -61,6 +65,7 @@ _NOTES = {
     "Ability haste": "Can give Yuna access to Grand Summon on the turn she enters.",
     "Counter multiplier": "Increases the number of +1/+1 counters placed on eligible permanents.",
     "Counter preservation": "Can preserve counters from eligible departing permanents. Check what types of permanents it can see.",
+    "Departure payoff": "Benefits from a permanent with counters leaving the battlefield.",
     "Counter payoff": "Can turn placed counters into cards, mana, protection, or another payoff.",
     "Team access": "Helps marked creatures attack through a board or survive removal.",
     "Counter recipient": "Can carry counters into combat using its built-in keywords.",
@@ -69,7 +74,7 @@ _BONUSES = {
     "Early ramp": .75, "Early creature": .32, "Sacrificing Saga": 1.25, "Saga creature": .50,
     "Counter donor": .59, "Self-sacrificing donor": .88, "Sacrifice outlet": .79,
     "Yuna untap": .89, "Repeatable Yuna untap": .56, "Ability haste": .97,
-    "Counter placement": .58, "Counter multiplier": .92, "Counter preservation": .89,
+    "Counter placement": .58, "Counter multiplier": .92, "Counter preservation": 1.09, "Departure payoff": .61,
     "Counter payoff": 1.10, "Counter recipient": .61, "Team access": .98,
     "Card advantage": .57, "Interaction": .82, "Team protection": .97, "Commander protection": .76,
 }
@@ -81,7 +86,11 @@ def classify_spell(card, price_cents=0):
     types, mana, value, text = next(spell_modes(card))
     keywords = set(card.get("keywords", ()))
     creature = "Creature" in types
-    roles = set(baseline.roles & {"Early ramp", "Mana acceleration", "Card advantage", "Commander protection"})
+    roles = set(baseline.roles & {"Early ramp", "Mana acceleration", "Card advantage"})
+    if "Early ramp" in roles and not re.search(r"\{t\}[^:\n]*: add |search your library[^.\n]*onto the battlefield", text):
+        roles.discard("Early ramp")
+    if re.search(r"\bdraw a card, then discard a card\b", text):
+        roles.discard("Card advantage")
     if creature and mana and value <= 3 and "{X}" not in mana:
         roles.add("Early creature")
     if creature and (keywords & _EVADE or "this creature can't be blocked" in text) and value <= 5:
@@ -90,8 +99,10 @@ def classify_spell(card, price_cents=0):
         roles.update(("Sacrificing Saga", "Counter donor"))
         if creature:
             roles.add("Saga creature")
-    if (_COUNTER_MARK.search(text) and not re.search(r"from your hand|enters with no|removes? all counters", text)
-            or keywords & {"Adapt", "Evolve", "Modular", "Outlast", "Fabricate", "Graft"}):
+    name = card["name"].casefold().replace("’", "'").split(" // ", 1)[0]
+    named_entry = re.search(r"(?:^|\n)" + re.escape(name) + r" enters with\b[^.\n]{0,60}\bcounters? on it\b", text)
+    if ((_COUNTER_MARK.search(text) or named_entry) and not re.search(r"from your hand|enters with no|removes? all counters", text)
+            or keywords & {"Adapt", "Evolve", "Modular", "Outlast", "Graft"} or re.search(r"\bfabricate \d+\b", text)):
         roles.add("Counter donor")
     if "Counter donor" in roles and _SELF_SAC.search(text):
         roles.add("Self-sacrificing donor")
@@ -102,8 +113,9 @@ def classify_spell(card, price_cents=0):
             roles.add("Sacrifice outlet")
         if _FREE_LOOP.search(mode_text):
             roles.add("Unbounded untap")
-        elif any(_UNTAP.search(line) and not re.search(r"target [^.:\n]{0,45} an opponent controls|"
-                 r"target noncreature permanent|target nonlegendary creature|crew|mount|untap step", line)
+        elif any(_UNTAP.search(line) and not re.search(r"target [^.:\n]{0,45} an opponent controls|you don't control|"
+                 r"target noncreature permanent|target nonlegendary creature|crew|mount|untap step|"
+                 r"target creature with (?:a|one or more) \+1/\+1 counters?", line)
                  for line in mode_text.splitlines()):
             roles.add("Yuna untap")
             if _REPEAT_BUSINESS.search(mode_text):
@@ -118,12 +130,16 @@ def classify_spell(card, price_cents=0):
             roles.add("Counter payoff")
         if _COUNTER_ACCESS.search(mode_text):
             roles.update(("Team access", "Counter payoff"))
+        if _DEPARTURE.search(mode_text):
+            roles.add("Departure payoff")
         if _SAVE_COUNTERS.search(mode_text):
             roles.add("Counter preservation")
         if mode_value <= 4 and _INTERACTION.search(mode_text):
             roles.add("Interaction")
         if _PROTECTION.search(mode_text):
             roles.add("Team protection")
+        if _COMMANDER_PROTECTION.search(mode_text):
+            roles.add("Commander protection")
         if _ATTRITION_DRAW.search(mode_text):
             roles.add("Card advantage")
     efficiency = -.18 * math.log1p(price_cents / 300) + .21 * creature
@@ -149,7 +165,7 @@ def _strategy_bonus(roles):
 
 def _policy(ramp):
     goals = {"Early ramp": ramp, "Early creature": 15, "Sacrificing Saga": 7, "Counter donor": 15,
-             "Sacrifice outlet": 3, "Yuna untap": 3, "Counter recipient": 5, "Counter payoff": 5,
+             "Sacrifice outlet": 3, "Yuna untap": 3, "Counter recipient": 5, "Counter payoff": 5, "Counter preservation": 1,
              "Card advantage": 7, "Interaction": 6, "Commander protection": 2, "Team protection": 2}
     limits = {"Mana acceleration": ramp + 5, "Counter multiplier": 5, "Yuna untap": 7}
     return ConstructionPolicy(goals, limits, classify_spell, _fit, _NOTES,

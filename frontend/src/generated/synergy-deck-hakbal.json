@@ -1,0 +1,1765 @@
+{
+    "schema_version": 1,
+    "generated_at": "2026-12-19T16:25:16.662536+00:00",
+    "deck": {
+        "status": "generated",
+        "name": "Hakbal of the Surging Soul",
+        "card_count": 100,
+        "commanders": [
+            {
+                "name": "Hakbal of the Surging Soul",
+                "quantity": 1,
+                "type_line": "Legendary Creature — Merfolk Scout",
+                "mana_cost": "{2}{G}{U}",
+                "mana_value": 4.0,
+                "roles": [
+                    "Commander"
+                ],
+                "primary_role": "Commander",
+                "oracle_id": "687e772a-cdfe-41fd-a066-6cb3aee04193",
+                "synergy_score": null,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/lcc/3/hakbal-of-the-surging-soul?utm_source=api",
+                "image_url": "https://cards.scryfall.io/normal/front/e/7/e738e675-4fd1-4bc3-97f5-71d0e2fc3f2e.jpg?1783913937"
+            }
+        ],
+        "cards": [
+            {
+                "name": "Hakbal of the Surging Soul",
+                "quantity": 1,
+                "type_line": "Legendary Creature — Merfolk Scout",
+                "mana_cost": "{2}{G}{U}",
+                "mana_value": 4.0,
+                "roles": [
+                    "Commander"
+                ],
+                "primary_role": "Commander",
+                "oracle_id": "687e772a-cdfe-41fd-a066-6cb3aee04193",
+                "synergy_score": null,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/lcc/3/hakbal-of-the-surging-soul?utm_source=api",
+                "image_url": "https://cards.scryfall.io/normal/front/e/7/e738e675-4fd1-4bc3-97f5-71d0e2fc3f2e.jpg?1783913937"
+            },
+            {
+                "name": "Barkchannel Pathway // Tidechannel Pathway",
+                "quantity": 1,
+                "type_line": "Land // Land",
+                "mana_cost": "",
+                "mana_value": 0.0,
+                "roles": [
+                    "Lands"
+                ],
+                "primary_role": "Lands",
+                "oracle_id": "59d22de5-e310-44d7-89cf-ef3529e40cef",
+                "synergy_score": null,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/khm/251/barkchannel-pathway-tidechannel-pathway?utm_source=api"
+            },
+            {
+                "name": "Botanical Sanctum",
+                "quantity": 1,
+                "type_line": "Land",
+                "mana_cost": "",
+                "mana_value": 0.0,
+                "roles": [
+                    "Lands"
+                ],
+                "primary_role": "Lands",
+                "oracle_id": "88f8f683-738e-48f3-afff-c8f73f1033a2",
+                "synergy_score": null,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/otj/267/botanical-sanctum?utm_source=api"
+            },
+            {
+                "name": "Breeding Pool",
+                "quantity": 1,
+                "type_line": "Land — Forest Island",
+                "mana_cost": "",
+                "mana_value": 0.0,
+                "roles": [
+                    "Lands"
+                ],
+                "primary_role": "Lands",
+                "oracle_id": "20283c4a-f1f0-42f0-bc08-6da87474426b",
+                "synergy_score": null,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/trk/279/breeding-pool?utm_source=api"
+            },
+            {
+                "name": "City of Brass",
+                "quantity": 1,
+                "type_line": "Land",
+                "mana_cost": "",
+                "mana_value": 0.0,
+                "roles": [
+                    "Lands"
+                ],
+                "primary_role": "Lands",
+                "oracle_id": "f25351e3-539b-4bbc-b92d-6480acf4d722",
+                "synergy_score": null,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/tmc/62/city-of-brass?utm_source=api"
+            },
+            {
+                "name": "Command Tower",
+                "quantity": 1,
+                "type_line": "Land",
+                "mana_cost": "",
+                "mana_value": 0.0,
+                "roles": [
+                    "Lands"
+                ],
+                "primary_role": "Lands",
+                "oracle_id": "0895c9b7-ae7d-4bb3-af17-3b75deb50a25",
+                "synergy_score": null,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/frc/22/command-tower?utm_source=api"
+            },
+            {
+                "name": "Dreamroot Cascade",
+                "quantity": 1,
+                "type_line": "Land",
+                "mana_cost": "",
+                "mana_value": 0.0,
+                "roles": [
+                    "Lands"
+                ],
+                "primary_role": "Lands",
+                "oracle_id": "dd8538e6-cd5f-4a88-aff5-eb5e76ce8ddb",
+                "synergy_score": null,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/sos/254/dreamroot-cascade?utm_source=api"
+            },
+            {
+                "name": "Exotic Orchard",
+                "quantity": 1,
+                "type_line": "Land",
+                "mana_cost": "",
+                "mana_value": 0.0,
+                "roles": [
+                    "Lands"
+                ],
+                "primary_role": "Lands",
+                "oracle_id": "27b047e3-0d41-45e2-98e9-9391d7923a1e",
+                "synergy_score": null,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/frc/70/exotic-orchard?utm_source=api"
+            },
+            {
+                "name": "Flooded Strand",
+                "quantity": 1,
+                "type_line": "Land",
+                "mana_cost": "",
+                "mana_value": 0.0,
+                "roles": [
+                    "Lands"
+                ],
+                "primary_role": "Lands",
+                "oracle_id": "f3c7af78-a77d-4134-82a2-a5ce84285a84",
+                "synergy_score": null,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/mh3/220/flooded-strand?utm_source=api"
+            },
+            {
+                "name": "Forest",
+                "quantity": 11,
+                "type_line": "Basic Land — Forest",
+                "mana_cost": "",
+                "mana_value": 0.0,
+                "roles": [
+                    "Lands"
+                ],
+                "primary_role": "Lands",
+                "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+                "synergy_score": null,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/mdd/301/forest?utm_source=api"
+            },
+            {
+                "name": "Hinterland Harbor",
+                "quantity": 1,
+                "type_line": "Land",
+                "mana_cost": "",
+                "mana_value": 0.0,
+                "roles": [
+                    "Lands"
+                ],
+                "primary_role": "Lands",
+                "oracle_id": "fb5a3403-7f0b-406c-8c4f-d693be010ca6",
+                "synergy_score": null,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/msc/250/hinterland-harbor?utm_source=api"
+            },
+            {
+                "name": "Island",
+                "quantity": 11,
+                "type_line": "Basic Land — Island",
+                "mana_cost": "",
+                "mana_value": 0.0,
+                "roles": [
+                    "Lands"
+                ],
+                "primary_role": "Lands",
+                "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+                "synergy_score": null,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/mdd/294/island?utm_source=api"
+            },
+            {
+                "name": "Rejuvenating Springs",
+                "quantity": 1,
+                "type_line": "Land",
+                "mana_cost": "",
+                "mana_value": 0.0,
+                "roles": [
+                    "Lands"
+                ],
+                "primary_role": "Lands",
+                "oracle_id": "d1620449-930a-4895-a143-fd2a0a3c8b17",
+                "synergy_score": null,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/msc/260/rejuvenating-springs?utm_source=api"
+            },
+            {
+                "name": "Waterlogged Grove",
+                "quantity": 1,
+                "type_line": "Land",
+                "mana_cost": "",
+                "mana_value": 0.0,
+                "roles": [
+                    "Lands"
+                ],
+                "primary_role": "Lands",
+                "oracle_id": "70fa2eba-565e-4fed-adc9-7f5d9fcbf1fa",
+                "synergy_score": null,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/mh1/249/waterlogged-grove?utm_source=api"
+            },
+            {
+                "name": "Windswept Heath",
+                "quantity": 1,
+                "type_line": "Land",
+                "mana_cost": "",
+                "mana_value": 0.0,
+                "roles": [
+                    "Lands"
+                ],
+                "primary_role": "Lands",
+                "oracle_id": "29737a60-3ebd-40d9-b935-c4f54b90d45d",
+                "synergy_score": null,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/mh3/235/windswept-heath?utm_source=api"
+            },
+            {
+                "name": "Yavimaya Coast",
+                "quantity": 1,
+                "type_line": "Land",
+                "mana_cost": "",
+                "mana_value": 0.0,
+                "roles": [
+                    "Lands"
+                ],
+                "primary_role": "Lands",
+                "oracle_id": "40b36bc6-c185-4bda-99e7-0118953c2c97",
+                "synergy_score": null,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/soc/425/yavimaya-coast?utm_source=api"
+            },
+            {
+                "name": "Aquitect's Will",
+                "quantity": 1,
+                "type_line": "Kindred Sorcery — Merfolk",
+                "mana_cost": "{U}",
+                "mana_value": 1.0,
+                "roles": [
+                    "Merfolk cards",
+                    "Card advantage",
+                    "Island makers"
+                ],
+                "primary_role": "Merfolk cards",
+                "oracle_id": "d02befcb-3e2c-4cfe-a913-9bb648e5bb2c",
+                "synergy_score": 1.5994,
+                "synergy_signal": "Uses the Merfolk already in your list to keep spells available or draw cards.",
+                "scryfall_uri": "https://scryfall.com/card/ddt/2/aquitects-will?utm_source=api"
+            },
+            {
+                "name": "Arcane Signet",
+                "quantity": 1,
+                "type_line": "Artifact",
+                "mana_cost": "{2}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Early ramp",
+                    "Mana acceleration"
+                ],
+                "primary_role": "Early ramp",
+                "oracle_id": "0bc7f093-bef0-4f1a-852c-4b75ebf54838",
+                "synergy_score": 1.3903,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/frc/20/arcane-signet?utm_source=api"
+            },
+            {
+                "name": "Attuma, Atlantean Warlord",
+                "quantity": 1,
+                "type_line": "Legendary Creature — Merfolk Warrior Villain",
+                "mana_cost": "{2}{U}{U}",
+                "mana_value": 4.0,
+                "roles": [
+                    "Merfolk cards",
+                    "Card advantage",
+                    "Merfolk creatures",
+                    "Tribal anthem"
+                ],
+                "primary_role": "Merfolk cards",
+                "oracle_id": "e3b70a85-4296-411f-a673-7992b0c8a9aa",
+                "synergy_score": 2.879,
+                "synergy_signal": "Uses the Merfolk already in your list to keep spells available or draw cards.",
+                "scryfall_uri": "https://scryfall.com/card/msh/47/attuma-atlantean-warlord?utm_source=api"
+            },
+            {
+                "name": "Bred for the Hunt",
+                "quantity": 1,
+                "type_line": "Enchantment",
+                "mana_cost": "{1}{G}{U}",
+                "mana_value": 3.0,
+                "roles": [
+                    "Counters payoff",
+                    "Card advantage"
+                ],
+                "primary_role": "Counters payoff",
+                "oracle_id": "fc7cda6f-7e5e-4a56-8d67-ffdea7edf269",
+                "synergy_score": 1.5567,
+                "synergy_signal": "Gets more value from +1/+1 counters already on creatures.",
+                "scryfall_uri": "https://scryfall.com/card/cm2/151/bred-for-the-hunt?utm_source=api"
+            },
+            {
+                "name": "Cenote Scout",
+                "quantity": 1,
+                "type_line": "Creature — Merfolk Scout",
+                "mana_cost": "{G}",
+                "mana_value": 1.0,
+                "roles": [
+                    "Early Merfolk",
+                    "Extra explore",
+                    "Merfolk creatures"
+                ],
+                "primary_role": "Early Merfolk",
+                "oracle_id": "ec3911c0-686f-4c78-838d-a683eed6c01c",
+                "synergy_score": 1.7363,
+                "synergy_signal": "Puts a Merfolk on the board before Hakbal's first combat.",
+                "scryfall_uri": "https://scryfall.com/card/lci/178/cenote-scout?utm_source=api"
+            },
+            {
+                "name": "Cold-Eyed Selkie",
+                "quantity": 1,
+                "type_line": "Creature — Merfolk Rogue",
+                "mana_cost": "{1}{G/U}{G/U}",
+                "mana_value": 3.0,
+                "roles": [
+                    "Early Merfolk",
+                    "Card advantage",
+                    "Merfolk creatures"
+                ],
+                "primary_role": "Early Merfolk",
+                "oracle_id": "f33cd975-ab70-4209-a6d8-e0d727772bf2",
+                "synergy_score": 1.9452,
+                "synergy_signal": "Puts a Merfolk on the board before Hakbal's first combat.",
+                "scryfall_uri": "https://scryfall.com/card/otc/218/cold-eyed-selkie?utm_source=api"
+            },
+            {
+                "name": "Counterspell",
+                "quantity": 1,
+                "type_line": "Instant",
+                "mana_cost": "{U}{U}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Interaction"
+                ],
+                "primary_role": "Interaction",
+                "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+                "synergy_score": 1.0898,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+            },
+            {
+                "name": "Daughter of the Deep",
+                "quantity": 1,
+                "type_line": "Creature — Merfolk Noble",
+                "mana_cost": "{1}{U}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Early Merfolk",
+                    "Merfolk tokens",
+                    "Merfolk creatures",
+                    "Repeatable Merfolk tokens"
+                ],
+                "primary_role": "Early Merfolk",
+                "oracle_id": "63e0f03f-16da-4c09-ad03-8945f660942d",
+                "synergy_score": 2.4475,
+                "synergy_signal": "Puts a Merfolk on the board before Hakbal's first combat.",
+                "scryfall_uri": "https://scryfall.com/card/msc/618/daughter-of-the-deep?utm_source=api"
+            },
+            {
+                "name": "Deeproot Elite",
+                "quantity": 1,
+                "type_line": "Creature — Merfolk Warrior",
+                "mana_cost": "{1}{G}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Early Merfolk",
+                    "Merfolk creatures"
+                ],
+                "primary_role": "Early Merfolk",
+                "oracle_id": "764e8e6e-0ace-4fc8-8ca5-468a10ae3b73",
+                "synergy_score": 2.3178,
+                "synergy_signal": "Puts a Merfolk on the board before Hakbal's first combat.",
+                "scryfall_uri": "https://scryfall.com/card/lcc/237/deeproot-elite?utm_source=api"
+            },
+            {
+                "name": "Deeproot Pilgrimage",
+                "quantity": 1,
+                "type_line": "Enchantment",
+                "mana_cost": "{1}{U}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Merfolk tokens",
+                    "Repeatable Merfolk tokens"
+                ],
+                "primary_role": "Merfolk tokens",
+                "oracle_id": "188656d8-4ea8-4e58-88da-b010a16eb6f2",
+                "synergy_score": 1.9218,
+                "synergy_signal": "Adds more creatures that can explore with Hakbal.",
+                "scryfall_uri": "https://scryfall.com/card/lci/52/deeproot-pilgrimage?utm_source=api"
+            },
+            {
+                "name": "Deeproot Waters",
+                "quantity": 1,
+                "type_line": "Enchantment",
+                "mana_cost": "{2}{U}",
+                "mana_value": 3.0,
+                "roles": [
+                    "Merfolk tokens",
+                    "Repeatable Merfolk tokens"
+                ],
+                "primary_role": "Merfolk tokens",
+                "oracle_id": "8e7b31eb-7a91-4992-b24a-d81173e1dbc8",
+                "synergy_score": 2.3437,
+                "synergy_signal": "Adds more creatures that can explore with Hakbal.",
+                "scryfall_uri": "https://scryfall.com/card/lcc/152/deeproot-waters?utm_source=api"
+            },
+            {
+                "name": "Emperor Mihail II",
+                "quantity": 1,
+                "type_line": "Legendary Creature — Merfolk Noble",
+                "mana_cost": "{1}{U}{U}",
+                "mana_value": 3.0,
+                "roles": [
+                    "Early Merfolk",
+                    "Merfolk tokens",
+                    "Merfolk cards",
+                    "Card advantage",
+                    "Merfolk creatures",
+                    "Repeatable Merfolk tokens"
+                ],
+                "primary_role": "Early Merfolk",
+                "oracle_id": "6c901ff4-15c3-468f-9a1b-4c69a7bbc31a",
+                "synergy_score": 3.8645,
+                "synergy_signal": "Puts a Merfolk on the board before Hakbal's first combat.",
+                "scryfall_uri": "https://scryfall.com/card/lcc/155/emperor-mihail-ii?utm_source=api"
+            },
+            {
+                "name": "Forerunner of the Heralds",
+                "quantity": 1,
+                "type_line": "Creature — Merfolk Scout",
+                "mana_cost": "{3}{G}",
+                "mana_value": 4.0,
+                "roles": [
+                    "Merfolk creatures"
+                ],
+                "primary_role": "Merfolk creatures",
+                "oracle_id": "56e2bdcf-d1d8-4c56-af3a-388cd42353e6",
+                "synergy_score": 2.0214,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/rix/129/forerunner-of-the-heralds?utm_source=api"
+            },
+            {
+                "name": "Gray Harbor Merfolk",
+                "quantity": 1,
+                "type_line": "Creature — Merfolk Rogue",
+                "mana_cost": "{1}{U}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Early Merfolk",
+                    "Merfolk creatures"
+                ],
+                "primary_role": "Early Merfolk",
+                "oracle_id": "f0f79389-95f1-4110-9d3d-91779bc71604",
+                "synergy_score": 1.9339,
+                "synergy_signal": "Puts a Merfolk on the board before Hakbal's first combat.",
+                "scryfall_uri": "https://scryfall.com/card/clb/75/gray-harbor-merfolk?utm_source=api"
+            },
+            {
+                "name": "Herald of Secret Streams",
+                "quantity": 1,
+                "type_line": "Creature — Merfolk Warrior",
+                "mana_cost": "{3}{U}",
+                "mana_value": 4.0,
+                "roles": [
+                    "Counters payoff",
+                    "Team access",
+                    "Merfolk creatures"
+                ],
+                "primary_role": "Counters payoff",
+                "oracle_id": "366a218e-84d3-4cf9-bbc8-f2f8ecce92a3",
+                "synergy_score": 2.1591,
+                "synergy_signal": "Gets more value from +1/+1 counters already on creatures.",
+                "scryfall_uri": "https://scryfall.com/card/lcc/158/herald-of-secret-streams?utm_source=api"
+            },
+            {
+                "name": "Herald's Horn",
+                "quantity": 1,
+                "type_line": "Artifact",
+                "mana_cost": "{3}",
+                "mana_value": 3.0,
+                "roles": [
+                    "Card advantage",
+                    "Early ramp",
+                    "Mana acceleration",
+                    "Tribal ramp"
+                ],
+                "primary_role": "Card advantage",
+                "oracle_id": "c02c5547-b9c9-4b2d-9d12-e87bfba8f2d2",
+                "synergy_score": 1.3169,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/lcc/304/heralds-horn?utm_source=api"
+            },
+            {
+                "name": "Heroic Intervention",
+                "quantity": 1,
+                "type_line": "Instant",
+                "mana_cost": "{1}{G}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Team protection"
+                ],
+                "primary_role": "Team protection",
+                "oracle_id": "24882fa2-3fe9-4c1b-aa3d-0e6488b9db27",
+                "synergy_score": 1.3602,
+                "synergy_signal": "Can preserve creatures or permanents through applicable removal.",
+                "scryfall_uri": "https://scryfall.com/card/cmm/295/heroic-intervention?utm_source=api"
+            },
+            {
+                "name": "Inspiring Call",
+                "quantity": 1,
+                "type_line": "Instant",
+                "mana_cost": "{2}{G}",
+                "mana_value": 3.0,
+                "roles": [
+                    "Counters payoff",
+                    "Team protection",
+                    "Card advantage"
+                ],
+                "primary_role": "Counters payoff",
+                "oracle_id": "9b9a10ff-5a5d-4df8-88aa-18d84ff9117c",
+                "synergy_score": 2.2873,
+                "synergy_signal": "Gets more value from +1/+1 counters already on creatures.",
+                "scryfall_uri": "https://scryfall.com/card/tle/168/inspiring-call?utm_source=api"
+            },
+            {
+                "name": "Kami of Whispered Hopes",
+                "quantity": 1,
+                "type_line": "Creature — Spirit",
+                "mana_cost": "{2}{G}",
+                "mana_value": 3.0,
+                "roles": [
+                    "Counter multiplier",
+                    "Early ramp",
+                    "Mana acceleration"
+                ],
+                "primary_role": "Counter multiplier",
+                "oracle_id": "f122624f-f30d-444e-a62a-939829241045",
+                "synergy_score": 1.5051,
+                "synergy_signal": "Places additional +1/+1 counters when the effect applies.",
+                "scryfall_uri": "https://scryfall.com/card/soc/273/kami-of-whispered-hopes?utm_source=api"
+            },
+            {
+                "name": "Kiora's Follower",
+                "quantity": 1,
+                "type_line": "Creature — Merfolk",
+                "mana_cost": "{G}{U}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Early Merfolk",
+                    "Merfolk creatures"
+                ],
+                "primary_role": "Early Merfolk",
+                "oracle_id": "22c044ad-77d7-4c93-953d-e2daa9686ff7",
+                "synergy_score": 1.8436,
+                "synergy_signal": "Puts a Merfolk on the board before Hakbal's first combat.",
+                "scryfall_uri": "https://scryfall.com/card/lcc/273/kioras-follower?utm_source=api"
+            },
+            {
+                "name": "Kumena, Tyrant of Orazca",
+                "quantity": 1,
+                "type_line": "Legendary Creature — Merfolk Shaman",
+                "mana_cost": "{1}{G}{U}",
+                "mana_value": 3.0,
+                "roles": [
+                    "Early Merfolk",
+                    "Merfolk cards",
+                    "Card advantage",
+                    "Counter support",
+                    "Merfolk creatures"
+                ],
+                "primary_role": "Early Merfolk",
+                "oracle_id": "e7125493-febc-4e8e-abdc-5fc4f94a281c",
+                "synergy_score": 2.8482,
+                "synergy_signal": "Puts a Merfolk on the board before Hakbal's first combat.",
+                "scryfall_uri": "https://scryfall.com/card/lcc/274/kumena-tyrant-of-orazca?utm_source=api"
+            },
+            {
+                "name": "Lord of Atlantis",
+                "quantity": 1,
+                "type_line": "Creature — Merfolk",
+                "mana_cost": "{U}{U}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Early Merfolk",
+                    "Team access",
+                    "Islandwalk anthem",
+                    "Merfolk creatures",
+                    "Tribal anthem"
+                ],
+                "primary_role": "Early Merfolk",
+                "oracle_id": "cc7f290f-ca00-4285-9bdb-4b4402444f30",
+                "synergy_score": 3.2474,
+                "synergy_signal": "Puts a Merfolk on the board before Hakbal's first combat.",
+                "scryfall_uri": "https://scryfall.com/card/tsb/24/lord-of-atlantis?utm_source=api"
+            },
+            {
+                "name": "Lullmage Mentor",
+                "quantity": 1,
+                "type_line": "Creature — Merfolk Wizard",
+                "mana_cost": "{1}{U}{U}",
+                "mana_value": 3.0,
+                "roles": [
+                    "Early Merfolk",
+                    "Merfolk tokens",
+                    "Interaction",
+                    "Merfolk creatures",
+                    "Repeatable Merfolk tokens"
+                ],
+                "primary_role": "Early Merfolk",
+                "oracle_id": "752566b4-d3f5-4f10-b6f5-7185809f7a9d",
+                "synergy_score": 2.7028,
+                "synergy_signal": "Puts a Merfolk on the board before Hakbal's first combat.",
+                "scryfall_uri": "https://scryfall.com/card/zen/54/lullmage-mentor?utm_source=api"
+            },
+            {
+                "name": "Masked Vandal",
+                "quantity": 1,
+                "type_line": "Creature — Shapeshifter",
+                "mana_cost": "{1}{G}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Early Merfolk",
+                    "Interaction",
+                    "Merfolk creatures"
+                ],
+                "primary_role": "Early Merfolk",
+                "oracle_id": "210940f1-3c11-4877-bbfc-2429c03f98ee",
+                "synergy_score": 1.6707,
+                "synergy_signal": "Puts a Merfolk on the board before Hakbal's first combat.",
+                "scryfall_uri": "https://scryfall.com/card/khm/184/masked-vandal?utm_source=api"
+            },
+            {
+                "name": "Master of the Pearl Trident",
+                "quantity": 1,
+                "type_line": "Creature — Merfolk",
+                "mana_cost": "{U}{U}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Early Merfolk",
+                    "Team access",
+                    "Islandwalk anthem",
+                    "Merfolk creatures",
+                    "Tribal anthem"
+                ],
+                "primary_role": "Early Merfolk",
+                "oracle_id": "9f6ea9fe-eee5-4dca-a34e-c66d3e218716",
+                "synergy_score": 3.4164,
+                "synergy_signal": "Puts a Merfolk on the board before Hakbal's first combat.",
+                "scryfall_uri": "https://scryfall.com/card/lcc/162/master-of-the-pearl-trident?utm_source=api"
+            },
+            {
+                "name": "Merfolk Branchwalker",
+                "quantity": 1,
+                "type_line": "Creature — Merfolk Scout",
+                "mana_cost": "{1}{G}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Early Merfolk",
+                    "Extra explore",
+                    "Merfolk creatures"
+                ],
+                "primary_role": "Early Merfolk",
+                "oracle_id": "24b5dbe3-578a-4897-8215-e723f00a8f1a",
+                "synergy_score": 1.7577,
+                "synergy_signal": "Puts a Merfolk on the board before Hakbal's first combat.",
+                "scryfall_uri": "https://scryfall.com/card/j25/688/merfolk-branchwalker?utm_source=api"
+            },
+            {
+                "name": "Merfolk Cave-Diver",
+                "quantity": 1,
+                "type_line": "Creature — Merfolk Scout",
+                "mana_cost": "{2}{U}",
+                "mana_value": 3.0,
+                "roles": [
+                    "Early Merfolk",
+                    "Explore payoff",
+                    "Merfolk creatures"
+                ],
+                "primary_role": "Early Merfolk",
+                "oracle_id": "2f1019df-3e76-446c-ba33-f9dfe56b10bf",
+                "synergy_score": 2.4454,
+                "synergy_signal": "Puts a Merfolk on the board before Hakbal's first combat.",
+                "scryfall_uri": "https://scryfall.com/card/lci/65/merfolk-cave-diver?utm_source=api"
+            },
+            {
+                "name": "Merfolk Mistbinder",
+                "quantity": 1,
+                "type_line": "Creature — Merfolk Shaman",
+                "mana_cost": "{G}{U}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Early Merfolk",
+                    "Merfolk creatures",
+                    "Tribal anthem"
+                ],
+                "primary_role": "Early Merfolk",
+                "oracle_id": "be56dfea-1ece-4f06-b1cc-d7425b5018b4",
+                "synergy_score": 2.9684,
+                "synergy_signal": "Puts a Merfolk on the board before Hakbal's first combat.",
+                "scryfall_uri": "https://scryfall.com/card/lcc/276/merfolk-mistbinder?utm_source=api"
+            },
+            {
+                "name": "Merfolk Skydiver",
+                "quantity": 1,
+                "type_line": "Creature — Merfolk Mutant",
+                "mana_cost": "{G}{U}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Early Merfolk",
+                    "Counter support",
+                    "Merfolk creatures"
+                ],
+                "primary_role": "Early Merfolk",
+                "oracle_id": "5d2ccaa4-4815-4987-889f-d08c4d1e7a8e",
+                "synergy_score": 2.1434,
+                "synergy_signal": "Puts a Merfolk on the board before Hakbal's first combat.",
+                "scryfall_uri": "https://scryfall.com/card/lcc/277/merfolk-skydiver?utm_source=api"
+            },
+            {
+                "name": "Merfolk Sovereign",
+                "quantity": 1,
+                "type_line": "Creature — Merfolk Noble",
+                "mana_cost": "{1}{U}{U}",
+                "mana_value": 3.0,
+                "roles": [
+                    "Early Merfolk",
+                    "Merfolk creatures",
+                    "Tribal anthem"
+                ],
+                "primary_role": "Early Merfolk",
+                "oracle_id": "16aba9af-7a12-4c3d-87eb-06278921cb7c",
+                "synergy_score": 2.3099,
+                "synergy_signal": "Puts a Merfolk on the board before Hakbal's first combat.",
+                "scryfall_uri": "https://scryfall.com/card/lcc/164/merfolk-sovereign?utm_source=api"
+            },
+            {
+                "name": "Merfolk Trickster",
+                "quantity": 1,
+                "type_line": "Creature — Merfolk Wizard",
+                "mana_cost": "{U}{U}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Early Merfolk",
+                    "Interaction",
+                    "Merfolk creatures"
+                ],
+                "primary_role": "Early Merfolk",
+                "oracle_id": "f712aed5-d6e0-45d3-ae20-518b765ce9da",
+                "synergy_score": 1.5464,
+                "synergy_signal": "Puts a Merfolk on the board before Hakbal's first combat.",
+                "scryfall_uri": "https://scryfall.com/card/dom/56/merfolk-trickster?utm_source=api"
+            },
+            {
+                "name": "Mist Dancer",
+                "quantity": 1,
+                "type_line": "Creature — Merfolk Wizard",
+                "mana_cost": "{4}{U}",
+                "mana_value": 5.0,
+                "roles": [
+                    "Team access",
+                    "Merfolk creatures"
+                ],
+                "primary_role": "Team access",
+                "oracle_id": "bf76ba01-e06f-4451-a4b4-cf548b43eafc",
+                "synergy_score": 2.3244,
+                "synergy_signal": "Can help the Merfolk get damage through after growing. Islandwalk needs a defending player to control an Island.",
+                "scryfall_uri": "https://scryfall.com/card/lcc/76/mist-dancer?utm_source=api"
+            },
+            {
+                "name": "Mist-Cloaked Herald",
+                "quantity": 1,
+                "type_line": "Creature — Merfolk Warrior",
+                "mana_cost": "{U}",
+                "mana_value": 1.0,
+                "roles": [
+                    "Early Merfolk",
+                    "Merfolk creatures"
+                ],
+                "primary_role": "Early Merfolk",
+                "oracle_id": "74255add-2894-4c31-81c1-d38873fa325f",
+                "synergy_score": 1.7823,
+                "synergy_signal": "Puts a Merfolk on the board before Hakbal's first combat.",
+                "scryfall_uri": "https://scryfall.com/card/msc/760/mist-cloaked-herald?utm_source=api"
+            },
+            {
+                "name": "Mutational Advantage",
+                "quantity": 1,
+                "type_line": "Instant",
+                "mana_cost": "{1}{G}{U}",
+                "mana_value": 3.0,
+                "roles": [
+                    "Team protection",
+                    "Counter support"
+                ],
+                "primary_role": "Team protection",
+                "oracle_id": "2daa5b89-e772-4a2b-ad52-bbbf148c7b2f",
+                "synergy_score": 1.8973,
+                "synergy_signal": "Can preserve creatures or permanents through applicable removal.",
+                "scryfall_uri": "https://scryfall.com/card/sld/2454/mutational-advantage?utm_source=api"
+            },
+            {
+                "name": "Nature's Lore",
+                "quantity": 1,
+                "type_line": "Sorcery",
+                "mana_cost": "{1}{G}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Early ramp",
+                    "Mana acceleration"
+                ],
+                "primary_role": "Early ramp",
+                "oracle_id": "78826359-fe63-44ad-adc4-a17ffcd710e4",
+                "synergy_score": 1.0504,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/msc/177/natures-lore?utm_source=api"
+            },
+            {
+                "name": "Nicanzil, Current Conductor",
+                "quantity": 1,
+                "type_line": "Legendary Creature — Merfolk Scout",
+                "mana_cost": "{G}{U}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Early Merfolk",
+                    "Explore payoff",
+                    "Merfolk creatures"
+                ],
+                "primary_role": "Early Merfolk",
+                "oracle_id": "4cb86fb6-3e06-4c67-aee0-d5952178f664",
+                "synergy_score": 2.4232,
+                "synergy_signal": "Puts a Merfolk on the board before Hakbal's first combat.",
+                "scryfall_uri": "https://scryfall.com/card/lci/236/nicanzil-current-conductor?utm_source=api"
+            },
+            {
+                "name": "Overwhelming Stampede",
+                "quantity": 1,
+                "type_line": "Sorcery",
+                "mana_cost": "{3}{G}{G}",
+                "mana_value": 5.0,
+                "roles": [
+                    "Team access",
+                    "Team finish"
+                ],
+                "primary_role": "Team access",
+                "oracle_id": "e1e96802-fd0c-41f1-aa21-3287d75a0e88",
+                "synergy_score": 1.3981,
+                "synergy_signal": "Can help the Merfolk get damage through after growing. Islandwalk needs a defending player to control an Island.",
+                "scryfall_uri": "https://scryfall.com/card/msc/178/overwhelming-stampede?utm_source=api"
+            },
+            {
+                "name": "Path of Discovery",
+                "quantity": 1,
+                "type_line": "Enchantment",
+                "mana_cost": "{3}{G}",
+                "mana_value": 4.0,
+                "roles": [
+                    "Extra explore"
+                ],
+                "primary_role": "Extra explore",
+                "oracle_id": "52714c3c-6821-44dd-88ba-813554df9914",
+                "synergy_score": 0.9077,
+                "synergy_signal": "Explores independently of Hakbal's combat trigger.",
+                "scryfall_uri": "https://scryfall.com/card/msc/179/path-of-discovery?utm_source=api"
+            },
+            {
+                "name": "Pongify",
+                "quantity": 1,
+                "type_line": "Instant",
+                "mana_cost": "{U}",
+                "mana_value": 1.0,
+                "roles": [
+                    "Interaction"
+                ],
+                "primary_role": "Interaction",
+                "oracle_id": "05849bd6-8f38-4031-be2b-e2aa03beb8cc",
+                "synergy_score": 1.3639,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/tdc/160/pongify?utm_source=api"
+            },
+            {
+                "name": "Realmwalker",
+                "quantity": 1,
+                "type_line": "Creature — Shapeshifter",
+                "mana_cost": "{2}{G}",
+                "mana_value": 3.0,
+                "roles": [
+                    "Early Merfolk",
+                    "Merfolk cards",
+                    "Card advantage",
+                    "Merfolk creatures"
+                ],
+                "primary_role": "Early Merfolk",
+                "oracle_id": "b81eaa2f-0554-41c6-bdf6-d1cb73b8f56f",
+                "synergy_score": 1.9565,
+                "synergy_signal": "Puts a Merfolk on the board before Hakbal's first combat.",
+                "scryfall_uri": "https://scryfall.com/card/ecc/114/realmwalker?utm_source=api"
+            },
+            {
+                "name": "Ripples of Potential",
+                "quantity": 1,
+                "type_line": "Instant",
+                "mana_cost": "{1}{U}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Team protection",
+                    "Counter support"
+                ],
+                "primary_role": "Team protection",
+                "oracle_id": "45bcebd0-5e93-4433-b92f-b4c161d04bd6",
+                "synergy_score": 1.6592,
+                "synergy_signal": "Can preserve creatures or permanents through applicable removal.",
+                "scryfall_uri": "https://scryfall.com/card/eoc/77/ripples-of-potential?utm_source=api"
+            },
+            {
+                "name": "Rishadan Dockhand",
+                "quantity": 1,
+                "type_line": "Creature — Merfolk",
+                "mana_cost": "{U}",
+                "mana_value": 1.0,
+                "roles": [
+                    "Early Merfolk",
+                    "Merfolk creatures"
+                ],
+                "primary_role": "Early Merfolk",
+                "oracle_id": "3d199876-09f3-4e14-8598-79f0ec2afafa",
+                "synergy_score": 1.6418,
+                "synergy_signal": "Puts a Merfolk on the board before Hakbal's first combat.",
+                "scryfall_uri": "https://scryfall.com/card/mh2/59/rishadan-dockhand?utm_source=api"
+            },
+            {
+                "name": "River Sneak",
+                "quantity": 1,
+                "type_line": "Creature — Merfolk Warrior",
+                "mana_cost": "{1}{U}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Early Merfolk",
+                    "Merfolk creatures"
+                ],
+                "primary_role": "Early Merfolk",
+                "oracle_id": "678095cc-ec8f-471a-b675-e59905d65c33",
+                "synergy_score": 2.513,
+                "synergy_signal": "Puts a Merfolk on the board before Hakbal's first combat.",
+                "scryfall_uri": "https://scryfall.com/card/xln/70/river-sneak?utm_source=api"
+            },
+            {
+                "name": "Sea Scryer",
+                "quantity": 1,
+                "type_line": "Creature — Merfolk Wizard",
+                "mana_cost": "{1}{U}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Early Merfolk",
+                    "Early ramp",
+                    "Mana acceleration",
+                    "Merfolk creatures"
+                ],
+                "primary_role": "Early Merfolk",
+                "oracle_id": "f17954dd-c8e0-4983-b81e-5440cca41afc",
+                "synergy_score": 1.6395,
+                "synergy_signal": "Puts a Merfolk on the board before Hakbal's first combat.",
+                "scryfall_uri": "https://scryfall.com/card/mir/90/sea-scryer?utm_source=api"
+            },
+            {
+                "name": "Seafloor Oracle",
+                "quantity": 1,
+                "type_line": "Creature — Merfolk Wizard",
+                "mana_cost": "{2}{U}{U}",
+                "mana_value": 4.0,
+                "roles": [
+                    "Merfolk cards",
+                    "Card advantage",
+                    "Merfolk creatures"
+                ],
+                "primary_role": "Merfolk cards",
+                "oracle_id": "f9f719cb-7778-4109-bbd3-4504ee1b5f49",
+                "synergy_score": 2.6386,
+                "synergy_signal": "Uses the Merfolk already in your list to keep spells available or draw cards.",
+                "scryfall_uri": "https://scryfall.com/card/lcc/170/seafloor-oracle?utm_source=api"
+            },
+            {
+                "name": "Seeker of Sunlight",
+                "quantity": 1,
+                "type_line": "Creature — Merfolk Scout",
+                "mana_cost": "{G}",
+                "mana_value": 1.0,
+                "roles": [
+                    "Early Merfolk",
+                    "Extra explore",
+                    "Merfolk creatures"
+                ],
+                "primary_role": "Early Merfolk",
+                "oracle_id": "cba9d6a2-1772-42dc-9bfb-c933a092be19",
+                "synergy_score": 1.7351,
+                "synergy_signal": "Puts a Merfolk on the board before Hakbal's first combat.",
+                "scryfall_uri": "https://scryfall.com/card/lci/210/seeker-of-sunlight?utm_source=api"
+            },
+            {
+                "name": "Shared Roots",
+                "quantity": 1,
+                "type_line": "Sorcery — Lesson",
+                "mana_cost": "{1}{G}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Early ramp",
+                    "Mana acceleration"
+                ],
+                "primary_role": "Early ramp",
+                "oracle_id": "9e0fd3bf-f47a-4f06-8ff1-73f6bf5d1e03",
+                "synergy_score": 1.238,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/tla/196/shared-roots?utm_source=api"
+            },
+            {
+                "name": "Silvergill Adept",
+                "quantity": 1,
+                "type_line": "Creature — Merfolk Wizard",
+                "mana_cost": "{1}{U}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Early Merfolk",
+                    "Card advantage",
+                    "Merfolk creatures"
+                ],
+                "primary_role": "Early Merfolk",
+                "oracle_id": "cb66c5ec-e7a4-4bd2-b825-6c9b846ba40d",
+                "synergy_score": 1.4606,
+                "synergy_signal": "Puts a Merfolk on the board before Hakbal's first combat.",
+                "scryfall_uri": "https://scryfall.com/card/rix/53/silvergill-adept?utm_source=api"
+            },
+            {
+                "name": "Silvergill Mentor",
+                "quantity": 1,
+                "type_line": "Creature — Merfolk Wizard",
+                "mana_cost": "{1}{U}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Early Merfolk",
+                    "Merfolk tokens",
+                    "Merfolk creatures"
+                ],
+                "primary_role": "Early Merfolk",
+                "oracle_id": "dcf07f38-422f-46c3-aee9-50540b9c9115",
+                "synergy_score": 2.0798,
+                "synergy_signal": "Puts a Merfolk on the board before Hakbal's first combat.",
+                "scryfall_uri": "https://scryfall.com/card/ecl/69/silvergill-mentor?utm_source=api"
+            },
+            {
+                "name": "Singer of Swift Rivers",
+                "quantity": 1,
+                "type_line": "Creature — Merfolk Shaman",
+                "mana_cost": "{1}{G}{U}",
+                "mana_value": 3.0,
+                "roles": [
+                    "Early Merfolk",
+                    "Commander protection",
+                    "Merfolk creatures"
+                ],
+                "primary_role": "Early Merfolk",
+                "oracle_id": "7df43670-c948-464d-9bb9-db672e755f0c",
+                "synergy_score": 1.8031,
+                "synergy_signal": "Puts a Merfolk on the board before Hakbal's first combat.",
+                "scryfall_uri": "https://scryfall.com/card/lcc/98/singer-of-swift-rivers?utm_source=api"
+            },
+            {
+                "name": "Stonybrook Banneret",
+                "quantity": 1,
+                "type_line": "Creature — Merfolk Wizard",
+                "mana_cost": "{1}{U}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Early Merfolk",
+                    "Early ramp",
+                    "Mana acceleration",
+                    "Merfolk creatures",
+                    "Tribal ramp"
+                ],
+                "primary_role": "Early Merfolk",
+                "oracle_id": "0d6202c7-b19c-429a-85c4-332024381dd7",
+                "synergy_score": 2.5546,
+                "synergy_signal": "Puts a Merfolk on the board before Hakbal's first combat.",
+                "scryfall_uri": "https://scryfall.com/card/lcc/173/stonybrook-banneret?utm_source=api"
+            },
+            {
+                "name": "Streambed Aquitects",
+                "quantity": 1,
+                "type_line": "Creature — Merfolk Scout",
+                "mana_cost": "{1}{U}{U}",
+                "mana_value": 3.0,
+                "roles": [
+                    "Early Merfolk",
+                    "Island makers",
+                    "Merfolk creatures"
+                ],
+                "primary_role": "Early Merfolk",
+                "oracle_id": "61251125-1379-43e9-8fb1-ce03ca399083",
+                "synergy_score": 1.9626,
+                "synergy_signal": "Puts a Merfolk on the board before Hakbal's first combat.",
+                "scryfall_uri": "https://scryfall.com/card/ddt/18/streambed-aquitects?utm_source=api"
+            },
+            {
+                "name": "Svyelun of Sea and Sky",
+                "quantity": 1,
+                "type_line": "Legendary Creature — Merfolk God",
+                "mana_cost": "{1}{U}{U}",
+                "mana_value": 3.0,
+                "roles": [
+                    "Early Merfolk",
+                    "Card advantage",
+                    "Merfolk creatures",
+                    "Merfolk ward"
+                ],
+                "primary_role": "Early Merfolk",
+                "oracle_id": "872bebff-720d-459b-8f86-fb9129a8d1fb",
+                "synergy_score": 2.6801,
+                "synergy_signal": "Puts a Merfolk on the board before Hakbal's first combat.",
+                "scryfall_uri": "https://scryfall.com/card/lcc/175/svyelun-of-sea-and-sky?utm_source=api"
+            },
+            {
+                "name": "Swift Warden",
+                "quantity": 1,
+                "type_line": "Creature — Merfolk Warrior",
+                "mana_cost": "{1}{G}{G}",
+                "mana_value": 3.0,
+                "roles": [
+                    "Early Merfolk",
+                    "Commander protection",
+                    "Merfolk creatures"
+                ],
+                "primary_role": "Early Merfolk",
+                "oracle_id": "0928ddda-20ea-462e-9f00-6c10ef1cfb4b",
+                "synergy_score": 1.7761,
+                "synergy_signal": "Puts a Merfolk on the board before Hakbal's first combat.",
+                "scryfall_uri": "https://scryfall.com/card/rix/146/swift-warden?utm_source=api"
+            },
+            {
+                "name": "Talisman of Curiosity",
+                "quantity": 1,
+                "type_line": "Artifact",
+                "mana_cost": "{2}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Early ramp",
+                    "Mana acceleration"
+                ],
+                "primary_role": "Early ramp",
+                "oracle_id": "8c34b089-aad1-476e-958a-3077bf1bbb51",
+                "synergy_score": 1.3756,
+                "synergy_signal": null,
+                "scryfall_uri": "https://scryfall.com/card/mkc/241/talisman-of-curiosity?utm_source=api"
+            },
+            {
+                "name": "Tidal Warrior",
+                "quantity": 1,
+                "type_line": "Creature — Merfolk Warrior",
+                "mana_cost": "{U}",
+                "mana_value": 1.0,
+                "roles": [
+                    "Early Merfolk",
+                    "Island makers",
+                    "Merfolk creatures"
+                ],
+                "primary_role": "Early Merfolk",
+                "oracle_id": "9a1bc869-08a1-4a70-9c9f-2e02e47cd95b",
+                "synergy_score": 1.6586,
+                "synergy_signal": "Puts a Merfolk on the board before Hakbal's first combat.",
+                "scryfall_uri": "https://scryfall.com/card/ddt/20/tidal-warrior?utm_source=api"
+            },
+            {
+                "name": "Tide Shaper",
+                "quantity": 1,
+                "type_line": "Creature — Merfolk Wizard",
+                "mana_cost": "{U}",
+                "mana_value": 1.0,
+                "roles": [
+                    "Early Merfolk",
+                    "Island makers",
+                    "Merfolk creatures"
+                ],
+                "primary_role": "Early Merfolk",
+                "oracle_id": "cf4be71e-0a9a-47a3-b0ec-43e04c3c07a0",
+                "synergy_score": 1.8142,
+                "synergy_signal": "Puts a Merfolk on the board before Hakbal's first combat.",
+                "scryfall_uri": "https://scryfall.com/card/mh2/72/tide-shaper?utm_source=api"
+            },
+            {
+                "name": "Tishana's Tidebinder",
+                "quantity": 1,
+                "type_line": "Creature — Merfolk Wizard",
+                "mana_cost": "{2}{U}",
+                "mana_value": 3.0,
+                "roles": [
+                    "Early Merfolk",
+                    "Interaction",
+                    "Merfolk creatures"
+                ],
+                "primary_role": "Early Merfolk",
+                "oracle_id": "2993dc7d-723d-4a9b-94bd-4bb02a9f7243",
+                "synergy_score": 1.8345,
+                "synergy_signal": "Puts a Merfolk on the board before Hakbal's first combat.",
+                "scryfall_uri": "https://scryfall.com/card/lci/81/tishanas-tidebinder?utm_source=api"
+            },
+            {
+                "name": "Topography Tracker",
+                "quantity": 1,
+                "type_line": "Creature — Merfolk Scout",
+                "mana_cost": "{2}{G}",
+                "mana_value": 3.0,
+                "roles": [
+                    "Early Merfolk",
+                    "Explore payoff",
+                    "Merfolk creatures"
+                ],
+                "primary_role": "Early Merfolk",
+                "oracle_id": "0171861e-98d5-4e58-834f-899d8ad7acea",
+                "synergy_score": 2.2199,
+                "synergy_signal": "Puts a Merfolk on the board before Hakbal's first combat.",
+                "scryfall_uri": "https://scryfall.com/card/lcc/95/topography-tracker?utm_source=api"
+            },
+            {
+                "name": "Triton Shorestalker",
+                "quantity": 1,
+                "type_line": "Creature — Merfolk Rogue",
+                "mana_cost": "{U}",
+                "mana_value": 1.0,
+                "roles": [
+                    "Early Merfolk",
+                    "Merfolk creatures"
+                ],
+                "primary_role": "Early Merfolk",
+                "oracle_id": "71a60247-17e5-44bd-9fed-f7d550b09ef3",
+                "synergy_score": 1.7845,
+                "synergy_signal": "Puts a Merfolk on the board before Hakbal's first combat.",
+                "scryfall_uri": "https://scryfall.com/card/otc/121/triton-shorestalker?utm_source=api"
+            },
+            {
+                "name": "Twists and Turns // Mycoid Maze",
+                "quantity": 1,
+                "type_line": "Enchantment // Land — Cave",
+                "mana_cost": "",
+                "mana_value": 1.0,
+                "roles": [
+                    "Explore payoff",
+                    "Extra explore",
+                    "Card advantage"
+                ],
+                "primary_role": "Explore payoff",
+                "oracle_id": "740aa9d9-91a9-431e-8bf9-1344e5273e27",
+                "synergy_score": 2.1793,
+                "synergy_signal": "Benefits when your creatures explore or makes an explore happen twice.",
+                "scryfall_uri": "https://scryfall.com/card/lci/217/twists-and-turns-mycoid-maze?utm_source=api"
+            },
+            {
+                "name": "Vodalian Hexcatcher",
+                "quantity": 1,
+                "type_line": "Creature — Merfolk Wizard",
+                "mana_cost": "{1}{U}",
+                "mana_value": 2.0,
+                "roles": [
+                    "Early Merfolk",
+                    "Interaction",
+                    "Merfolk creatures",
+                    "Tribal anthem"
+                ],
+                "primary_role": "Early Merfolk",
+                "oracle_id": "4246b503-0da8-4de7-9343-9dfb3c3672df",
+                "synergy_score": 2.954,
+                "synergy_signal": "Puts a Merfolk on the board before Hakbal's first combat.",
+                "scryfall_uri": "https://scryfall.com/card/dmu/75/vodalian-hexcatcher?utm_source=api"
+            },
+            {
+                "name": "Wave Goodbye",
+                "quantity": 1,
+                "type_line": "Sorcery",
+                "mana_cost": "{2}{U}{U}",
+                "mana_value": 4.0,
+                "roles": [
+                    "Counters payoff",
+                    "Team finish",
+                    "Interaction"
+                ],
+                "primary_role": "Counters payoff",
+                "oracle_id": "06ef46c6-00ba-40e6-b866-d0095ab83749",
+                "synergy_score": 2.0069,
+                "synergy_signal": "Gets more value from +1/+1 counters already on creatures.",
+                "scryfall_uri": "https://scryfall.com/card/tmc/46/wave-goodbye?utm_source=api"
+            },
+            {
+                "name": "Zegana, Utopian Speaker",
+                "quantity": 1,
+                "type_line": "Legendary Creature — Merfolk Wizard",
+                "mana_cost": "{2}{G}{U}",
+                "mana_value": 4.0,
+                "roles": [
+                    "Counters payoff",
+                    "Card advantage",
+                    "Merfolk creatures"
+                ],
+                "primary_role": "Counters payoff",
+                "oracle_id": "04260930-ff38-4b35-9ec4-e89196a4f2c7",
+                "synergy_score": 1.6766,
+                "synergy_signal": "Gets more value from +1/+1 counters already on creatures.",
+                "scryfall_uri": "https://scryfall.com/card/lcc/298/zegana-utopian-speaker?utm_source=api"
+            }
+        ],
+        "deck_text": "1 Hakbal of the Surging Soul *CMDR*\n1 Barkchannel Pathway // Tidechannel Pathway\n1 Botanical Sanctum\n1 Breeding Pool\n1 City of Brass\n1 Command Tower\n1 Dreamroot Cascade\n1 Exotic Orchard\n1 Flooded Strand\n11 Forest\n1 Hinterland Harbor\n11 Island\n1 Rejuvenating Springs\n1 Waterlogged Grove\n1 Windswept Heath\n1 Yavimaya Coast\n1 Aquitect's Will\n1 Arcane Signet\n1 Attuma, Atlantean Warlord\n1 Bred for the Hunt\n1 Cenote Scout\n1 Cold-Eyed Selkie\n1 Counterspell\n1 Daughter of the Deep\n1 Deeproot Elite\n1 Deeproot Pilgrimage\n1 Deeproot Waters\n1 Emperor Mihail II\n1 Forerunner of the Heralds\n1 Gray Harbor Merfolk\n1 Herald of Secret Streams\n1 Herald's Horn\n1 Heroic Intervention\n1 Inspiring Call\n1 Kami of Whispered Hopes\n1 Kiora's Follower\n1 Kumena, Tyrant of Orazca\n1 Lord of Atlantis\n1 Lullmage Mentor\n1 Masked Vandal\n1 Master of the Pearl Trident\n1 Merfolk Branchwalker\n1 Merfolk Cave-Diver\n1 Merfolk Mistbinder\n1 Merfolk Skydiver\n1 Merfolk Sovereign\n1 Merfolk Trickster\n1 Mist Dancer\n1 Mist-Cloaked Herald\n1 Mutational Advantage\n1 Nature's Lore\n1 Nicanzil, Current Conductor\n1 Overwhelming Stampede\n1 Path of Discovery\n1 Pongify\n1 Realmwalker\n1 Ripples of Potential\n1 Rishadan Dockhand\n1 River Sneak\n1 Sea Scryer\n1 Seafloor Oracle\n1 Seeker of Sunlight\n1 Shared Roots\n1 Silvergill Adept\n1 Silvergill Mentor\n1 Singer of Swift Rivers\n1 Stonybrook Banneret\n1 Streambed Aquitects\n1 Svyelun of Sea and Sky\n1 Swift Warden\n1 Talisman of Curiosity\n1 Tidal Warrior\n1 Tide Shaper\n1 Tishana's Tidebinder\n1 Topography Tracker\n1 Triton Shorestalker\n1 Twists and Turns // Mycoid Maze\n1 Vodalian Hexcatcher\n1 Wave Goodbye\n1 Zegana, Utopian Speaker\n",
+        "export_text": "1 Hakbal of the Surging Soul *CMDR*\n1 Barkchannel Pathway // Tidechannel Pathway\n1 Botanical Sanctum\n1 Breeding Pool\n1 City of Brass\n1 Command Tower\n1 Dreamroot Cascade\n1 Exotic Orchard\n1 Flooded Strand\n11 Forest\n1 Hinterland Harbor\n11 Island\n1 Rejuvenating Springs\n1 Waterlogged Grove\n1 Windswept Heath\n1 Yavimaya Coast\n1 Aquitect's Will\n1 Arcane Signet\n1 Attuma, Atlantean Warlord\n1 Bred for the Hunt\n1 Cenote Scout\n1 Cold-Eyed Selkie\n1 Counterspell\n1 Daughter of the Deep\n1 Deeproot Elite\n1 Deeproot Pilgrimage\n1 Deeproot Waters\n1 Emperor Mihail II\n1 Forerunner of the Heralds\n1 Gray Harbor Merfolk\n1 Herald of Secret Streams\n1 Herald's Horn\n1 Heroic Intervention\n1 Inspiring Call\n1 Kami of Whispered Hopes\n1 Kiora's Follower\n1 Kumena, Tyrant of Orazca\n1 Lord of Atlantis\n1 Lullmage Mentor\n1 Masked Vandal\n1 Master of the Pearl Trident\n1 Merfolk Branchwalker\n1 Merfolk Cave-Diver\n1 Merfolk Mistbinder\n1 Merfolk Skydiver\n1 Merfolk Sovereign\n1 Merfolk Trickster\n1 Mist Dancer\n1 Mist-Cloaked Herald\n1 Mutational Advantage\n1 Nature's Lore\n1 Nicanzil, Current Conductor\n1 Overwhelming Stampede\n1 Path of Discovery\n1 Pongify\n1 Realmwalker\n1 Ripples of Potential\n1 Rishadan Dockhand\n1 River Sneak\n1 Sea Scryer\n1 Seafloor Oracle\n1 Seeker of Sunlight\n1 Shared Roots\n1 Silvergill Adept\n1 Silvergill Mentor\n1 Singer of Swift Rivers\n1 Stonybrook Banneret\n1 Streambed Aquitects\n1 Svyelun of Sea and Sky\n1 Swift Warden\n1 Talisman of Curiosity\n1 Tidal Warrior\n1 Tide Shaper\n1 Tishana's Tidebinder\n1 Topography Tracker\n1 Triton Shorestalker\n1 Twists and Turns // Mycoid Maze\n1 Vodalian Hexcatcher\n1 Wave Goodbye\n1 Zegana, Utopian Speaker\n",
+        "synergy_score": 2.1323,
+        "validation": {
+            "valid": true,
+            "checks": {
+                "card_count": true,
+                "commander_identity": true,
+                "metadata_complete": true,
+                "color_identity": true,
+                "singleton": true,
+                "commander_legality": true,
+                "legal_catalog": true
+            },
+            "errors": [],
+            "external_rating": {
+                "schema_version": 1,
+                "deck_sha256": "ffc82059f86350387608fd44914316c252a025d952afed3dbabd72c476d257dc",
+                "source": "edhpowerlevel.com",
+                "checked_at": "2026-12-19T16:23:15.349224+00:00",
+                "card_count": 100,
+                "playability_pct": 75.5,
+                "bracket": 2,
+                "source_url": "https://edhpowerlevel.com/?d=1+Barkchannel+Pathway+%2F%2F+Tidechannel+Pathway~1+Botanical+Sanctum~1+Breeding+Pool~1+City+of+Brass~1+Command+Tower~1+Dreamroot+Cascade~1+Exotic+Orchard~1+Flooded+Strand~11+Forest~1+Hinterland+Harbor~11+Island~1+Rejuvenating+Springs~1+Waterlogged+Grove~1+Windswept+Heath~1+Yavimaya+Coast~1+Aquitect%27s+Will~1+Arcane+Signet~1+Attuma%2C+Atlantean+Warlord~1+Bred+for+the+Hunt~1+Cenote+Scout~1+Cold-Eyed+Selkie~1+Counterspell~1+Daughter+of+the+Deep~1+Deeproot+Elite~1+Deeproot+Pilgrimage~1+Deeproot+Waters~1+Emperor+Mihail+II~1+Forerunner+of+the+Heralds~1+Gray+Harbor+Merfolk~1+Herald+of+Secret+Streams~1+Herald%27s+Horn~1+Heroic+Intervention~1+Inspiring+Call~1+Kami+of+Whispered+Hopes~1+Kiora%27s+Follower~1+Kumena%2C+Tyrant+of+Orazca~1+Lord+of+Atlantis~1+Lullmage+Mentor~1+Masked+Vandal~1+Master+of+the+Pearl+Trident~1+Merfolk+Branchwalker~1+Merfolk+Cave-Diver~1+Merfolk+Mistbinder~1+Merfolk+Skydiver~1+Merfolk+Sovereign~1+Merfolk+Trickster~1+Mist+Dancer~1+Mist-Cloaked+Herald~1+Mutational+Advantage~1+Nature%27s+Lore~1+Nicanzil%2C+Current+Conductor~1+Overwhelming+Stampede~1+Path+of+Discovery~1+Pongify~1+Realmwalker~1+Ripples+of+Potential~1+Rishadan+Dockhand~1+River+Sneak~1+Sea+Scryer~1+Seafloor+Oracle~1+Seeker+of+Sunlight~1+Shared+Roots~1+Silvergill+Adept~1+Silvergill+Mentor~1+Singer+of+Swift+Rivers~1+Stonybrook+Banneret~1+Streambed+Aquitects~1+Svyelun+of+Sea+and+Sky~1+Swift+Warden~1+Talisman+of+Curiosity~1+Tidal+Warrior~1+Tide+Shaper~1+Tishana%27s+Tidebinder~1+Topography+Tracker~1+Triton+Shorestalker~1+Twists+and+Turns+%2F%2F+Mycoid+Maze~1+Vodalian+Hexcatcher~1+Wave+Goodbye~1+Zegana%2C+Utopian+Speaker~~1+Hakbal+of+the+Surging+Soul~Z~",
+                "power_level": "6.16",
+                "score_bracket": 2,
+                "bracket_restrictions": {
+                    "extra_turns": [],
+                    "extra_turn_copying": [],
+                    "extra_turn_recursion": [],
+                    "mass_land_denial": [],
+                    "two_card_combos": [],
+                    "game_changers": [],
+                    "permanent_fast_mana": []
+                },
+                "restriction_check": {
+                    "status": "complete",
+                    "method": "edhpowerlevel_page",
+                    "source_script_sha256": "798874a06a0f48fd591c714ea04decd2f2629fee3bd636e7d79aa45527dd0f9d",
+                    "commander_names": [
+                        "Hakbal of the Surging Soul"
+                    ]
+                },
+                "status": "verified"
+            }
+        },
+        "mana_diagnostics": {
+            "land_count": 35,
+            "suggested_land_count": 35,
+            "average_nonland_mana_value": 2.453125,
+            "role_counts": {
+                "Card Advantage": 12,
+                "Ramp": 7,
+                "Leftover": 34,
+                "Removal": 5,
+                "Protection": 8,
+                "Tutor": 1
+            },
+            "colored_land_sources": {
+                "G": 24,
+                "U": 24
+            },
+            "colored_source_targets": {
+                "G": 29,
+                "U": 29
+            },
+            "mana_base_risk": 2.36,
+            "structural_risk_score": 3.36,
+            "interpretation": "Native construction heuristic; lower risk is preferred. This is not an EDHPowerLevel percentage or a playtest result.",
+            "early_colored_land_sources_adjusted": {
+                "G": 21.9,
+                "U": 21.9
+            },
+            "merfolk_cast_sources_adjusted": {
+                "G": 21.9,
+                "U": 21.9
+            }
+        },
+        "construction": {
+            "candidate_spell_count": 12249,
+            "spell_role_counts": {
+                "Early ramp": 8,
+                "Early Merfolk": 38,
+                "Merfolk creatures": 44,
+                "Merfolk tokens": 6,
+                "Explore payoff": 4,
+                "Counters payoff": 5,
+                "Counter multiplier": 1,
+                "Team access": 5,
+                "Merfolk cards": 6,
+                "Card advantage": 14,
+                "Interaction": 8,
+                "Team protection": 4,
+                "Team finish": 2,
+                "Mana acceleration": 8,
+                "Tribal ramp": 2,
+                "Tribal anthem": 6,
+                "Time counters": 0,
+                "Library setup": 0,
+                "Attack setup": 0,
+                "Repeatable Merfolk tokens": 5,
+                "Extra explore": 5,
+                "Island makers": 4,
+                "Islandwalk anthem": 2,
+                "Counter support": 4
+            },
+            "spell_role_targets": {
+                "Early ramp": 9,
+                "Early Merfolk": 20,
+                "Merfolk creatures": 31,
+                "Merfolk tokens": 3,
+                "Explore payoff": 2,
+                "Counters payoff": 3,
+                "Counter multiplier": 1,
+                "Team access": 2,
+                "Merfolk cards": 3,
+                "Card advantage": 6,
+                "Interaction": 6,
+                "Team protection": 2,
+                "Team finish": 2
+            },
+            "spell_role_limits": {
+                "Mana acceleration": 14,
+                "Tribal ramp": 3,
+                "Tribal anthem": 6
+            },
+            "color_identity": [
+                "G",
+                "U"
+            ],
+            "search_starts": 3,
+            "candidate_fit_scores": [
+                2.138,
+                2.1579,
+                2.1262
+            ],
+            "accepted_refinements": 3,
+            "failed_starts": [],
+            "score_explanation": "The search pairs Merfolk density and exploration with ways to protect and finish with a marked board.",
+            "land_allocation": {
+                "share_of_nonland_price": 0.739,
+                "estimated_cents": 9587,
+                "nonland_estimated_cents": 12978
+            }
+        },
+        "deck_sha256": "ffc82059f86350387608fd44914316c252a025d952afed3dbabd72c476d257dc"
+    },
+    "synergy": {
+        "summary": "Build a Merfolk board before combat, explore with the whole team, then turn the counters into an attack that can get through blockers.",
+        "highlights": [
+            {
+                "title": "Put Merfolk on the battlefield first",
+                "description": "Lead with cheap Merfolk or a repeatable source of tokens like Deeproot Pilgrimage. Cast Hakbal before combat so the entire team can explore immediately, including Merfolk and tokens that just entered."
+            },
+            {
+                "title": "Choose what each explore sees",
+                "description": "Choose the order of the Merfolk. A revealed land goes to hand. You can keep a nonland on top to put counters on more creatures, or send it to the graveyard to find something different. On attack Hakbal can put a land from hand onto the battlefield or draw, even if he gets blocked."
+            },
+            {
+                "title": "Protect the marked board",
+                "description": "Heroic Intervention covers the whole board against destruction. Inspiring Call and Ripples of Potential work with counters already in play. Wave Goodbye can clear blockers after you have marked your key creatures with +1/+1 counters."
+            },
+            {
+                "title": "Give the team a way through",
+                "description": "Herald of Secret Streams makes creatures with +1/+1 counters unblockable. The islandwalk lords can work with Tide Shaper or Aquitect’s Will. If you need a bigger swing, Overwhelming Stampede turns your largest creature into a team-wide boost and trample."
+            }
+        ],
+        "model": "The neural ranker scores Oracle text, card types, mana costs, color identity, power, toughness, and collected decklists. The optimizer pairs cheap Merfolk and Merfolk tokens with explore payoffs, protection, and ways to get the larger team through combat.",
+        "objective_score": 2.1323,
+        "evaluated_decks": 14,
+        "catalog_cards": 32654,
+        "catalog_updated_at": "2026-12-19T10:02:06.732+00:00",
+        "seed": 42,
+        "epochs": 2,
+        "evaluation": {
+            "queries": 1200,
+            "max_candidates_per_query": 100,
+            "held_out_identities": 1971,
+            "neural_context": {
+                "recall_at_10": 0.5317,
+                "mean_reciprocal_rank": 0.2683
+            },
+            "neural_commander_only": {
+                "recall_at_10": 0.465,
+                "mean_reciprocal_rank": 0.218
+            },
+            "text_similarity": {
+                "recall_at_10": 0.305,
+                "mean_reciprocal_rank": 0.1463
+            }
+        },
+        "public_index_decks": 26333,
+        "current_previews_attempted": 26333,
+        "current_previews_loaded": 26329,
+        "historical_previews_added": 0,
+        "complete_current_index": true,
+        "frozen_preview_count": 26333,
+        "target_dataset_sha256": "a04c7f7fa703c950aa53cf0b3667528a1dea46060cc7fbdd4bf1bd33382d8748",
+        "training_decks": 1372441,
+        "heldout_decks": 172604,
+        "target_commander_training_decks": 26315,
+        "target_commander_eligible_decks": 26315,
+        "target_duplicate_decks": 12,
+        "target_unavailable_previews": 4,
+        "target_ineligible_decks": 2,
+        "target_index_source_at": "2026-12-18T07:39:27.617784+00:00",
+        "parameters": 51841,
+        "typed_feature_version": 1,
+        "training_arm": "with-hakbal",
+        "opening_benchmark": {
+            "trials": 12000,
+            "commander_by_turn_3": 30.5,
+            "commander_by_turn_4": 73.5,
+            "commander_by_turn_5": 81.1
+        },
+        "training_comparison": {
+            "collector_run_id": 50433894534,
+            "with_commander_top_10_recall": 0.5317,
+            "control_top_10_recall": 0.5325,
+            "queries": 1200,
+            "with_commander_mean_reciprocal_rank": 0.2683,
+            "control_mean_reciprocal_rank": 0.2789,
+            "control_deck_sha256": "7be89c8c94e40b6c8d7a076bf36724bb3852c0678bead0610a0546cda36f38ab",
+            "control_power_level": "5.77",
+            "control_playability_pct": 78.4,
+            "control_card_without_stock_quote": "Grandmother Goby"
+        }
+    },
+    "external_rating": {
+        "schema_version": 1,
+        "deck_sha256": "ffc82059f86350387608fd44914316c252a025d952afed3dbabd72c476d257dc",
+        "source": "edhpowerlevel.com",
+        "checked_at": "2026-12-19T16:23:15.349224+00:00",
+        "card_count": 100,
+        "playability_pct": 75.5,
+        "bracket": 2,
+        "source_url": "https://edhpowerlevel.com/?d=1+Barkchannel+Pathway+%2F%2F+Tidechannel+Pathway~1+Botanical+Sanctum~1+Breeding+Pool~1+City+of+Brass~1+Command+Tower~1+Dreamroot+Cascade~1+Exotic+Orchard~1+Flooded+Strand~11+Forest~1+Hinterland+Harbor~11+Island~1+Rejuvenating+Springs~1+Waterlogged+Grove~1+Windswept+Heath~1+Yavimaya+Coast~1+Aquitect%27s+Will~1+Arcane+Signet~1+Attuma%2C+Atlantean+Warlord~1+Bred+for+the+Hunt~1+Cenote+Scout~1+Cold-Eyed+Selkie~1+Counterspell~1+Daughter+of+the+Deep~1+Deeproot+Elite~1+Deeproot+Pilgrimage~1+Deeproot+Waters~1+Emperor+Mihail+II~1+Forerunner+of+the+Heralds~1+Gray+Harbor+Merfolk~1+Herald+of+Secret+Streams~1+Herald%27s+Horn~1+Heroic+Intervention~1+Inspiring+Call~1+Kami+of+Whispered+Hopes~1+Kiora%27s+Follower~1+Kumena%2C+Tyrant+of+Orazca~1+Lord+of+Atlantis~1+Lullmage+Mentor~1+Masked+Vandal~1+Master+of+the+Pearl+Trident~1+Merfolk+Branchwalker~1+Merfolk+Cave-Diver~1+Merfolk+Mistbinder~1+Merfolk+Skydiver~1+Merfolk+Sovereign~1+Merfolk+Trickster~1+Mist+Dancer~1+Mist-Cloaked+Herald~1+Mutational+Advantage~1+Nature%27s+Lore~1+Nicanzil%2C+Current+Conductor~1+Overwhelming+Stampede~1+Path+of+Discovery~1+Pongify~1+Realmwalker~1+Ripples+of+Potential~1+Rishadan+Dockhand~1+River+Sneak~1+Sea+Scryer~1+Seafloor+Oracle~1+Seeker+of+Sunlight~1+Shared+Roots~1+Silvergill+Adept~1+Silvergill+Mentor~1+Singer+of+Swift+Rivers~1+Stonybrook+Banneret~1+Streambed+Aquitects~1+Svyelun+of+Sea+and+Sky~1+Swift+Warden~1+Talisman+of+Curiosity~1+Tidal+Warrior~1+Tide+Shaper~1+Tishana%27s+Tidebinder~1+Topography+Tracker~1+Triton+Shorestalker~1+Twists+and+Turns+%2F%2F+Mycoid+Maze~1+Vodalian+Hexcatcher~1+Wave+Goodbye~1+Zegana%2C+Utopian+Speaker~~1+Hakbal+of+the+Surging+Soul~Z~",
+        "power_level": "6.16",
+        "score_bracket": 2,
+        "bracket_restrictions": {
+            "extra_turns": [],
+            "extra_turn_copying": [],
+            "extra_turn_recursion": [],
+            "mass_land_denial": [],
+            "two_card_combos": [],
+            "game_changers": [],
+            "permanent_fast_mana": []
+        },
+        "restriction_check": {
+            "status": "complete",
+            "method": "edhpowerlevel_page",
+            "source_script_sha256": "798874a06a0f48fd591c714ea04decd2f2629fee3bd636e7d79aa45527dd0f9d",
+            "commander_names": [
+                "Hakbal of the Surging Soul"
+            ]
+        },
+        "status": "verified"
+    },
+    "external_url": "https://edhpowerlevel.com/?d=1+Barkchannel+Pathway+%2F%2F+Tidechannel+Pathway~1+Botanical+Sanctum~1+Breeding+Pool~1+City+of+Brass~1+Command+Tower~1+Dreamroot+Cascade~1+Exotic+Orchard~1+Flooded+Strand~11+Forest~1+Hinterland+Harbor~11+Island~1+Rejuvenating+Springs~1+Waterlogged+Grove~1+Windswept+Heath~1+Yavimaya+Coast~1+Aquitect%27s+Will~1+Arcane+Signet~1+Attuma%2C+Atlantean+Warlord~1+Bred+for+the+Hunt~1+Cenote+Scout~1+Cold-Eyed+Selkie~1+Counterspell~1+Daughter+of+the+Deep~1+Deeproot+Elite~1+Deeproot+Pilgrimage~1+Deeproot+Waters~1+Emperor+Mihail+II~1+Forerunner+of+the+Heralds~1+Gray+Harbor+Merfolk~1+Herald+of+Secret+Streams~1+Herald%27s+Horn~1+Heroic+Intervention~1+Inspiring+Call~1+Kami+of+Whispered+Hopes~1+Kiora%27s+Follower~1+Kumena%2C+Tyrant+of+Orazca~1+Lord+of+Atlantis~1+Lullmage+Mentor~1+Masked+Vandal~1+Master+of+the+Pearl+Trident~1+Merfolk+Branchwalker~1+Merfolk+Cave-Diver~1+Merfolk+Mistbinder~1+Merfolk+Skydiver~1+Merfolk+Sovereign~1+Merfolk+Trickster~1+Mist+Dancer~1+Mist-Cloaked+Herald~1+Mutational+Advantage~1+Nature%27s+Lore~1+Nicanzil%2C+Current+Conductor~1+Overwhelming+Stampede~1+Path+of+Discovery~1+Pongify~1+Realmwalker~1+Ripples+of+Potential~1+Rishadan+Dockhand~1+River+Sneak~1+Sea+Scryer~1+Seafloor+Oracle~1+Seeker+of+Sunlight~1+Shared+Roots~1+Silvergill+Adept~1+Silvergill+Mentor~1+Singer+of+Swift+Rivers~1+Stonybrook+Banneret~1+Streambed+Aquitects~1+Svyelun+of+Sea+and+Sky~1+Swift+Warden~1+Talisman+of+Curiosity~1+Tidal+Warrior~1+Tide+Shaper~1+Tishana%27s+Tidebinder~1+Topography+Tracker~1+Triton+Shorestalker~1+Twists+and+Turns+%2F%2F+Mycoid+Maze~1+Vodalian+Hexcatcher~1+Wave+Goodbye~1+Zegana%2C+Utopian+Speaker~~1+Hakbal+of+the+Surging+Soul~Z~",
+    "pricing": {
+        "lands_cents": 9522,
+        "nonlands_cents": 12978,
+        "total_cents": 22500,
+        "unpriced": [],
+        "source": "Card Kingdom",
+        "source_url": "https://api.cardkingdom.com/api/v2/pricelist",
+        "checked_at": "2026-12-19T15:50:37.127677+00:00",
+        "source_created_at": "2026-12-19 07:07:02"
+    },
+    "false_positive_review": {
+        "deck_sha256": "ffc82059f86350387608fd44914316c252a025d952afed3dbabd72c476d257dc",
+        "previous_deck_sha256": "bfd0f050163dd83947b9907b7dfbb834cff7d7f6baf4bb28826b4fdfe7a97099",
+        "reviewed_at": "2026-12-19T16:27:13.815675+00:00",
+        "reviewed_cards": 100,
+        "changes": [
+            {
+                "removed": "Tatyova, Steward of Tides",
+                "added": "Path of Discovery",
+                "reason": "Tatyova gives flying to animated land creatures. Path lets every creature that enters under your control explore, including Merfolk tokens, even before you cast Hakbal."
+            },
+            {
+                "removed": "Waxing Moon",
+                "added": "Herald of Secret Streams",
+                "reason": "The Werewolf mode has no target here. Herald adds a Merfolk that gives lasting evasion to creatures that Hakbal has marked with +1/+1 counters."
+            },
+            {
+                "removed": "Coralhelm Guide",
+                "added": "Pongify",
+                "reason": "Five mana makes one attacker unblockable. Pongify gives the list a one-mana answer to a threatening creature."
+            },
+            {
+                "removed": "Merfolk Spy",
+                "added": "Silvergill Adept",
+                "reason": "Merfolk Spy reveals a card in an opponent’s hand. Adept draws a card on entry and its reveal cost is supported by the Merfolk count."
+            },
+            {
+                "removed": "Deeptread Merrow",
+                "added": "Overwhelming Stampede",
+                "reason": "A single creature gaining islandwalk overlaps with this deck’s other ways through. Stampede turns the biggest explored creature into team-wide power and trample."
+            },
+            {
+                "removed": "Gyre Engineer",
+                "added": "Nature's Lore",
+                "reason": "Lore fixes a turn earlier and can fetch Breeding Pool. The extra land persists through creature wipes."
+            },
+            {
+                "removed": "Deepchannel Mentor",
+                "added": "Heroic Intervention",
+                "reason": "The six-mana Mentor makes blue creatures unblockable. The cheaper protection spell can secure the team before it has counters, while Herald and the islandwalk lords handle evasion."
+            },
+            {
+                "removed": "Snapping Voidcraw",
+                "added": "Counterspell",
+                "reason": "The deck can use its other early ramp and Hakbal’s attack to develop mana. Counterspell answers spells threatening the engine or the whole board."
+            }
+        ],
+        "retained_notes": {
+            "Daughter of the Deep": "Only its activated ability targets one Merfolk. Hakbal's attack draw, Kumena, and the combat-draw engines can provide the second draw for a token.",
+            "Kumena, Tyrant of Orazca": "Fresh Merfolk can be tapped to pay its costs. Tap five for counters, but preserve potential attackers.",
+            "Wave Goodbye": "Only +1/+1 counters keep a creature on the battlefield. A shield counter alone will not save it from the bounce.",
+            "Topography Tracker": "The extra explore is a replacement effect. A Map costs one mana, a tap, and a sacrifice and can be used only as a sorcery.",
+            "Nicanzil, Current Conductor": "Needs a land revealed by explore and an available land in hand for tapped ramp.",
+            "Heroic Intervention": "The revised general scorer no longer treats Lord of the Unreal as Merfolk protection. Heroic Intervention protects all your permanents from effects its two abilities cover."
+        },
+        "slot_notes": {
+            "Hakbal of the Surging Soul": "All your Merfolk creatures explore at the beginning of combat on your turn. His attack trigger can put a land from hand onto the battlefield or draw.",
+            "Barkchannel Pathway // Tidechannel Pathway": "Choose untapped green or blue when it enters. It stays on that face.",
+            "Botanical Sanctum": "Untapped fixing when you have no more than two other lands.",
+            "Breeding Pool": "Typed dual land that both fetches and Nature’s Lore can find. Pay two life to use it immediately.",
+            "City of Brass": "Untapped access to either color and deals one damage to you whenever it taps.",
+            "Command Tower": "Untapped access to both commander colors.",
+            "Dreamroot Cascade": "Provides both colors. It enters untapped when two other lands are already in play.",
+            "Exotic Orchard": "Its available colors depend on the lands the other players control.",
+            "Flooded Strand": "Fetches an Island or Breeding Pool for one life.",
+            "Forest": "Green for early Merfolk, land ramp, and protection. It is a target for Windswept Heath and Nature’s Lore.",
+            "Hinterland Harbor": "Provides both colors and checks for a Forest or Island.",
+            "Island": "Blue for the Merfolk curve and Counterspell. Flooded Strand and Shared Roots can find it.",
+            "Rejuvenating Springs": "Gives either color and enters untapped with at least two opponents.",
+            "Waterlogged Grove": "Fixes both colors at the cost of life or trades for a card later.",
+            "Windswept Heath": "Fetches a Forest or Breeding Pool for one life.",
+            "Yavimaya Coast": "Supplies colorless without damage and either colored mana at one damage.",
+            "Aquitect's Will": "Turns a land into an additional Island, enabling islandwalk against that player. It draws when you control a Merfolk and can be cast as a Merfolk spell.",
+            "Arcane Signet": "Two-mana source for either commander color.",
+            "Attuma, Atlantean Warlord": "Pumps your other Merfolk and draws once per player attacked by one or more of your Merfolk.",
+            "Bred for the Hunt": "Each creature with a +1/+1 counter that connects to a player can draw a card.",
+            "Cenote Scout": "One-mana Merfolk with its own explore on entry.",
+            "Cold-Eyed Selkie": "Draws based on damage to a player. Islandwalk or Herald of Secret Streams can help it connect.",
+            "Counterspell": "Two blue mana can stop the spell that would break up the engine or wipe the board.",
+            "Daughter of the Deep": "A second draw in a turn produces a Merfolk. A ready Daughter can spend blue to make one Merfolk unblockable.",
+            "Deeproot Elite": "Other Merfolk entries, including tokens, can give a +1/+1 counter to a Merfolk you control.",
+            "Deeproot Pilgrimage": "One or more nontoken Merfolk tapping together creates one token for that event. Combat or Kumena can trigger it.",
+            "Deeproot Waters": "Casting a Merfolk spell makes a hexproof Merfolk token, even when the spell is a kindred spell.",
+            "Emperor Mihail II": "Casts Merfolk spells from the top. Paying one as the trigger resolves adds a Merfolk token.",
+            "Forerunner of the Heralds": "Places a Merfolk card on top. Preserve it during explore if you want to draw or cast it. Later Merfolk entries grow the Forerunner.",
+            "Gray Harbor Merfolk": "Unblockable Merfolk with extra power when Hakbal is present.",
+            "Herald of Secret Streams": "Creatures with +1/+1 counters become unblockable, including marked creatures outside the tribe.",
+            "Herald's Horn": "Choosing Merfolk reduces the generic cost of Merfolk creature spells and can give you a Merfolk creature card at upkeep.",
+            "Heroic Intervention": "Instant protection for your permanents against destruction and opposing effects that target.",
+            "Inspiring Call": "Draws for the creatures carrying +1/+1 counters and gives those creatures indestructible.",
+            "Kami of Whispered Hopes": "Adds a counter when you would put +1/+1 counters on your permanents. Once ready it makes mana equal to its power.",
+            "Kiora's Follower": "A Merfolk that can untap another permanent once ready. It can reuse a land or ready Hakbal after an attack.",
+            "Kumena, Tyrant of Orazca": "Uses one other Merfolk for personal evasion, three for a draw, or five for counters across the Merfolk board.",
+            "Lord of Atlantis": "Grants its anthem and islandwalk to all other Merfolk, including opponents’ Merfolk.",
+            "Lullmage Mentor": "Countering a spell can make a Merfolk. The counter ability itself needs seven untapped Merfolk.",
+            "Masked Vandal": "Changeling explores with Hakbal. Exiling a creature card from your graveyard pays for exiling an opposing artifact or enchantment.",
+            "Master of the Pearl Trident": "Pumps your other Merfolk and gives them islandwalk.",
+            "Merfolk Branchwalker": "Adds an early body and explores on entry.",
+            "Merfolk Cave-Diver": "Grows and becomes unblockable when one of your creatures explores. The effect applies to the Cave-Diver itself.",
+            "Merfolk Mistbinder": "Anthem for your other Merfolk, increasing the pressure from tokens and explored bodies.",
+            "Merfolk Skydiver": "Flying Merfolk that puts a counter on a creature on entry and can proliferate for five mana later.",
+            "Merfolk Sovereign": "Pumps other Merfolk. Once ready it can make one Merfolk creature unblockable.",
+            "Merfolk Trickster": "Flash Merfolk that taps one opposing creature and removes its abilities for the turn.",
+            "Mist Dancer": "Gives other Merfolk flying and additional power. Encore can bring temporary copies from the graveyard for seven mana.",
+            "Mist-Cloaked Herald": "Cheap Merfolk with unconditional unblockability and room to grow with explore.",
+            "Mutational Advantage": "Protects permanents already carrying counters and then proliferates. It works for counter types beyond +1/+1.",
+            "Nature's Lore": "Finds a Forest, including Breeding Pool when blue is missing.",
+            "Nicanzil, Current Conductor": "Land explores can turn land cards in hand into tapped mana sources. Nonland explores grow Nicanzil.",
+            "Overwhelming Stampede": "Turns the greatest creature power you control into a temporary team-wide boost and trample.",
+            "Path of Discovery": "Every creature you control can explore on entry, including Merfolk tokens.",
+            "Pongify": "One-mana creature removal at instant speed. Its controller gets a 3/3 Ape.",
+            "Realmwalker": "Changeling counts as a Merfolk. Choose Merfolk to cast Merfolk creature spells from the top.",
+            "Ripples of Potential": "Proliferates and can phase out your permanents that actually received counters in that process.",
+            "Rishadan Dockhand": "One-mana Merfolk with islandwalk. Its paid tap ability can delay one land at a time.",
+            "River Sneak": "Unblockable Merfolk that gets temporary power as other Merfolk enter.",
+            "Sea Scryer": "Two-mana Merfolk that taps for colorless. Its blue ability filters an existing mana.",
+            "Seafloor Oracle": "Each Merfolk that deals combat damage to a player draws a card.",
+            "Seeker of Sunlight": "One-mana Merfolk with a three-mana explore available at sorcery speed.",
+            "Shared Roots": "Adds either needed basic land tapped for two mana.",
+            "Silvergill Adept": "Draws on entry. Reveal a Merfolk card from hand to avoid the extra three mana.",
+            "Silvergill Mentor": "Beholding a Merfolk avoids the extra two mana. The Mentor leaves two Merfolk on entry.",
+            "Singer of Swift Rivers": "Can shield another creature from the next damage or destroy event and lets you cast Merfolk spells at flash timing.",
+            "Stonybrook Banneret": "Reduces the generic cost of Hakbal and other Merfolk spells. It also has islandwalk.",
+            "Streambed Aquitects": "Choose between giving a Merfolk extra stats and islandwalk or making a land an Island. Both modes use its tap.",
+            "Svyelun of Sea and Sky": "Draws on attack, grants ward to other Merfolk, and gains indestructible with two other Merfolk.",
+            "Swift Warden": "Flash Merfolk that grants hexproof to one of your Merfolk for the turn.",
+            "Talisman of Curiosity": "Produces colorless freely. Using it for green or blue deals one damage to you.",
+            "Tidal Warrior": "One-drop Merfolk that can turn a land into an Island for the turn once it is ready.",
+            "Tide Shaper": "A kicked cast can turn an opponent’s land into an Island for as long as Tide Shaper stays in play.",
+            "Tishana's Tidebinder": "Flash answer to an activated or triggered ability. It can blank the underlying artifact, creature, or planeswalker.",
+            "Topography Tracker": "Creates a Map and replaces each of your creature explores with two consecutive explores.",
+            "Triton Shorestalker": "One-mana unblockable Merfolk that converts counters into reliable damage.",
+            "Twists and Turns // Mycoid Maze": "Adds a scry before each explore and gives one immediate explore. With seven lands it can transform into green mana and later find creature cards.",
+            "Vodalian Hexcatcher": "Flash anthem with a sacrifice ability that can counter a noncreature spell if its controller cannot pay.",
+            "Wave Goodbye": "Returns creatures without +1/+1 counters. Check your recently played Merfolk before casting it.",
+            "Zegana, Utopian Speaker": "Draws on entry if another creature you control already has a +1/+1 counter. Gives trample to your marked creatures."
+        }
+    },
+    "commander_bracket": {
+        "bracket": 2,
+        "label": "Bracket 2 · Battlecruiser",
+        "deck_sha256": "ffc82059f86350387608fd44914316c252a025d952afed3dbabd72c476d257dc",
+        "rules_published_at": "2026-12-14",
+        "source_url": "https://magic.wizards.com/en/news/announcements/commander-brackets-beta-update-december-14-2026",
+        "game_changers": [],
+        "summary": "Hakbal develops its Merfolk over several turns and wins through combat with a marked board. The reviewed list has zero Game Changers and no two-card combo, extra-turn plan, or mass land denial."
+    }
+}

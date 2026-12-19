@@ -3,13 +3,6 @@ import { Link, useSearchParams } from "react-router-dom";
 
 import BracketBadge from "../components/BracketBadge";
 import CommanderImageGallery from "../components/CommanderImageGallery";
-import doctorAndRose from "../generated/synergy-deck.json";
-import lathril from "../generated/synergy-deck-lathril.json";
-import miles from "../generated/synergy-deck-miles.json";
-import pantlaza from "../generated/synergy-deck-pantlaza.json";
-import rogSilas from "../generated/synergy-deck-rog-silas.json";
-import sita from "../generated/synergy-deck-sita.json";
-import yshtola from "../generated/synergy-deck-yshtola.json";
 import { loadCommanderIndex } from "../lib/api";
 import {
   generatedDeckFilename,
@@ -21,13 +14,15 @@ import { formatDecimal, formatNumber } from "../lib/formatters";
 import "./SynergyDeckPage.css";
 
 const optimizedReports = new Map([
-  ["lathril-blade-of-the-elves", lathril],
-  ["the-tenth-doctor-rose-tyler", doctorAndRose],
-  ["spider-man-miles-morales", miles],
-  ["pantlaza-sun-favored", pantlaza],
-  ["rograkh-son-of-rohgahh-silas-renn-seeker-adept", rogSilas],
-  ["sita-varma-masked-racer", sita],
-  ["yshtola-nights-blessed", yshtola],
+  ["hakbal-of-the-surging-soul", () => import("../generated/synergy-deck-hakbal.json")],
+  ["lathril-blade-of-the-elves", () => import("../generated/synergy-deck-lathril.json")],
+  ["the-tenth-doctor-rose-tyler", () => import("../generated/synergy-deck.json")],
+  ["spider-man-miles-morales", () => import("../generated/synergy-deck-miles.json")],
+  ["pantlaza-sun-favored", () => import("../generated/synergy-deck-pantlaza.json")],
+  ["rograkh-son-of-rohgahh-silas-renn-seeker-adept", () => import("../generated/synergy-deck-rog-silas.json")],
+  ["sita-varma-masked-racer", () => import("../generated/synergy-deck-sita.json")],
+  ["yshtola-nights-blessed", () => import("../generated/synergy-deck-yshtola.json")],
+  ["yuna-grand-summoner", () => import("../generated/synergy-deck-yuna.json")],
 ]);
 const catalogPageSize = 24;
 const commanderColorChoices = { W: "White", U: "Blue", B: "Black", R: "Red", G: "Green" };
@@ -115,6 +110,24 @@ function CommanderCatalog({ entries, index, catalog, setCatalog, searchParams, h
       </button> : null}
     </> : null}
   </div>;
+}
+
+function useOptimizedReport(commander) {
+  const load = optimizedReports.get(commander);
+  const [result, setResult] = useState(null);
+
+  useEffect(() => {
+    if (!load) return;
+    let current = true;
+    load().then(({ default: report }) => {
+      if (current) setResult({ commander, report });
+    }, () => {
+      if (current) setResult({ commander, error: "The curated deck could not load. Try refreshing the page." });
+    });
+    return () => { current = false; };
+  }, [commander, load]);
+
+  return load ? (result?.commander === commander ? result : { loading: true }) : null;
 }
 
 function useGeneratedReport(entry, chosenColor) {
@@ -376,11 +389,11 @@ export default function SynergyDeckPage() {
 }
 
 function CommanderDeck({ commander, selectedCommander, index, searchParams, setSearchParams, heading }) {
-  const optimizedReport = optimizedReports.get(commander);
+  const optimizedReport = useOptimizedReport(commander);
   const colorParam = searchParams.get("color");
   const chosenColor = selectedCommander?.choosesColor && Object.hasOwn(commanderColorChoices, colorParam) ? colorParam : null;
   const generatedReport = useGeneratedReport(optimizedReport ? null : selectedCommander, chosenColor);
-  const report = optimizedReport ?? generatedReport.report;
+  const report = optimizedReport?.report ?? generatedReport.report;
   const deck = report?.deck;
 
   const synergy = report?.synergy || {};
@@ -397,7 +410,10 @@ function CommanderDeck({ commander, selectedCommander, index, searchParams, setS
   const bracketReview = report?.commander_bracket;
   const reviewedBracket = deckHash && bracketReview?.deck_sha256 === deckHash ? bracketReview : null;
   let unavailableReason;
-  if (!optimizedReport) {
+  if (optimizedReport) {
+    if (optimizedReport.loading) unavailableReason = "Loading the curated deck…";
+    else if (optimizedReport.error) unavailableReason = optimizedReport.error;
+  } else {
     if (index.loading) unavailableReason = "Loading commander details…";
     else if (index.error) unavailableReason = "The deck builder needs the commander catalog. Try refreshing the page.";
     else if (!selectedCommander) unavailableReason = "Commander not found. Choose a commander from the catalog.";
