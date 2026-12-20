@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_run_id": 50433894534,
+  "source_run_id": 50596557506,
   "commanders": [
     {
       "completed_at": null,
@@ -19,55 +19,55 @@
       "verified_at": "2026-12-18T07:39:27.617784+00:00"
     },
     {
-      "completed_at": "2026-12-18T11:49:01.774922+00:00",
-      "indexed_previews": 13194,
-      "saved_previews": 13194,
+      "completed_at": "2026-12-20T07:46:28.768547+00:00",
+      "indexed_previews": 13231,
+      "saved_previews": 13231,
       "slug": "yuna-grand-summoner",
       "unavailable_previews": 0,
-      "verified_at": "2026-12-18T05:35:55.508914+00:00"
+      "verified_at": "2026-12-20T07:42:35.947951+00:00"
     },
     {
-      "completed_at": "2026-12-18T10:44:00.318106+00:00",
-      "indexed_previews": 11384,
-      "saved_previews": 11384,
+      "completed_at": "2026-12-20T07:44:57.641854+00:00",
+      "indexed_previews": 11407,
+      "saved_previews": 11407,
       "slug": "saheeli-radiant-creator",
       "unavailable_previews": 0,
-      "verified_at": "2026-12-18T05:36:06.706373+00:00"
+      "verified_at": "2026-12-20T07:42:40.795967+00:00"
     },
     {
-      "completed_at": "2026-12-18T10:35:59.132918+00:00",
-      "indexed_previews": 10822,
-      "saved_previews": 10822,
+      "completed_at": "2026-12-20T07:46:37.908748+00:00",
+      "indexed_previews": 10826,
+      "saved_previews": 10826,
       "slug": "raffine-scheming-seer",
       "unavailable_previews": 0,
-      "verified_at": "2026-12-18T05:36:44.675303+00:00"
+      "verified_at": "2026-12-20T07:42:27.973574+00:00"
     },
     {
-      "completed_at": "2026-12-18T10:23:01.244847+00:00",
-      "indexed_previews": 10309,
-      "saved_previews": 10309,
+      "completed_at": "2026-12-20T07:45:25.421460+00:00",
+      "indexed_previews": 10332,
+      "saved_previews": 10332,
       "slug": "shilgengar-sire-of-famine",
       "unavailable_previews": 0,
-      "verified_at": "2026-12-18T05:36:23.412810+00:00"
+      "verified_at": "2026-12-20T07:42:41.807347+00:00"
     },
     {
-      "completed_at": "2026-12-18T09:00:37.484091+00:00",
-      "indexed_previews": 8055,
-      "saved_previews": 8055,
+      "completed_at": "2026-12-20T07:44:36.663638+00:00",
+      "indexed_previews": 8064,
+      "saved_previews": 8064,
       "slug": "admiral-brass-unsinkable",
       "unavailable_previews": 0,
-      "verified_at": "2026-12-18T05:36:22.035018+00:00"
+      "verified_at": "2026-12-20T07:42:40.874872+00:00"
     },
     {
-      "completed_at": "2026-12-18T08:35:18.778861+00:00",
-      "indexed_previews": 6706,
-      "saved_previews": 6706,
+      "completed_at": "2026-12-20T07:43:27.529980+00:00",
+      "indexed_previews": 6714,
+      "saved_previews": 6714,
       "slug": "slimefoot-the-stowaway",
       "unavailable_previews": 0,
-      "verified_at": "2026-12-18T05:36:37.800360+00:00"
+      "verified_at": "2026-12-20T07:42:14.278316+00:00"
     },
     {
-      "completed_at": "2026-12-18T08:13:36.519232+00:00",
+      "completed_at": null,
       "indexed_previews": 5704,
       "saved_previews": 5704,
       "slug": "the-tenth-doctor-rose-tyler",
@@ -75,63 +75,63 @@
       "verified_at": "2026-12-18T05:36:17.569856+00:00"
     },
     {
-      "completed_at": "2026-12-18T07:56:13.704931+00:00",
-      "indexed_previews": 4866,
-      "saved_previews": 4866,
+      "completed_at": "2026-12-20T07:44:08.855445+00:00",
+      "indexed_previews": 4875,
+      "saved_previews": 4875,
       "slug": "azami-lady-of-scrolls",
       "unavailable_previews": 0,
-      "verified_at": "2026-12-18T05:36:41.306891+00:00"
+      "verified_at": "2026-12-20T07:42:26.253778+00:00"
     },
     {
-      "completed_at": "2026-12-18T07:59:50.698204+00:00",
-      "indexed_previews": 4013,
-      "saved_previews": 4013,
+      "completed_at": "2026-12-20T07:43:21.256426+00:00",
+      "indexed_previews": 4020,
+      "saved_previews": 4020,
       "slug": "graaz-unstoppable-juggernaut",
       "unavailable_previews": 0,
-      "verified_at": "2026-12-18T05:36:15.054188+00:00"
+      "verified_at": "2026-12-20T07:42:35.901698+00:00"
     },
     {
-      "completed_at": "2026-12-18T07:58:31.609076+00:00",
-      "indexed_previews": 3825,
-      "saved_previews": 3825,
+      "completed_at": "2026-12-20T07:43:33.528380+00:00",
+      "indexed_previews": 3836,
+      "saved_previews": 3836,
       "slug": "the-ancient-one",
       "unavailable_previews": 0,
-      "verified_at": "2026-12-18T05:36:24.312944+00:00"
+      "verified_at": "2026-12-20T07:42:31.344636+00:00"
     },
     {
-      "completed_at": "2026-12-18T07:54:05.268953+00:00",
-      "indexed_previews": 3484,
-      "saved_previews": 3484,
+      "completed_at": "2026-12-20T07:43:10.880979+00:00",
+      "indexed_previews": 3482,
+      "saved_previews": 3482,
       "slug": "valgavoth-terror-eater",
       "unavailable_previews": 0,
-      "verified_at": "2026-12-18T05:36:26.890045+00:00"
+      "verified_at": "2026-12-20T07:42:19.861428+00:00"
     },
     {
-      "completed_at": "2026-12-18T06:54:55.762355+00:00",
-      "indexed_previews": 2216,
-      "saved_previews": 2216,
+      "completed_at": "2026-12-20T07:43:10.796015+00:00",
+      "indexed_previews": 2217,
+      "saved_previews": 2217,
       "slug": "bartolome-del-presidio",
       "unavailable_previews": 0,
-      "verified_at": "2026-12-18T05:36:40.393970+00:00"
+      "verified_at": "2026-12-20T07:42:38.782912+00:00"
     },
     {
-      "completed_at": "2026-12-18T06:57:37.636839+00:00",
-      "indexed_previews": 2203,
-      "saved_previews": 2203,
+      "completed_at": "2026-12-20T07:43:11.976830+00:00",
+      "indexed_previews": 2205,
+      "saved_previews": 2205,
       "slug": "zoyowa-lava-tongue",
       "unavailable_previews": 0,
-      "verified_at": "2026-12-18T05:36:35.917011+00:00"
+      "verified_at": "2026-12-20T07:42:44.984650+00:00"
     },
     {
-      "completed_at": "2026-12-18T07:02:20.788758+00:00",
-      "indexed_previews": 2145,
-      "saved_previews": 2145,
+      "completed_at": "2026-12-20T07:42:50.995658+00:00",
+      "indexed_previews": 2146,
+      "saved_previews": 2146,
       "slug": "jolrael-voice-of-zhalfir",
       "unavailable_previews": 0,
-      "verified_at": "2026-12-18T05:36:23.009637+00:00"
+      "verified_at": "2026-12-20T07:42:36.053356+00:00"
     },
     {
-      "completed_at": "2026-12-18T06:57:18.660498+00:00",
+      "completed_at": null,
       "indexed_previews": 1934,
       "saved_previews": 1934,
       "slug": "the-thirteenth-doctor-yasmin-khan",
@@ -147,28 +147,28 @@
       "verified_at": "2026-12-18T05:36:29.001222+00:00"
     },
     {
-      "completed_at": "2026-12-18T06:57:30.073887+00:00",
-      "indexed_previews": 1886,
-      "saved_previews": 1886,
+      "completed_at": "2026-12-20T07:42:43.016090+00:00",
+      "indexed_previews": 1885,
+      "saved_previews": 1885,
       "slug": "obosh-the-preypiercer",
       "unavailable_previews": 0,
-      "verified_at": "2026-12-18T05:36:21.760935+00:00"
+      "verified_at": "2026-12-20T07:42:29.856262+00:00"
     },
     {
-      "completed_at": "2026-12-18T06:43:36.242026+00:00",
-      "indexed_previews": 1566,
-      "saved_previews": 1566,
+      "completed_at": "2026-12-20T07:43:19.737743+00:00",
+      "indexed_previews": 1571,
+      "saved_previews": 1571,
       "slug": "taigam-ojutai-master",
       "unavailable_previews": 0,
-      "verified_at": "2026-12-18T05:36:34.753025+00:00"
+      "verified_at": "2026-12-20T07:42:34.158049+00:00"
     },
     {
-      "completed_at": "2026-12-18T06:37:07.770186+00:00",
-      "indexed_previews": 1396,
-      "saved_previews": 1396,
+      "completed_at": "2026-12-20T07:42:59.128944+00:00",
+      "indexed_previews": 1391,
+      "saved_previews": 1391,
       "slug": "zimone-all-questioning",
       "unavailable_previews": 0,
-      "verified_at": "2026-12-18T05:36:41.416302+00:00"
+      "verified_at": "2026-12-20T07:42:38.758169+00:00"
     },
     {
       "completed_at": "2026-12-18T06:32:05.574594+00:00",
@@ -179,60 +179,60 @@
       "verified_at": "2026-12-18T05:36:25.497014+00:00"
     },
     {
-      "completed_at": "2026-12-18T06:26:27.875817+00:00",
-      "indexed_previews": 1170,
-      "saved_previews": 1170,
+      "completed_at": "2026-12-20T07:43:01.475498+00:00",
+      "indexed_previews": 1171,
+      "saved_previews": 1171,
       "slug": "the-fourth-doctor-sarah-jane-smith",
       "unavailable_previews": 0,
-      "verified_at": "2026-12-18T05:36:22.978687+00:00"
+      "verified_at": "2026-12-20T07:42:28.730521+00:00"
     },
     {
-      "completed_at": "2026-12-18T06:26:51.915926+00:00",
-      "indexed_previews": 1163,
-      "saved_previews": 1163,
+      "completed_at": "2026-12-20T07:43:00.482685+00:00",
+      "indexed_previews": 1167,
+      "saved_previews": 1167,
       "slug": "maja-bretagard-protector",
       "unavailable_previews": 0,
-      "verified_at": "2026-12-18T05:36:16.026616+00:00"
+      "verified_at": "2026-12-20T07:42:42.601376+00:00"
     },
     {
-      "completed_at": "2026-12-19T00:40:10.427109+00:00",
-      "indexed_previews": 1064,
-      "saved_previews": 1064,
+      "completed_at": "2026-12-20T07:42:49.658283+00:00",
+      "indexed_previews": 1063,
+      "saved_previews": 1063,
       "slug": "kethek-crucible-goliath",
       "unavailable_previews": 0,
-      "verified_at": "2026-12-19T00:39:55.213356+00:00"
+      "verified_at": "2026-12-20T07:42:39.469217+00:00"
     },
     {
-      "completed_at": "2026-12-19T00:39:52.617574+00:00",
-      "indexed_previews": 986,
-      "saved_previews": 986,
+      "completed_at": "2026-12-20T07:42:17.951314+00:00",
+      "indexed_previews": 985,
+      "saved_previews": 985,
       "slug": "apothecary-white",
       "unavailable_previews": 0,
-      "verified_at": "2026-12-19T00:39:31.175187+00:00"
+      "verified_at": "2026-12-20T07:42:12.794665+00:00"
     },
     {
-      "completed_at": "2026-12-14T01:53:41.011802+00:00",
-      "indexed_previews": 865,
-      "saved_previews": 865,
+      "completed_at": "2026-12-20T07:42:58.242302+00:00",
+      "indexed_previews": 864,
+      "saved_previews": 864,
       "slug": "the-master-formed-anew",
       "unavailable_previews": 0,
-      "verified_at": "2026-12-14T01:26:39.032413+00:00"
+      "verified_at": "2026-12-20T07:42:29.739468+00:00"
     },
     {
-      "completed_at": "2026-12-13T23:30:03.889798+00:00",
+      "completed_at": "2026-12-20T07:43:08.804353+00:00",
       "indexed_previews": 802,
       "saved_previews": 802,
       "slug": "toby-beastie-befriender",
       "unavailable_previews": 0,
-      "verified_at": "2026-12-13T23:13:15.699825+00:00"
+      "verified_at": "2026-12-20T07:42:27.286081+00:00"
     },
     {
-      "completed_at": "2026-12-19T00:40:20.060373+00:00",
-      "indexed_previews": 614,
-      "saved_previews": 614,
+      "completed_at": "2026-12-20T07:42:48.439695+00:00",
+      "indexed_previews": 615,
+      "saved_previews": 615,
       "slug": "sita-varma-masked-racer",
       "unavailable_previews": 0,
-      "verified_at": "2026-12-19T00:40:06.139149+00:00"
+      "verified_at": "2026-12-20T07:42:37.062519+00:00"
     },
     {
       "completed_at": "2026-12-19T00:39:50.981184+00:00",
@@ -243,12 +243,12 @@
       "verified_at": "2026-12-19T00:39:45.874310+00:00"
     },
     {
-      "completed_at": "2026-12-18T07:44:31.283803+00:00",
-      "indexed_previews": 242,
-      "saved_previews": 242,
+      "completed_at": "2026-12-20T07:42:38.458076+00:00",
+      "indexed_previews": 241,
+      "saved_previews": 241,
       "slug": "uchbenbak-the-great-mistake",
       "unavailable_previews": 0,
-      "verified_at": "2026-12-18T06:59:48.471370+00:00"
+      "verified_at": "2026-12-20T07:42:32.322202+00:00"
     },
     {
       "completed_at": "2026-12-18T07:06:03.856907+00:00",
@@ -267,12 +267,12 @@
       "verified_at": "2026-12-18T05:36:42.247034+00:00"
     },
     {
-      "completed_at": "2026-12-18T05:41:11.399160+00:00",
-      "indexed_previews": 106,
-      "saved_previews": 106,
+      "completed_at": "2026-12-20T07:42:23.287298+00:00",
+      "indexed_previews": 105,
+      "saved_previews": 105,
       "slug": "the-tenth-doctor",
       "unavailable_previews": 0,
-      "verified_at": "2026-12-18T05:36:16.177380+00:00"
+      "verified_at": "2026-12-20T07:42:18.523992+00:00"
     },
     {
       "completed_at": "2026-12-18T05:37:56.039491+00:00",
