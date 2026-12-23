@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from edhrec_affinity.build_styles.external_validation import cardlist_hash
-from edhrec_affinity.synergy_prototype import hakbal, yuna
+from edhrec_affinity.synergy_prototype import hakbal, saheeli, yuna
 
 
 def card(text, *, typ="Creature — Merfolk Scout", cost="{1}{U}", keywords=()):
@@ -85,7 +85,67 @@ def test_yuna_does_not_credit_other_tribes_as_counter_enablers():
     assert "Counter donor" not in finality.roles
 
 
-@pytest.mark.parametrize("policy", [hakbal, yuna])
+def test_saheeli_separates_casts_from_tokens_and_legendary_copy_targets():
+    draft = saheeli.classify_spell(card("When this creature enters, create a 1/1 colorless Servo artifact creature token.",
+                                      typ="Creature — Human Artificer"))
+    conjure = saheeli.classify_spell(card("Create a 1/1 colorless Servo artifact creature token.", typ="Sorcery"))
+    legend = saheeli.classify_spell(card("When this creature enters, draw two cards.",
+                                       typ="Legendary Artifact Creature — Robot"))
+    land = saheeli.classify_spell(card("{T}: Add {U}.", typ="Artifact Land", cost=""))
+    assert {"Energy casts", "Copy target", "Artifact tokens"} <= draft.roles
+    assert "Artifact tokens" in conjure.roles and "Energy casts" not in conjure.roles
+    assert "Energy casts" in legend.roles and "Copy target" not in legend.roles
+    assert "Energy casts" not in land.roles
+
+
+def test_saheeli_copy_credit_respects_cast_only_effects_and_energy_costs():
+    raptor = saheeli.classify_spell(card("When this creature enters, you get {E}{E}. "
+                                       "Then if you cast it from your hand, draw two cards."))
+    cast = saheeli.classify_spell(card("When you cast this spell, draw two cards.", typ="Artifact Creature — Golem"))
+    walker = saheeli.classify_spell(card("This creature enters with X +1/+1 counters on it.\nWhen this creature dies, "
+                                        "create a 1/1 artifact creature token for each +1/+1 counter on this creature.",
+                                        typ="Artifact Creature — Construct", cost="{X}{X}"))
+    rampager = saheeli.classify_spell(card("When this creature enters, pay {E}{E}. If you can't, "
+                                          "return this creature to its owner's hand and you get {E}."))
+    payoff = saheeli.classify_spell(card("Whenever you get one or more {E}, this enchantment deals that much damage "
+                                        "to any target.", typ="Enchantment"))
+    assert {"Early energy", "Copy refund"} <= raptor.roles
+    assert "Copy target" not in cast.roles
+    assert "Copy target" not in walker.roles
+    assert not {"Copy refund", "Energy generation"} & rampager.roles
+    assert "Energy payoff" in payoff.roles and "Energy generation" not in payoff.roles
+
+
+def test_saheeli_distinguishes_immediate_ramp_and_unrestricted_trigger_copying():
+    bank = saheeli.classify_spell(card("{2}, {T}: Draw a card. Then if there are no counters on this artifact, "
+                                      "create a Treasure token.", typ="Artifact"))
+    statue = saheeli.classify_spell(card("When this artifact enters or is put into a graveyard from the battlefield, "
+                                        "create a Treasure token.", typ="Artifact"))
+    resonator = saheeli.classify_spell(card("{2}, {T}: Copy target triggered ability you control.", typ="Artifact"))
+    apprentice = saheeli.classify_spell(card("{R}, {T}: Copy target activated or triggered ability you control from "
+                                            "an artifact source.", typ="Creature — Human Artificer"))
+    assert "Early ramp" not in bank.roles
+    assert {"Early ramp", "Copy target"} <= statue.roles
+    assert "Copy support" in resonator.roles and "Copy support" not in apprentice.roles
+
+
+def test_saheeli_counts_answers_at_their_actual_activation_cost():
+    wirefly = saheeli.classify_spell(card("{3}, {T}: Flip a coin. If you lose the flip, destroy all permanents named Wirefly.",
+                                         typ="Artifact"))
+    sharepot = saheeli.classify_spell(card("{5}, {T}, Sacrifice this artifact: Destroy target nonland permanent. "
+                                          "Activate only as a sorcery.", typ="Artifact"))
+    aetherize = saheeli.classify_spell(card("Return all attacking creatures to their owners' hands.",
+                                           typ="Instant", cost="{3}{U}"))
+    own = saheeli.classify_spell(card("Return all creatures you control to their owner's hand.", typ="Instant"))
+    overload = saheeli.classify_spell(card("Destroy target artifact you don't control.\nOverload {4}{R}", typ="Sorcery"))
+    assert not {"Interaction", "Sweepers"} & wirefly.roles
+    assert "Interaction" not in sharepot.roles
+    assert {"Interaction", "Sweepers"} <= aetherize.roles
+    assert not {"Interaction", "Sweepers"} & own.roles
+    assert {"Interaction", "Sweepers"} <= overload.roles
+
+
+@pytest.mark.parametrize("policy", [hakbal, yuna, saheeli])
 def test_curated_release_is_priced_and_verified_against_the_audited_list(policy):
     generated = Path(__file__).resolve().parents[1] / "frontend/src/generated"
     report = json.loads((generated / f"synergy-deck-{policy.COHORT}.json").read_text(encoding="utf-8"))

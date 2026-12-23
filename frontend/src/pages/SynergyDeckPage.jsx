@@ -20,6 +20,7 @@ const optimizedReports = new Map([
   ["spider-man-miles-morales", () => import("../generated/synergy-deck-miles.json")],
   ["pantlaza-sun-favored", () => import("../generated/synergy-deck-pantlaza.json")],
   ["rograkh-son-of-rohgahh-silas-renn-seeker-adept", () => import("../generated/synergy-deck-rog-silas.json")],
+  ["saheeli-radiant-creator", () => import("../generated/synergy-deck-saheeli.json")],
   ["sita-varma-masked-racer", () => import("../generated/synergy-deck-sita.json")],
   ["yshtola-nights-blessed", () => import("../generated/synergy-deck-yshtola.json")],
   ["yuna-grand-summoner", () => import("../generated/synergy-deck-yuna.json")],

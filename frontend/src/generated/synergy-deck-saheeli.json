@@ -1,0 +1,2256 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-23T01:25:25.523791+00:00",
+  "deck": {
+    "status": "generated",
+    "name": "Saheeli, Radiant Creator",
+    "card_count": 100,
+    "commanders": [
+      {
+        "name": "Saheeli, Radiant Creator",
+        "quantity": 1,
+        "type_line": "Legendary Creature — Human Artificer",
+        "mana_cost": "{1}{G}{U}{R}",
+        "mana_value": 4.0,
+        "roles": [
+          "Commander"
+        ],
+        "primary_role": "Commander",
+        "oracle_id": "20f602b3-814f-406c-b7eb-2d1fc98f8cf1",
+        "synergy_score": null,
+        "synergy_signal": null,
+        "scryfall_uri": "https://scryfall.com/card/drc/3/saheeli-radiant-creator?utm_source=api",
+        "image_url": "https://cards.scryfall.io/normal/front/5/f/5fea0781-e933-47ef-9414-92c8652a7778.jpg?1783907753"
+      }
+    ],
+    "cards": [
+      {
+        "name": "Saheeli, Radiant Creator",
+        "quantity": 1,
+        "type_line": "Legendary Creature — Human Artificer",
+        "mana_cost": "{1}{G}{U}{R}",
+        "mana_value": 4.0,
+        "roles": [
+          "Commander"
+        ],
+        "primary_role": "Commander",
+        "oracle_id": "20f602b3-814f-406c-b7eb-2d1fc98f8cf1",
+        "synergy_score": null,
+        "synergy_signal": null,
+        "scryfall_uri": "https://scryfall.com/card/drc/3/saheeli-radiant-creator?utm_source=api",
+        "image_url": "https://cards.scryfall.io/normal/front/5/f/5fea0781-e933-47ef-9414-92c8652a7778.jpg?1783907753"
+      },
+      {
+        "name": "Aether Hub",
+        "quantity": 1,
+        "type_line": "Land",
+        "mana_cost": "",
+        "mana_value": 0.0,
+        "roles": [
+          "Lands"
+        ],
+        "primary_role": "Lands",
+        "oracle_id": "61c89b11-65c9-4fda-bbcd-d84de25df801",
+        "synergy_score": null,
+        "synergy_signal": null,
+        "scryfall_uri": "https://scryfall.com/card/kld/242/aether-hub?utm_source=api"
+      },
+      {
+        "name": "Botanical Sanctum",
+        "quantity": 1,
+        "type_line": "Land",
+        "mana_cost": "",
+        "mana_value": 0.0,
+        "roles": [
+          "Lands"
+        ],
+        "primary_role": "Lands",
+        "oracle_id": "88f8f683-738e-48f3-afff-c8f73f1033a2",
+        "synergy_score": null,
+        "synergy_signal": null,
+        "scryfall_uri": "https://scryfall.com/card/otj/267/botanical-sanctum?utm_source=api"
+      },
+      {
+        "name": "Breeding Pool",
+        "quantity": 1,
+        "type_line": "Land — Forest Island",
+        "mana_cost": "",
+        "mana_value": 0.0,
+        "roles": [
+          "Lands"
+        ],
+        "primary_role": "Lands",
+        "oracle_id": "20283c4a-f1f0-42f0-bc08-6da87474426b",
+        "synergy_score": null,
+        "synergy_signal": null,
+        "scryfall_uri": "https://scryfall.com/card/trk/279/breeding-pool?utm_source=api"
+      },
+      {
+        "name": "Cinder Glade",
+        "quantity": 1,
+        "type_line": "Land — Mountain Forest",
+        "mana_cost": "",
+        "mana_value": 0.0,
+        "roles": [
+          "Lands"
+        ],
+        "primary_role": "Lands",
+        "oracle_id": "dfac0258-e148-4d7d-8ded-fc2466d9caa6",
+        "synergy_score": null,
+        "synergy_signal": null,
+        "scryfall_uri": "https://scryfall.com/card/msc/230/cinder-glade?utm_source=api"
+      },
+      {
+        "name": "Command Tower",
+        "quantity": 1,
+        "type_line": "Land",
+        "mana_cost": "",
+        "mana_value": 0.0,
+        "roles": [
+          "Lands"
+        ],
+        "primary_role": "Lands",
+        "oracle_id": "0895c9b7-ae7d-4bb3-af17-3b75deb50a25",
+        "synergy_score": null,
+        "synergy_signal": null,
+        "scryfall_uri": "https://scryfall.com/card/frc/22/command-tower?utm_source=api"
+      },
+      {
+        "name": "Copperline Gorge",
+        "quantity": 1,
+        "type_line": "Land",
+        "mana_cost": "",
+        "mana_value": 0.0,
+        "roles": [
+          "Lands"
+        ],
+        "primary_role": "Lands",
+        "oracle_id": "a05f641c-15c9-43dc-ae0d-1ea372fd33d5",
+        "synergy_score": null,
+        "synergy_signal": null,
+        "scryfall_uri": "https://scryfall.com/card/one/249/copperline-gorge?utm_source=api"
+      },
+      {
+        "name": "Cragcrown Pathway // Timbercrown Pathway",
+        "quantity": 1,
+        "type_line": "Land // Land",
+        "mana_cost": "",
+        "mana_value": 0.0,
+        "roles": [
+          "Lands"
+        ],
+        "primary_role": "Lands",
+        "oracle_id": "727ca426-f4cc-4218-8ae5-8c427af2e816",
+        "synergy_score": null,
+        "synergy_signal": null,
+        "scryfall_uri": "https://scryfall.com/card/znr/261/cragcrown-pathway-timbercrown-pathway?utm_source=api"
+      },
+      {
+        "name": "Exotic Orchard",
+        "quantity": 1,
+        "type_line": "Land",
+        "mana_cost": "",
+        "mana_value": 0.0,
+        "roles": [
+          "Lands"
+        ],
+        "primary_role": "Lands",
+        "oracle_id": "27b047e3-0d41-45e2-98e9-9391d7923a1e",
+        "synergy_score": null,
+        "synergy_signal": null,
+        "scryfall_uri": "https://scryfall.com/card/frc/70/exotic-orchard?utm_source=api"
+      },
+      {
+        "name": "Fiery Islet",
+        "quantity": 1,
+        "type_line": "Land",
+        "mana_cost": "",
+        "mana_value": 0.0,
+        "roles": [
+          "Lands"
+        ],
+        "primary_role": "Lands",
+        "oracle_id": "026f4a4b-eedd-44e1-9d37-ca4fb8d6db98",
+        "synergy_score": null,
+        "synergy_signal": null,
+        "scryfall_uri": "https://scryfall.com/card/mh1/238/fiery-islet?utm_source=api"
+      },
+      {
+        "name": "Forest",
+        "quantity": 3,
+        "type_line": "Basic Land — Forest",
+        "mana_cost": "",
+        "mana_value": 0.0,
+        "roles": [
+          "Lands"
+        ],
+        "primary_role": "Lands",
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "synergy_score": null,
+        "synergy_signal": null,
+        "scryfall_uri": "https://scryfall.com/card/mdd/301/forest?utm_source=api"
+      },
+      {
+        "name": "Hinterland Harbor",
+        "quantity": 1,
+        "type_line": "Land",
+        "mana_cost": "",
+        "mana_value": 0.0,
+        "roles": [
+          "Lands"
+        ],
+        "primary_role": "Lands",
+        "oracle_id": "fb5a3403-7f0b-406c-8c4f-d693be010ca6",
+        "synergy_score": null,
+        "synergy_signal": null,
+        "scryfall_uri": "https://scryfall.com/card/msc/250/hinterland-harbor?utm_source=api"
+      },
+      {
+        "name": "Island",
+        "quantity": 5,
+        "type_line": "Basic Land — Island",
+        "mana_cost": "",
+        "mana_value": 0.0,
+        "roles": [
+          "Lands"
+        ],
+        "primary_role": "Lands",
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "synergy_score": null,
+        "synergy_signal": null,
+        "scryfall_uri": "https://scryfall.com/card/mdd/294/island?utm_source=api"
+      },
+      {
+        "name": "Karplusan Forest",
+        "quantity": 1,
+        "type_line": "Land",
+        "mana_cost": "",
+        "mana_value": 0.0,
+        "roles": [
+          "Lands"
+        ],
+        "primary_role": "Lands",
+        "oracle_id": "bd912666-f37f-4767-af6f-9e6d0fcccacf",
+        "synergy_score": null,
+        "synergy_signal": null,
+        "scryfall_uri": "https://scryfall.com/card/eoc/164/karplusan-forest?utm_source=api"
+      },
+      {
+        "name": "Mountain",
+        "quantity": 5,
+        "type_line": "Basic Land — Mountain",
+        "mana_cost": "",
+        "mana_value": 0.0,
+        "roles": [
+          "Lands"
+        ],
+        "primary_role": "Lands",
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "synergy_score": null,
+        "synergy_signal": null,
+        "scryfall_uri": "https://scryfall.com/card/mdd/298/mountain?utm_source=api"
+      },
+      {
+        "name": "Rejuvenating Springs",
+        "quantity": 1,
+        "type_line": "Land",
+        "mana_cost": "",
+        "mana_value": 0.0,
+        "roles": [
+          "Lands"
+        ],
+        "primary_role": "Lands",
+        "oracle_id": "d1620449-930a-4895-a143-fd2a0a3c8b17",
+        "synergy_score": null,
+        "synergy_signal": null,
+        "scryfall_uri": "https://scryfall.com/card/msc/260/rejuvenating-springs?utm_source=api"
+      },
+      {
+        "name": "Rockfall Vale",
+        "quantity": 1,
+        "type_line": "Land",
+        "mana_cost": "",
+        "mana_value": 0.0,
+        "roles": [
+          "Lands"
+        ],
+        "primary_role": "Lands",
+        "oracle_id": "185c70c1-8403-4ae5-b45d-3679d4ee092a",
+        "synergy_score": null,
+        "synergy_signal": null,
+        "scryfall_uri": "https://scryfall.com/card/fra/186/rockfall-vale?utm_source=api"
+      },
+      {
+        "name": "Rootbound Crag",
+        "quantity": 1,
+        "type_line": "Land",
+        "mana_cost": "",
+        "mana_value": 0.0,
+        "roles": [
+          "Lands"
+        ],
+        "primary_role": "Lands",
+        "oracle_id": "9516c4c1-d72d-434f-97e1-6a862434a169",
+        "synergy_score": null,
+        "synergy_signal": null,
+        "scryfall_uri": "https://scryfall.com/card/msc/261/rootbound-crag?utm_source=api"
+      },
+      {
+        "name": "Seat of the Synod",
+        "quantity": 1,
+        "type_line": "Artifact Land",
+        "mana_cost": "",
+        "mana_value": 0.0,
+        "roles": [
+          "Lands"
+        ],
+        "primary_role": "Lands",
+        "oracle_id": "39451b4d-cd7a-40da-b457-cb51b609173f",
+        "synergy_score": null,
+        "synergy_signal": null,
+        "scryfall_uri": "https://scryfall.com/card/eoc/176/seat-of-the-synod?utm_source=api"
+      },
+      {
+        "name": "Shivan Reef",
+        "quantity": 1,
+        "type_line": "Land",
+        "mana_cost": "",
+        "mana_value": 0.0,
+        "roles": [
+          "Lands"
+        ],
+        "primary_role": "Lands",
+        "oracle_id": "0fe16212-66c3-4e45-a641-7391e9b2e304",
+        "synergy_score": null,
+        "synergy_signal": null,
+        "scryfall_uri": "https://scryfall.com/card/frc/83/shivan-reef?utm_source=api"
+      },
+      {
+        "name": "Spire Garden",
+        "quantity": 1,
+        "type_line": "Land",
+        "mana_cost": "",
+        "mana_value": 0.0,
+        "roles": [
+          "Lands"
+        ],
+        "primary_role": "Lands",
+        "oracle_id": "45fe016e-1a09-410c-bbe3-4663ba06c5b7",
+        "synergy_score": null,
+        "synergy_signal": null,
+        "scryfall_uri": "https://scryfall.com/card/tmc/75/spire-garden?utm_source=api"
+      },
+      {
+        "name": "Spirebluff Canal",
+        "quantity": 1,
+        "type_line": "Land",
+        "mana_cost": "",
+        "mana_value": 0.0,
+        "roles": [
+          "Lands"
+        ],
+        "primary_role": "Lands",
+        "oracle_id": "eb0d8093-5f93-4b25-9384-08f9731bfb28",
+        "synergy_score": null,
+        "synergy_signal": null,
+        "scryfall_uri": "https://scryfall.com/card/otj/270/spirebluff-canal?utm_source=api"
+      },
+      {
+        "name": "Steam Vents",
+        "quantity": 1,
+        "type_line": "Land — Island Mountain",
+        "mana_cost": "",
+        "mana_value": 0.0,
+        "roles": [
+          "Lands"
+        ],
+        "primary_role": "Lands",
+        "oracle_id": "17039058-822d-409f-938c-b727a366ba63",
+        "synergy_score": null,
+        "synergy_signal": null,
+        "scryfall_uri": "https://scryfall.com/card/trk/298/steam-vents?utm_source=api"
+      },
+      {
+        "name": "Stomping Ground",
+        "quantity": 1,
+        "type_line": "Land — Mountain Forest",
+        "mana_cost": "",
+        "mana_value": 0.0,
+        "roles": [
+          "Lands"
+        ],
+        "primary_role": "Lands",
+        "oracle_id": "16052b52-ade1-406f-a06b-ce7ea607fb63",
+        "synergy_score": null,
+        "synergy_signal": null,
+        "scryfall_uri": "https://scryfall.com/card/trk/299/stomping-ground?utm_source=api"
+      },
+      {
+        "name": "Sulfur Falls",
+        "quantity": 1,
+        "type_line": "Land",
+        "mana_cost": "",
+        "mana_value": 0.0,
+        "roles": [
+          "Lands"
+        ],
+        "primary_role": "Lands",
+        "oracle_id": "6a6c5e17-6465-4a1f-9d63-8a3ce2edc522",
+        "synergy_score": null,
+        "synergy_signal": null,
+        "scryfall_uri": "https://scryfall.com/card/frc/84/sulfur-falls?utm_source=api"
+      },
+      {
+        "name": "Tree of Tales",
+        "quantity": 1,
+        "type_line": "Artifact Land",
+        "mana_cost": "",
+        "mana_value": 0.0,
+        "roles": [
+          "Lands"
+        ],
+        "primary_role": "Lands",
+        "oracle_id": "8b4aa971-b919-4750-8388-33d4f42c9280",
+        "synergy_score": null,
+        "synergy_signal": null,
+        "scryfall_uri": "https://scryfall.com/card/dsc/319/tree-of-tales?utm_source=api"
+      },
+      {
+        "name": "Waterlogged Grove",
+        "quantity": 1,
+        "type_line": "Land",
+        "mana_cost": "",
+        "mana_value": 0.0,
+        "roles": [
+          "Lands"
+        ],
+        "primary_role": "Lands",
+        "oracle_id": "70fa2eba-565e-4fed-adc9-7f5d9fcbf1fa",
+        "synergy_score": null,
+        "synergy_signal": null,
+        "scryfall_uri": "https://scryfall.com/card/mh1/249/waterlogged-grove?utm_source=api"
+      },
+      {
+        "name": "Yavimaya Coast",
+        "quantity": 1,
+        "type_line": "Land",
+        "mana_cost": "",
+        "mana_value": 0.0,
+        "roles": [
+          "Lands"
+        ],
+        "primary_role": "Lands",
+        "oracle_id": "40b36bc6-c185-4bda-99e7-0118953c2c97",
+        "synergy_score": null,
+        "synergy_signal": null,
+        "scryfall_uri": "https://scryfall.com/card/soc/425/yavimaya-coast?utm_source=api"
+      },
+      {
+        "name": "Aether Chaser",
+        "quantity": 1,
+        "type_line": "Creature — Human Artificer",
+        "mana_cost": "{1}{R}",
+        "mana_value": 2.0,
+        "roles": [
+          "Energy casts",
+          "Early energy",
+          "Copy target",
+          "Copy refund",
+          "Artifact tokens",
+          "Cheap copy target",
+          "Energy generation"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "8aab0b55-2779-43c7-a3ee-151b8e5c72f3",
+        "synergy_score": 1.9695,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/aer/76/aether-chaser?utm_source=api"
+      },
+      {
+        "name": "Aether Refinery",
+        "quantity": 1,
+        "type_line": "Artifact",
+        "mana_cost": "{4}{R}{R}",
+        "mana_value": 6.0,
+        "roles": [
+          "Energy casts",
+          "Energy engine",
+          "Energy multiplier",
+          "Energy generation"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "9e9cde32-0568-44bc-a00a-9709f15c1350",
+        "synergy_score": 1.9971,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/m3c/54/aether-refinery?utm_source=api"
+      },
+      {
+        "name": "Aether Revolt",
+        "quantity": 1,
+        "type_line": "Enchantment",
+        "mana_cost": "{2}{R}{R}",
+        "mana_value": 4.0,
+        "roles": [
+          "Energy payoff"
+        ],
+        "primary_role": "Energy payoff",
+        "oracle_id": "b73661a6-d136-4c65-804c-461e83484f4b",
+        "synergy_score": 1.1133,
+        "synergy_signal": "Rewards gaining energy without requiring another payment of energy.",
+        "scryfall_uri": "https://scryfall.com/card/mh3/113/aether-revolt?utm_source=api"
+      },
+      {
+        "name": "Aether Spellbomb",
+        "quantity": 1,
+        "type_line": "Artifact",
+        "mana_cost": "{1}",
+        "mana_value": 1.0,
+        "roles": [
+          "Energy casts",
+          "Card advantage",
+          "Interaction"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "4b033a0a-c1ae-44d7-9662-72cbbfda024b",
+        "synergy_score": 1.45,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/jmp/456/aether-spellbomb?utm_source=api"
+      },
+      {
+        "name": "Aether Spike",
+        "quantity": 1,
+        "type_line": "Instant",
+        "mana_cost": "{1}{U}",
+        "mana_value": 2.0,
+        "roles": [
+          "Early energy",
+          "Energy generation",
+          "Interaction"
+        ],
+        "primary_role": "Early energy",
+        "oracle_id": "e4a85647-0b8c-40b2-a5d5-43c78877ce36",
+        "synergy_score": 1.0713,
+        "synergy_signal": "Can build energy before Saheeli costs four mana to cast.",
+        "scryfall_uri": "https://scryfall.com/card/mh3/50/aether-spike?utm_source=api"
+      },
+      {
+        "name": "Aether Swooper",
+        "quantity": 1,
+        "type_line": "Creature — Vedalken Artificer",
+        "mana_cost": "{1}{U}",
+        "mana_value": 2.0,
+        "roles": [
+          "Energy casts",
+          "Early energy",
+          "Copy target",
+          "Copy refund",
+          "Artifact tokens",
+          "Cheap copy target",
+          "Energy generation"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "f7ed301a-dce7-49d0-a68a-d3a099201f65",
+        "synergy_score": 1.9641,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/aer/26/aether-swooper?utm_source=api"
+      },
+      {
+        "name": "Aethersphere Harvester",
+        "quantity": 1,
+        "type_line": "Artifact — Vehicle",
+        "mana_cost": "{3}",
+        "mana_value": 3.0,
+        "roles": [
+          "Energy casts",
+          "Early energy",
+          "Copy target",
+          "Copy refund",
+          "Cheap copy target",
+          "Energy generation"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "7b3e74ad-0179-480b-871c-9e3bc30a43ff",
+        "synergy_score": 1.5746,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/aer/142/aethersphere-harvester?utm_source=api"
+      },
+      {
+        "name": "Arcane Signet",
+        "quantity": 1,
+        "type_line": "Artifact",
+        "mana_cost": "{2}",
+        "mana_value": 2.0,
+        "roles": [
+          "Energy casts",
+          "Early ramp",
+          "Mana acceleration"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "0bc7f093-bef0-4f1a-852c-4b75ebf54838",
+        "synergy_score": 1.471,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/frc/20/arcane-signet?utm_source=api"
+      },
+      {
+        "name": "Architect of the Untamed",
+        "quantity": 1,
+        "type_line": "Creature — Elf Artificer Druid",
+        "mana_cost": "{2}{G}",
+        "mana_value": 3.0,
+        "roles": [
+          "Energy casts",
+          "Early energy",
+          "Energy engine",
+          "Artifact tokens",
+          "Energy generation"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "be6cab52-b3ae-46a2-a581-2468a49bff25",
+        "synergy_score": 1.7022,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/kld/143/architect-of-the-untamed?utm_source=api"
+      },
+      {
+        "name": "Assaultron Dominator",
+        "quantity": 1,
+        "type_line": "Artifact Creature — Robot",
+        "mana_cost": "{1}{R}",
+        "mana_value": 2.0,
+        "roles": [
+          "Energy casts",
+          "Early energy",
+          "Copy target",
+          "Copy refund",
+          "Cheap copy target",
+          "Energy generation"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "2c7818f4-a818-4603-9af1-05aee2d56ec8",
+        "synergy_score": 2.0318,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/pip/54/assaultron-dominator?utm_source=api"
+      },
+      {
+        "name": "Blasphemous Act",
+        "quantity": 1,
+        "type_line": "Sorcery",
+        "mana_cost": "{8}{R}",
+        "mana_value": 9.0,
+        "roles": [
+          "Sweepers"
+        ],
+        "primary_role": "Sweepers",
+        "oracle_id": "7a2484a9-04fd-41a0-8224-610c1c07ed10",
+        "synergy_score": 1.1031,
+        "synergy_signal": null,
+        "scryfall_uri": "https://scryfall.com/card/msc/163/blasphemous-act?utm_source=api"
+      },
+      {
+        "name": "Cyberdrive Awakener",
+        "quantity": 1,
+        "type_line": "Artifact Creature — Construct",
+        "mana_cost": "{5}{U}",
+        "mana_value": 6.0,
+        "roles": [
+          "Energy casts",
+          "Pressure",
+          "Finisher"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "126a5d0b-e7d6-458e-87af-47d845678014",
+        "synergy_score": 1.991,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/eoc/69/cyberdrive-awakener?utm_source=api"
+      },
+      {
+        "name": "Decoction Module",
+        "quantity": 1,
+        "type_line": "Artifact",
+        "mana_cost": "{2}",
+        "mana_value": 2.0,
+        "roles": [
+          "Energy casts",
+          "Early energy",
+          "Energy engine",
+          "Energy generation"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "1daba4f6-2a7d-426a-97d1-0298a7100c45",
+        "synergy_score": 1.7973,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/kld/205/decoction-module?utm_source=api"
+      },
+      {
+        "name": "Depthshaker Titan",
+        "quantity": 1,
+        "type_line": "Artifact Creature — Robot",
+        "mana_cost": "{5}{R}{R}",
+        "mana_value": 7.0,
+        "roles": [
+          "Energy casts",
+          "Pressure",
+          "Finisher"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "23bf0648-7097-41df-a539-1d36ac42cf9c",
+        "synergy_score": 1.9756,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/eoc/9/depthshaker-titan?utm_source=api"
+      },
+      {
+        "name": "Electrostatic Pummeler",
+        "quantity": 1,
+        "type_line": "Artifact Creature — Construct",
+        "mana_cost": "{3}",
+        "mana_value": 3.0,
+        "roles": [
+          "Energy casts",
+          "Early energy",
+          "Copy target",
+          "Copy refund",
+          "Cheap copy target",
+          "Energy generation"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "79676f10-9fca-4bca-acc5-6994955142b4",
+        "synergy_score": 1.9237,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/kld/210/electrostatic-pummeler?utm_source=api"
+      },
+      {
+        "name": "Era of Innovation",
+        "quantity": 1,
+        "type_line": "Enchantment",
+        "mana_cost": "{1}{U}",
+        "mana_value": 2.0,
+        "roles": [
+          "Early energy",
+          "Energy engine",
+          "Artifact payoff",
+          "Card advantage",
+          "Energy generation"
+        ],
+        "primary_role": "Early energy",
+        "oracle_id": "355603d1-f62d-407a-8fa9-74e7dca8ecf9",
+        "synergy_score": 2.1054,
+        "synergy_signal": "Can build energy before Saheeli costs four mana to cast.",
+        "scryfall_uri": "https://scryfall.com/card/kld/45/era-of-innovation?utm_source=api"
+      },
+      {
+        "name": "Galvanic Discharge",
+        "quantity": 1,
+        "type_line": "Instant",
+        "mana_cost": "{R}",
+        "mana_value": 1.0,
+        "roles": [
+          "Early energy",
+          "Energy generation",
+          "Interaction"
+        ],
+        "primary_role": "Early energy",
+        "oracle_id": "ef0f06f1-3991-4897-bf62-d4cab7ec79a0",
+        "synergy_score": 1.1781,
+        "synergy_signal": "Can build energy before Saheeli costs four mana to cast.",
+        "scryfall_uri": "https://scryfall.com/card/mh3/122/galvanic-discharge?utm_source=api"
+      },
+      {
+        "name": "Garruk's Uprising",
+        "quantity": 1,
+        "type_line": "Enchantment",
+        "mana_cost": "{2}{G}",
+        "mana_value": 3.0,
+        "roles": [
+          "Copy target",
+          "Pressure",
+          "Combat access",
+          "Card advantage",
+          "Cheap copy target"
+        ],
+        "primary_role": "Copy target",
+        "oracle_id": "3127ae9b-a7a7-43ec-89d7-688f8445b33d",
+        "synergy_score": 2.1311,
+        "synergy_signal": "A Saheeli copy can use a relevant arrival, attack, or departure effect while it exists.",
+        "scryfall_uri": "https://scryfall.com/card/ecc/109/garruks-uprising?utm_source=api"
+      },
+      {
+        "name": "Gimbal, Gremlin Prodigy",
+        "quantity": 1,
+        "type_line": "Legendary Creature — Gremlin Artificer",
+        "mana_cost": "{2}{G}{U}{R}",
+        "mana_value": 5.0,
+        "roles": [
+          "Energy casts",
+          "Artifact tokens",
+          "Pressure",
+          "Combat access"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "e7441404-71ff-449e-812b-18cd52eabb98",
+        "synergy_score": 1.7947,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/moc/3/gimbal-gremlin-prodigy?utm_source=api"
+      },
+      {
+        "name": "Glassblower's Puzzleknot",
+        "quantity": 1,
+        "type_line": "Artifact",
+        "mana_cost": "{2}",
+        "mana_value": 2.0,
+        "roles": [
+          "Energy casts",
+          "Early energy",
+          "Copy target",
+          "Copy refund",
+          "Cheap copy target",
+          "Energy generation"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "0fbe0610-8565-4910-bf35-2c10e38b633a",
+        "synergy_score": 1.5899,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/kld/217/glassblowers-puzzleknot?utm_source=api"
+      },
+      {
+        "name": "Ichor Wellspring",
+        "quantity": 1,
+        "type_line": "Artifact",
+        "mana_cost": "{2}",
+        "mana_value": 2.0,
+        "roles": [
+          "Energy casts",
+          "Copy target",
+          "Card advantage",
+          "Cheap copy target"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "5b5ef43b-13fd-4461-8d2d-18be65e9a790",
+        "synergy_score": 1.4357,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/c21/245/ichor-wellspring?utm_source=api"
+      },
+      {
+        "name": "Ingenious Artillerist",
+        "quantity": 1,
+        "type_line": "Creature — Human Artificer",
+        "mana_cost": "{2}{R}",
+        "mana_value": 3.0,
+        "roles": [
+          "Energy casts",
+          "Artifact payoff",
+          "Pressure"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "752c7723-90f8-4e3a-8266-f251ee0dadd8",
+        "synergy_score": 0.9331,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/clb/182/ingenious-artillerist?utm_source=api"
+      },
+      {
+        "name": "Izzet Generatorium",
+        "quantity": 1,
+        "type_line": "Artifact",
+        "mana_cost": "{U}{R}",
+        "mana_value": 2.0,
+        "roles": [
+          "Energy casts",
+          "Energy multiplier",
+          "Card advantage"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "6a618c4a-e604-4dce-a078-755fd35ac5d9",
+        "synergy_score": 2.0115,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/mh3/191/izzet-generatorium?utm_source=api"
+      },
+      {
+        "name": "Kappa Cannoneer",
+        "quantity": 1,
+        "type_line": "Artifact Creature — Turtle Warrior",
+        "mana_cost": "{5}{U}",
+        "mana_value": 6.0,
+        "roles": [
+          "Energy casts",
+          "Artifact payoff"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "7fffbe7f-ad78-4bb6-a611-c37e495c6ee0",
+        "synergy_score": 1.1329,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/eoc/74/kappa-cannoneer?utm_source=api"
+      },
+      {
+        "name": "Malcator's Watcher",
+        "quantity": 1,
+        "type_line": "Artifact Creature — Phyrexian Drone",
+        "mana_cost": "{1}{U}",
+        "mana_value": 2.0,
+        "roles": [
+          "Energy casts",
+          "Copy target",
+          "Card advantage",
+          "Cheap copy target"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "b0493924-dc6d-4655-865f-7e9b40f547ea",
+        "synergy_score": 1.6473,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/j25/324/malcators-watcher?utm_source=api"
+      },
+      {
+        "name": "Melded Moxite",
+        "quantity": 1,
+        "type_line": "Artifact",
+        "mana_cost": "{1}{R}",
+        "mana_value": 2.0,
+        "roles": [
+          "Energy casts",
+          "Copy target",
+          "Artifact tokens",
+          "Card advantage",
+          "Cheap copy target"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "86e0e718-82b5-4c99-9837-1b4d8729a27e",
+        "synergy_score": 1.7708,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/eoe/143/melded-moxite?utm_source=api"
+      },
+      {
+        "name": "Mind Stone",
+        "quantity": 1,
+        "type_line": "Artifact",
+        "mana_cost": "{2}",
+        "mana_value": 2.0,
+        "roles": [
+          "Energy casts",
+          "Card advantage",
+          "Early ramp",
+          "Mana acceleration"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "c97361b5-af16-4a7b-af85-a429dbaf4ad2",
+        "synergy_score": 1.6715,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/soc/352/mind-stone?utm_source=api"
+      },
+      {
+        "name": "Mouser Foundry",
+        "quantity": 1,
+        "type_line": "Artifact",
+        "mana_cost": "{1}{R}",
+        "mana_value": 2.0,
+        "roles": [
+          "Energy casts",
+          "Copy target",
+          "Artifact tokens",
+          "Cheap copy target"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "404e958b-ead9-4ec7-b786-7b3d65e29967",
+        "synergy_score": 1.6211,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/tmt/96/mouser-foundry?utm_source=api"
+      },
+      {
+        "name": "Myr Battlesphere",
+        "quantity": 1,
+        "type_line": "Artifact Creature — Myr Construct",
+        "mana_cost": "{7}",
+        "mana_value": 7.0,
+        "roles": [
+          "Energy casts",
+          "Copy target",
+          "Artifact tokens",
+          "Finisher"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "c53ba31a-ba27-4e17-9a92-311acb1cab29",
+        "synergy_score": 1.8936,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/tdc/322/myr-battlesphere?utm_source=api"
+      },
+      {
+        "name": "Nissa, Worldsoul Speaker",
+        "quantity": 1,
+        "type_line": "Legendary Creature — Elf Druid",
+        "mana_cost": "{3}{G}",
+        "mana_value": 4.0,
+        "roles": [
+          "Energy engine",
+          "Energy generation"
+        ],
+        "primary_role": "Energy engine",
+        "oracle_id": "00037840-6089-42ec-8c5c-281f9f474504",
+        "synergy_score": 0.988,
+        "synergy_signal": "Can generate energy on multiple turns as its trigger or activation allows.",
+        "scryfall_uri": "https://scryfall.com/card/drc/13/nissa-worldsoul-speaker?utm_source=api"
+      },
+      {
+        "name": "Panharmonicon",
+        "quantity": 1,
+        "type_line": "Artifact",
+        "mana_cost": "{4}",
+        "mana_value": 4.0,
+        "roles": [
+          "Energy casts",
+          "Entry multiplier"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "76678885-3674-443d-b9a2-2a460cf6aac0",
+        "synergy_score": 1.6558,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/2x2/310/panharmonicon?utm_source=api"
+      },
+      {
+        "name": "Pia Nalaar, Chief Mechanic",
+        "quantity": 1,
+        "type_line": "Legendary Creature — Human Artificer",
+        "mana_cost": "{G}{U}{R}",
+        "mana_value": 3.0,
+        "roles": [
+          "Energy casts",
+          "Early energy",
+          "Energy engine",
+          "Artifact tokens",
+          "Energy generation"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "31cb87bf-1020-4fd5-95f7-8ecb197d823b",
+        "synergy_score": 1.8215,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/drc/2/pia-nalaar-chief-mechanic?utm_source=api"
+      },
+      {
+        "name": "Prized Statue",
+        "quantity": 1,
+        "type_line": "Artifact",
+        "mana_cost": "{2}",
+        "mana_value": 2.0,
+        "roles": [
+          "Energy casts",
+          "Copy target",
+          "Artifact tokens",
+          "Cheap copy target",
+          "Early ramp",
+          "Mana acceleration"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "681fc668-cb26-4ba4-a915-48ddfa2b9520",
+        "synergy_score": 1.5326,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/clb/334/prized-statue?utm_source=api"
+      },
+      {
+        "name": "Reality Shift",
+        "quantity": 1,
+        "type_line": "Instant",
+        "mana_cost": "{1}{U}",
+        "mana_value": 2.0,
+        "roles": [
+          "Interaction"
+        ],
+        "primary_role": "Interaction",
+        "oracle_id": "70dc830e-d05b-4fc7-88dd-879e140b3fbf",
+        "synergy_score": 0.8056,
+        "synergy_signal": null,
+        "scryfall_uri": "https://scryfall.com/card/soc/199/reality-shift?utm_source=api"
+      },
+      {
+        "name": "Reckless Fireweaver",
+        "quantity": 1,
+        "type_line": "Creature — Human Artificer",
+        "mana_cost": "{1}{R}",
+        "mana_value": 2.0,
+        "roles": [
+          "Energy casts",
+          "Artifact payoff",
+          "Pressure"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "180e1a7e-890d-477c-80a5-da8a5f2857b3",
+        "synergy_score": 1.6343,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/kld/126/reckless-fireweaver?utm_source=api"
+      },
+      {
+        "name": "Reclamation Sage",
+        "quantity": 1,
+        "type_line": "Creature — Elf Shaman",
+        "mana_cost": "{2}{G}",
+        "mana_value": 3.0,
+        "roles": [
+          "Copy target",
+          "Cheap copy target",
+          "Interaction"
+        ],
+        "primary_role": "Copy target",
+        "oracle_id": "032ec6e2-6cc3-4a97-9cc7-3233f5e11904",
+        "synergy_score": 1.4586,
+        "synergy_signal": "A Saheeli copy can use a relevant arrival, attack, or departure effect while it exists.",
+        "scryfall_uri": "https://scryfall.com/card/fdn/231/reclamation-sage?utm_source=api"
+      },
+      {
+        "name": "Robobrain War Mind",
+        "quantity": 1,
+        "type_line": "Artifact Creature — Robot",
+        "mana_cost": "{3}{U}",
+        "mana_value": 4.0,
+        "roles": [
+          "Energy casts",
+          "Copy target",
+          "Copy refund",
+          "Card advantage",
+          "Energy generation"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "6f9390ec-08b5-4761-8cb1-5d60190b9661",
+        "synergy_score": 1.7627,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/pip/38/robobrain-war-mind?utm_source=api"
+      },
+      {
+        "name": "Rogue Refiner",
+        "quantity": 1,
+        "type_line": "Creature — Human Rogue",
+        "mana_cost": "{1}{G}{U}",
+        "mana_value": 3.0,
+        "roles": [
+          "Early energy",
+          "Copy target",
+          "Copy refund",
+          "Card advantage",
+          "Cheap copy target",
+          "Energy generation"
+        ],
+        "primary_role": "Early energy",
+        "oracle_id": "b2f09e41-0a91-4fb6-8804-874b3a5166b0",
+        "synergy_score": 1.513,
+        "synergy_signal": "Can build energy before Saheeli costs four mana to cast.",
+        "scryfall_uri": "https://scryfall.com/card/aer/135/rogue-refiner?utm_source=api"
+      },
+      {
+        "name": "Roil Cartographer",
+        "quantity": 1,
+        "type_line": "Creature — Merfolk Rogue",
+        "mana_cost": "{1}{U}",
+        "mana_value": 2.0,
+        "roles": [
+          "Early energy",
+          "Energy engine",
+          "Card advantage",
+          "Energy generation"
+        ],
+        "primary_role": "Early energy",
+        "oracle_id": "3cd7ef87-4cb4-42ff-842f-e9a465dab165",
+        "synergy_score": 1.4556,
+        "synergy_signal": "Can build energy before Saheeli costs four mana to cast.",
+        "scryfall_uri": "https://scryfall.com/card/mh3/67/roil-cartographer?utm_source=api"
+      },
+      {
+        "name": "Sai, Master Thopterist",
+        "quantity": 1,
+        "type_line": "Legendary Creature — Human Artificer",
+        "mana_cost": "{2}{U}",
+        "mana_value": 3.0,
+        "roles": [
+          "Energy casts",
+          "Artifact tokens",
+          "Artifact payoff",
+          "Card advantage"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "52241b9c-7a69-4176-9234-8bdab09d8e64",
+        "synergy_score": 1.6365,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/j25/63/sai-master-thopterist?utm_source=api"
+      },
+      {
+        "name": "Servant of the Conduit",
+        "quantity": 1,
+        "type_line": "Creature — Elf Druid",
+        "mana_cost": "{1}{G}",
+        "mana_value": 2.0,
+        "roles": [
+          "Early energy",
+          "Copy target",
+          "Copy refund",
+          "Cheap copy target",
+          "Early ramp",
+          "Energy generation",
+          "Mana acceleration"
+        ],
+        "primary_role": "Early energy",
+        "oracle_id": "df1a8846-b4da-4e9b-8cf3-ee687e4c606b",
+        "synergy_score": 1.5275,
+        "synergy_signal": "Can build energy before Saheeli costs four mana to cast.",
+        "scryfall_uri": "https://scryfall.com/card/kld/169/servant-of-the-conduit?utm_source=api"
+      },
+      {
+        "name": "Servo Schematic",
+        "quantity": 1,
+        "type_line": "Artifact",
+        "mana_cost": "{2}",
+        "mana_value": 2.0,
+        "roles": [
+          "Energy casts",
+          "Copy target",
+          "Artifact tokens",
+          "Cheap copy target"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "6b8c6104-c537-4025-83e2-e89c8668f3ba",
+        "synergy_score": 1.4715,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/aer/176/servo-schematic?utm_source=api"
+      },
+      {
+        "name": "Shrapnel Slinger",
+        "quantity": 1,
+        "type_line": "Artifact Creature — Phyrexian Beast",
+        "mana_cost": "{1}{R}",
+        "mana_value": 2.0,
+        "roles": [
+          "Energy casts",
+          "Copy target",
+          "Cheap copy target",
+          "Interaction"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "b400536c-ea8b-4237-90da-1d3ac139881d",
+        "synergy_score": 1.7261,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/one/148/shrapnel-slinger?utm_source=api"
+      },
+      {
+        "name": "Silver Myr",
+        "quantity": 1,
+        "type_line": "Artifact Creature — Myr",
+        "mana_cost": "{2}",
+        "mana_value": 2.0,
+        "roles": [
+          "Energy casts",
+          "Early ramp",
+          "Mana acceleration"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "66e8f7f8-3a6d-46ba-837c-b9713ddf7f40",
+        "synergy_score": 1.5561,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/nec/158/silver-myr?utm_source=api"
+      },
+      {
+        "name": "Smelted Chargebug",
+        "quantity": 1,
+        "type_line": "Artifact Creature — Insect",
+        "mana_cost": "{1}{R}",
+        "mana_value": 2.0,
+        "roles": [
+          "Energy casts",
+          "Early energy",
+          "Copy target",
+          "Copy refund",
+          "Cheap copy target",
+          "Energy generation"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "8bc30bd5-554e-4fcf-9dec-c7634921858a",
+        "synergy_score": 1.7862,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/mh3/139/smelted-chargebug?utm_source=api"
+      },
+      {
+        "name": "Sol Ring",
+        "quantity": 1,
+        "type_line": "Artifact",
+        "mana_cost": "{1}",
+        "mana_value": 1.0,
+        "roles": [
+          "Energy casts",
+          "Early ramp",
+          "Mana acceleration"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "6ad8011d-3471-4369-9d68-b264cc027487",
+        "synergy_score": 1.7651,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/frc/21/sol-ring?utm_source=api"
+      },
+      {
+        "name": "Solar Transformer",
+        "quantity": 1,
+        "type_line": "Artifact",
+        "mana_cost": "{2}",
+        "mana_value": 2.0,
+        "roles": [
+          "Energy casts",
+          "Early energy",
+          "Copy target",
+          "Copy refund",
+          "Cheap copy target",
+          "Early ramp",
+          "Energy generation",
+          "Mana acceleration"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "cb377c27-39a6-42b4-8c89-80a9a2350e81",
+        "synergy_score": 2.0447,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/mh3/211/solar-transformer?utm_source=api"
+      },
+      {
+        "name": "Solemn Simulacrum",
+        "quantity": 1,
+        "type_line": "Artifact Creature — Golem",
+        "mana_cost": "{4}",
+        "mana_value": 4.0,
+        "roles": [
+          "Energy casts",
+          "Copy target",
+          "Card advantage",
+          "Mana acceleration"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "00c0543c-2a1f-4425-8283-4062d74a1637",
+        "synergy_score": 1.2885,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/msc/215/solemn-simulacrum?utm_source=api"
+      },
+      {
+        "name": "Stone Idol Generator",
+        "quantity": 1,
+        "type_line": "Artifact",
+        "mana_cost": "{5}",
+        "mana_value": 5.0,
+        "roles": [
+          "Energy casts",
+          "Energy engine",
+          "Artifact tokens",
+          "Energy generation"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "411c3636-a5b3-42fa-8020-ceacf581a4f3",
+        "synergy_score": 1.678,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/m3c/77/stone-idol-generator?utm_source=api"
+      },
+      {
+        "name": "Swiftfoot Boots",
+        "quantity": 1,
+        "type_line": "Artifact — Equipment",
+        "mana_cost": "{2}",
+        "mana_value": 2.0,
+        "roles": [
+          "Energy casts",
+          "Commander protection"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "c8b143ad-43ec-4e0d-a440-e348daa31391",
+        "synergy_score": 1.496,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/msc/216/swiftfoot-boots?utm_source=api"
+      },
+      {
+        "name": "Synth Eradicator",
+        "quantity": 1,
+        "type_line": "Artifact Creature — Synth Soldier",
+        "mana_cost": "{2}{R}",
+        "mana_value": 3.0,
+        "roles": [
+          "Energy casts",
+          "Early energy",
+          "Energy engine",
+          "Copy target",
+          "Card advantage",
+          "Cheap copy target",
+          "Energy generation"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "c68f09d8-a1eb-449b-8bf5-4251d7a14337",
+        "synergy_score": 1.785,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/pip/67/synth-eradicator?utm_source=api"
+      },
+      {
+        "name": "Talisman of Creativity",
+        "quantity": 1,
+        "type_line": "Artifact",
+        "mana_cost": "{2}",
+        "mana_value": 2.0,
+        "roles": [
+          "Energy casts",
+          "Early ramp",
+          "Mana acceleration"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "14d2979d-5728-42d7-a027-0eb1f754655d",
+        "synergy_score": 1.7453,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/frc/61/talisman-of-creativity?utm_source=api"
+      },
+      {
+        "name": "Talisman of Curiosity",
+        "quantity": 1,
+        "type_line": "Artifact",
+        "mana_cost": "{2}",
+        "mana_value": 2.0,
+        "roles": [
+          "Energy casts",
+          "Early ramp",
+          "Mana acceleration"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "8c34b089-aad1-476e-958a-3077bf1bbb51",
+        "synergy_score": 1.6434,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/mkc/241/talisman-of-curiosity?utm_source=api"
+      },
+      {
+        "name": "Tamiyo's Safekeeping",
+        "quantity": 1,
+        "type_line": "Instant",
+        "mana_cost": "{G}",
+        "mana_value": 1.0,
+        "roles": [
+          "Commander protection"
+        ],
+        "primary_role": "Commander protection",
+        "oracle_id": "bb2b324c-970a-4920-884e-c92ba49669f0",
+        "synergy_score": 0.7293,
+        "synergy_signal": "Can keep Saheeli on the battlefield against some removal.",
+        "scryfall_uri": "https://scryfall.com/card/neo/211/tamiyos-safekeeping?utm_source=api"
+      },
+      {
+        "name": "Thought Monitor",
+        "quantity": 1,
+        "type_line": "Artifact Creature — Construct",
+        "mana_cost": "{6}{U}",
+        "mana_value": 7.0,
+        "roles": [
+          "Energy casts",
+          "Copy target",
+          "Artifact payoff",
+          "Card advantage"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "9deded8b-cec4-4ede-a50b-131404d456d4",
+        "synergy_score": 1.8109,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/eoc/79/thought-monitor?utm_source=api"
+      },
+      {
+        "name": "Unstable Amulet",
+        "quantity": 1,
+        "type_line": "Artifact",
+        "mana_cost": "{1}{R}",
+        "mana_value": 2.0,
+        "roles": [
+          "Energy casts",
+          "Early energy",
+          "Copy target",
+          "Copy refund",
+          "Pressure",
+          "Cheap copy target",
+          "Energy generation"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "f3d4f5ab-0ff4-48e1-8cf0-163b290804a5",
+        "synergy_score": 2.1785,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/mh3/142/unstable-amulet?utm_source=api"
+      },
+      {
+        "name": "Vandalblast",
+        "quantity": 1,
+        "type_line": "Sorcery",
+        "mana_cost": "{R}",
+        "mana_value": 1.0,
+        "roles": [
+          "Interaction",
+          "Sweepers"
+        ],
+        "primary_role": "Interaction",
+        "oracle_id": "3567c3c8-b3c7-45b7-935b-b1fdbc973720",
+        "synergy_score": 1.1449,
+        "synergy_signal": null,
+        "scryfall_uri": "https://scryfall.com/card/msc/168/vandalblast?utm_source=api"
+      },
+      {
+        "name": "Virtue of Knowledge // Vantress Visions",
+        "quantity": 1,
+        "type_line": "Enchantment // Instant — Adventure",
+        "mana_cost": "{4}{U} // {1}{U}",
+        "mana_value": 5.0,
+        "roles": [
+          "Entry multiplier",
+          "Copy support"
+        ],
+        "primary_role": "Entry multiplier",
+        "oracle_id": "f0bbcabf-29e7-4c7e-893f-86b64d3620a9",
+        "synergy_score": 1.8538,
+        "synergy_signal": "Adds another instance of some abilities triggered by a permanent entering.",
+        "scryfall_uri": "https://scryfall.com/card/woe/76/virtue-of-knowledge-vantress-visions?utm_source=api"
+      },
+      {
+        "name": "Whirler Rogue",
+        "quantity": 1,
+        "type_line": "Creature — Human Rogue Artificer",
+        "mana_cost": "{2}{U}{U}",
+        "mana_value": 4.0,
+        "roles": [
+          "Energy casts",
+          "Copy target",
+          "Artifact tokens",
+          "Combat access"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "7060f2c8-fca0-4b7a-bddf-37682f434596",
+        "synergy_score": 1.1577,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/otc/122/whirler-rogue?utm_source=api"
+      },
+      {
+        "name": "Whirler Virtuoso",
+        "quantity": 1,
+        "type_line": "Creature — Vedalken Artificer",
+        "mana_cost": "{1}{U}{R}",
+        "mana_value": 3.0,
+        "roles": [
+          "Energy casts",
+          "Early energy",
+          "Copy target",
+          "Copy refund",
+          "Artifact tokens",
+          "Cheap copy target",
+          "Energy generation"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "f82da236-e567-4221-a0bc-439a0c7e2b03",
+        "synergy_score": 2.336,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/kld/190/whirler-virtuoso?utm_source=api"
+      },
+      {
+        "name": "Woodweaver's Puzzleknot",
+        "quantity": 1,
+        "type_line": "Artifact",
+        "mana_cost": "{2}",
+        "mana_value": 2.0,
+        "roles": [
+          "Energy casts",
+          "Early energy",
+          "Copy target",
+          "Copy refund",
+          "Cheap copy target",
+          "Energy generation"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "3334b218-01e3-47a3-8a28-5cc2decbedea",
+        "synergy_score": 1.6144,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/kld/240/woodweavers-puzzleknot?utm_source=api"
+      },
+      {
+        "name": "Wurmcoil Engine",
+        "quantity": 1,
+        "type_line": "Artifact Creature — Phyrexian Wurm",
+        "mana_cost": "{6}",
+        "mana_value": 6.0,
+        "roles": [
+          "Energy casts",
+          "Copy target",
+          "Artifact tokens",
+          "Finisher"
+        ],
+        "primary_role": "Energy casts",
+        "oracle_id": "d1a60f44-7696-49ee-91fb-cab5b3102962",
+        "synergy_score": 1.8517,
+        "synergy_signal": "Casting this artifact or Artificer spell gives one energy while Saheeli is on the battlefield.",
+        "scryfall_uri": "https://scryfall.com/card/2xm/308/wurmcoil-engine?utm_source=api"
+      }
+    ],
+    "deck_text": "1 Saheeli, Radiant Creator *CMDR*\n1 Aether Hub\n1 Botanical Sanctum\n1 Breeding Pool\n1 Cinder Glade\n1 Command Tower\n1 Copperline Gorge\n1 Cragcrown Pathway // Timbercrown Pathway\n1 Exotic Orchard\n1 Fiery Islet\n3 Forest\n1 Hinterland Harbor\n5 Island\n1 Karplusan Forest\n5 Mountain\n1 Rejuvenating Springs\n1 Rockfall Vale\n1 Rootbound Crag\n1 Seat of the Synod\n1 Shivan Reef\n1 Spire Garden\n1 Spirebluff Canal\n1 Steam Vents\n1 Stomping Ground\n1 Sulfur Falls\n1 Tree of Tales\n1 Waterlogged Grove\n1 Yavimaya Coast\n1 Aether Chaser\n1 Aether Refinery\n1 Aether Revolt\n1 Aether Spellbomb\n1 Aether Spike\n1 Aether Swooper\n1 Aethersphere Harvester\n1 Arcane Signet\n1 Architect of the Untamed\n1 Assaultron Dominator\n1 Blasphemous Act\n1 Cyberdrive Awakener\n1 Decoction Module\n1 Depthshaker Titan\n1 Electrostatic Pummeler\n1 Era of Innovation\n1 Galvanic Discharge\n1 Garruk's Uprising\n1 Gimbal, Gremlin Prodigy\n1 Glassblower's Puzzleknot\n1 Ichor Wellspring\n1 Ingenious Artillerist\n1 Izzet Generatorium\n1 Kappa Cannoneer\n1 Malcator's Watcher\n1 Melded Moxite\n1 Mind Stone\n1 Mouser Foundry\n1 Myr Battlesphere\n1 Nissa, Worldsoul Speaker\n1 Panharmonicon\n1 Pia Nalaar, Chief Mechanic\n1 Prized Statue\n1 Reality Shift\n1 Reckless Fireweaver\n1 Reclamation Sage\n1 Robobrain War Mind\n1 Rogue Refiner\n1 Roil Cartographer\n1 Sai, Master Thopterist\n1 Servant of the Conduit\n1 Servo Schematic\n1 Shrapnel Slinger\n1 Silver Myr\n1 Smelted Chargebug\n1 Sol Ring\n1 Solar Transformer\n1 Solemn Simulacrum\n1 Stone Idol Generator\n1 Swiftfoot Boots\n1 Synth Eradicator\n1 Talisman of Creativity\n1 Talisman of Curiosity\n1 Tamiyo's Safekeeping\n1 Thought Monitor\n1 Unstable Amulet\n1 Vandalblast\n1 Virtue of Knowledge // Vantress Visions\n1 Whirler Rogue\n1 Whirler Virtuoso\n1 Woodweaver's Puzzleknot\n1 Wurmcoil Engine\n",
+    "export_text": "1 Saheeli, Radiant Creator *CMDR*\n1 Aether Hub\n1 Botanical Sanctum\n1 Breeding Pool\n1 Cinder Glade\n1 Command Tower\n1 Copperline Gorge\n1 Cragcrown Pathway // Timbercrown Pathway\n1 Exotic Orchard\n1 Fiery Islet\n3 Forest\n1 Hinterland Harbor\n5 Island\n1 Karplusan Forest\n5 Mountain\n1 Rejuvenating Springs\n1 Rockfall Vale\n1 Rootbound Crag\n1 Seat of the Synod\n1 Shivan Reef\n1 Spire Garden\n1 Spirebluff Canal\n1 Steam Vents\n1 Stomping Ground\n1 Sulfur Falls\n1 Tree of Tales\n1 Waterlogged Grove\n1 Yavimaya Coast\n1 Aether Chaser\n1 Aether Refinery\n1 Aether Revolt\n1 Aether Spellbomb\n1 Aether Spike\n1 Aether Swooper\n1 Aethersphere Harvester\n1 Arcane Signet\n1 Architect of the Untamed\n1 Assaultron Dominator\n1 Blasphemous Act\n1 Cyberdrive Awakener\n1 Decoction Module\n1 Depthshaker Titan\n1 Electrostatic Pummeler\n1 Era of Innovation\n1 Galvanic Discharge\n1 Garruk's Uprising\n1 Gimbal, Gremlin Prodigy\n1 Glassblower's Puzzleknot\n1 Ichor Wellspring\n1 Ingenious Artillerist\n1 Izzet Generatorium\n1 Kappa Cannoneer\n1 Malcator's Watcher\n1 Melded Moxite\n1 Mind Stone\n1 Mouser Foundry\n1 Myr Battlesphere\n1 Nissa, Worldsoul Speaker\n1 Panharmonicon\n1 Pia Nalaar, Chief Mechanic\n1 Prized Statue\n1 Reality Shift\n1 Reckless Fireweaver\n1 Reclamation Sage\n1 Robobrain War Mind\n1 Rogue Refiner\n1 Roil Cartographer\n1 Sai, Master Thopterist\n1 Servant of the Conduit\n1 Servo Schematic\n1 Shrapnel Slinger\n1 Silver Myr\n1 Smelted Chargebug\n1 Sol Ring\n1 Solar Transformer\n1 Solemn Simulacrum\n1 Stone Idol Generator\n1 Swiftfoot Boots\n1 Synth Eradicator\n1 Talisman of Creativity\n1 Talisman of Curiosity\n1 Tamiyo's Safekeeping\n1 Thought Monitor\n1 Unstable Amulet\n1 Vandalblast\n1 Virtue of Knowledge // Vantress Visions\n1 Whirler Rogue\n1 Whirler Virtuoso\n1 Woodweaver's Puzzleknot\n1 Wurmcoil Engine\n",
+    "synergy_score": 1.7343,
+    "validation": {
+      "valid": true,
+      "checks": {
+        "card_count": true,
+        "commander_identity": true,
+        "metadata_complete": true,
+        "color_identity": true,
+        "singleton": true,
+        "commander_legality": true,
+        "legal_catalog": true
+      },
+      "errors": [],
+      "external_rating": {
+        "schema_version": 1,
+        "deck_sha256": "bd28ec0838338bbdc616eaf217915d53c259f7adec265dcfc970f419e8d87d02",
+        "source": "edhpowerlevel.com",
+        "checked_at": "2026-12-23T01:27:30.462826+00:00",
+        "card_count": 100,
+        "playability_pct": 74.8,
+        "bracket": 2,
+        "source_url": "https://edhpowerlevel.com/?d=1+Aether+Hub~1+Botanical+Sanctum~1+Breeding+Pool~1+Cinder+Glade~1+Command+Tower~1+Copperline+Gorge~1+Cragcrown+Pathway+%2F%2F+Timbercrown+Pathway~1+Exotic+Orchard~1+Fiery+Islet~3+Forest~1+Hinterland+Harbor~5+Island~1+Karplusan+Forest~5+Mountain~1+Rejuvenating+Springs~1+Rockfall+Vale~1+Rootbound+Crag~1+Seat+of+the+Synod~1+Shivan+Reef~1+Spire+Garden~1+Spirebluff+Canal~1+Steam+Vents~1+Stomping+Ground~1+Sulfur+Falls~1+Tree+of+Tales~1+Waterlogged+Grove~1+Yavimaya+Coast~1+Aether+Chaser~1+Aether+Refinery~1+Aether+Revolt~1+Aether+Spellbomb~1+Aether+Spike~1+Aether+Swooper~1+Aethersphere+Harvester~1+Arcane+Signet~1+Architect+of+the+Untamed~1+Assaultron+Dominator~1+Blasphemous+Act~1+Cyberdrive+Awakener~1+Decoction+Module~1+Depthshaker+Titan~1+Electrostatic+Pummeler~1+Era+of+Innovation~1+Galvanic+Discharge~1+Garruk%27s+Uprising~1+Gimbal%2C+Gremlin+Prodigy~1+Glassblower%27s+Puzzleknot~1+Ichor+Wellspring~1+Ingenious+Artillerist~1+Izzet+Generatorium~1+Kappa+Cannoneer~1+Malcator%27s+Watcher~1+Melded+Moxite~1+Mind+Stone~1+Mouser+Foundry~1+Myr+Battlesphere~1+Nissa%2C+Worldsoul+Speaker~1+Panharmonicon~1+Pia+Nalaar%2C+Chief+Mechanic~1+Prized+Statue~1+Reality+Shift~1+Reckless+Fireweaver~1+Reclamation+Sage~1+Robobrain+War+Mind~1+Rogue+Refiner~1+Roil+Cartographer~1+Sai%2C+Master+Thopterist~1+Servant+of+the+Conduit~1+Servo+Schematic~1+Shrapnel+Slinger~1+Silver+Myr~1+Smelted+Chargebug~1+Sol+Ring~1+Solar+Transformer~1+Solemn+Simulacrum~1+Stone+Idol+Generator~1+Swiftfoot+Boots~1+Synth+Eradicator~1+Talisman+of+Creativity~1+Talisman+of+Curiosity~1+Tamiyo%27s+Safekeeping~1+Thought+Monitor~1+Unstable+Amulet~1+Vandalblast~1+Virtue+of+Knowledge+%2F%2F+Vantress+Visions~1+Whirler+Rogue~1+Whirler+Virtuoso~1+Woodweaver%27s+Puzzleknot~1+Wurmcoil+Engine~~1+Saheeli%2C+Radiant+Creator~Z~",
+        "power_level": "6.04",
+        "score_bracket": 2,
+        "bracket_restrictions": {
+          "extra_turns": [],
+          "extra_turn_copying": [],
+          "extra_turn_recursion": [],
+          "mass_land_denial": [],
+          "two_card_combos": [],
+          "game_changers": [],
+          "permanent_fast_mana": []
+        },
+        "restriction_check": {
+          "status": "complete",
+          "method": "edhpowerlevel_page",
+          "source_script_sha256": "798874a06a0f48fd591c714ea04decd2f2629fee3bd636e7d79aa45527dd0f9d",
+          "commander_names": [
+            "Saheeli, Radiant Creator"
+          ]
+        },
+        "status": "verified"
+      }
+    },
+    "mana_diagnostics": {
+      "land_count": 37,
+      "suggested_land_count": 36,
+      "average_nonland_mana_value": 3.0483870967741935,
+      "role_counts": {
+        "Leftover": 29,
+        "Card Advantage": 15,
+        "Ramp": 10,
+        "Removal": 8,
+        "Fast Mana": 1,
+        "Protection": 3,
+        "Wipe": 1
+      },
+      "colored_land_sources": {
+        "R": 21,
+        "G": 21,
+        "U": 20
+      },
+      "colored_source_targets": {
+        "G": 25,
+        "R": 29,
+        "U": 29
+      },
+      "mana_base_risk": 7.34,
+      "structural_risk_score": 8.34,
+      "interpretation": "Native construction heuristic; lower risk is preferred. This is not an EDHPowerLevel percentage or a playtest result.",
+      "early_colored_land_sources_adjusted": {
+        "G": 17.1,
+        "R": 17.1,
+        "U": 17.1
+      }
+    },
+    "construction": {
+      "candidate_spell_count": 17909,
+      "spell_role_counts": {
+        "Early ramp": 9,
+        "Early energy": 21,
+        "Energy engine": 9,
+        "Energy casts": 47,
+        "Cheap copy target": 23,
+        "Copy target": 29,
+        "Artifact tokens": 15,
+        "Artifact payoff": 6,
+        "Card advantage": 15,
+        "Interaction": 7,
+        "Commander protection": 2,
+        "Sweepers": 2,
+        "Pressure": 7,
+        "Finisher": 4,
+        "Copy support": 1,
+        "Mana acceleration": 10,
+        "Game Changer": 0,
+        "Time counters": 0,
+        "Library setup": 0,
+        "Attack setup": 0,
+        "Energy multiplier": 2,
+        "Energy payoff": 1,
+        "Copy refund": 14,
+        "Entry multiplier": 2,
+        "Combat access": 3
+      },
+      "spell_role_targets": {
+        "Early ramp": 9,
+        "Early energy": 10,
+        "Energy engine": 4,
+        "Energy casts": 25,
+        "Cheap copy target": 5,
+        "Copy target": 12,
+        "Artifact tokens": 5,
+        "Artifact payoff": 4,
+        "Card advantage": 8,
+        "Interaction": 7,
+        "Commander protection": 2,
+        "Sweepers": 2,
+        "Pressure": 3,
+        "Finisher": 3,
+        "Copy support": 1
+      },
+      "spell_role_limits": {
+        "Mana acceleration": 14,
+        "Game Changer": 0
+      },
+      "color_identity": [
+        "G",
+        "R",
+        "U"
+      ],
+      "search_starts": 3,
+      "candidate_fit_scores": [
+        1.7251,
+        1.7572,
+        1.6993
+      ],
+      "accepted_refinements": 3,
+      "failed_starts": [],
+      "score_explanation": "The fit score combines neural rank, energy generation, and outcomes from temporary copies.",
+      "legal_spell_count": 17952,
+      "target_bracket": 2,
+      "land_allocation": {
+        "share_of_nonland_price": 1.0,
+        "estimated_cents": 8151,
+        "nonland_estimated_cents": 8151
+      }
+    },
+    "deck_sha256": "bd28ec0838338bbdc616eaf217915d53c259f7adec265dcfc970f419e8d87d02"
+  },
+  "synergy": {
+    "summary": "Build an energy reserve, then copy your best permanent each combat. Keep the cards, Myr, and Wurms that outlast the token and turn repeated artifact entries into damage to the table.",
+    "highlights": [
+      {
+        "title": "Bank three energy for Saheeli",
+        "description": "Start on Solar Transformer, Woodweaver's Puzzleknot, or Roil Cartographer. Once Saheeli is in play, artifact and Artificer spells refill the reserve. Tap Aether Hub and Solar Transformer for colorless when the lands already cover your colors."
+      },
+      {
+        "title": "Get paid twice for a temporary copy",
+        "description": "Copy Ichor Wellspring for a card on entry and a card at the end step. Solemn Simulacrum leaves a basic land behind and Wurmcoil Engine leaves two Wurms. Whirler Virtuoso refunds three energy on entry, and Vantress Visions can copy Saheeli's targeted trigger for two mana."
+      },
+      {
+        "title": "Turn artifact entries into a finish",
+        "description": "Reckless Fireweaver and Ingenious Artillerist damage every opponent as your artifacts enter. A Myr Battlesphere copy makes four lasting Myr and can tap fresh Myr to add direct damage when it attacks. Cyberdrive Awakener gives a developed artifact board a flying attack, while Whirler Rogue can make one attacker unblockable."
+      }
+    ],
+    "model": "The neural ranker scores Oracle text, types, mana costs, color identity, power, and toughness. The construction search pairs energy sources and qualifying casts with permanents that reward a short-lived copy.",
+    "objective_score": 1.7343,
+    "evaluated_decks": 42,
+    "catalog_cards": 32654,
+    "catalog_updated_at": "2026-12-22T22:02:17.202+00:00",
+    "seed": 42,
+    "epochs": 2,
+    "evaluation": {
+      "queries": 1200,
+      "max_candidates_per_query": 100,
+      "held_out_identities": 1910,
+      "neural_context": {
+        "recall_at_10": 0.53,
+        "mean_reciprocal_rank": 0.2934
+      },
+      "neural_commander_only": {
+        "recall_at_10": 0.4583,
+        "mean_reciprocal_rank": 0.2418
+      },
+      "text_similarity": {
+        "recall_at_10": 0.3067,
+        "mean_reciprocal_rank": 0.1393
+      }
+    },
+    "public_index_decks": 11457,
+    "current_previews_attempted": 11457,
+    "current_previews_loaded": 11457,
+    "historical_previews_added": 13,
+    "complete_current_index": true,
+    "frozen_preview_count": 11470,
+    "target_dataset_sha256": "9eb609c94dd897ce36420faec4491403311ce8ae299c5de57627a2dfaabef160",
+    "training_decks": 1375712,
+    "heldout_decks": 165797,
+    "target_commander_training_decks": 11456,
+    "target_commander_eligible_decks": 11456,
+    "target_duplicate_decks": 14,
+    "target_unavailable_previews": 0,
+    "target_ineligible_decks": 0,
+    "target_index_source_at": "2026-12-22T17:45:15.078717+00:00",
+    "parameters": 51841,
+    "typed_feature_version": 1,
+    "training_arm": "with-saheeli",
+    "collector_checkpoint": {
+      "run_id": 51124855915,
+      "artifact_id": 17577179405,
+      "artifact_created_at": "2026-12-22T18:18:37Z",
+      "preview_files": 2027,
+      "source_url": "https://github.com/Cinacho23/edhrec-affinity/actions/runs/51124855915"
+    },
+    "training_comparison": {
+      "collector_run_id": 51124855915,
+      "queries": 1200,
+      "with_commander_top_10_recall": 0.53,
+      "control_top_10_recall": 0.5258,
+      "with_commander_mean_reciprocal_rank": 0.2934,
+      "control_mean_reciprocal_rank": 0.2927,
+      "with_commander_only_top_10_recall": 0.4583,
+      "control_commander_only_top_10_recall": 0.4283,
+      "matched_construction": {
+        "with-saheeli": {
+          "deck_sha256": "dca71066f76e581e96ec590317f0c17cedfd0a8d864899d50c0804062da4b917",
+          "early_energy_cards": 18,
+          "energy_engines": 7,
+          "target_bracket": 2,
+          "lands": 36
+        },
+        "without-saheeli": {
+          "deck_sha256": "e89340a36e86a1e930d72f1c7476c5c95f30b6b6c713c76f431e27975bf8316f",
+          "early_energy_cards": 16,
+          "energy_engines": 6,
+          "target_bracket": 2,
+          "lands": 36
+        }
+      }
+    },
+    "pressure_benchmark": {
+      "deck_sha256": "bd28ec0838338bbdc616eaf217915d53c259f7adec265dcfc970f419e8d87d02",
+      "trials": 12000,
+      "seed": 197,
+      "minimum_land_cards": 4,
+      "requirements": [
+        {
+          "role": "Early energy supply",
+          "minimum": 1,
+          "cards": [
+            "Aether Chaser",
+            "Aether Swooper",
+            "Architect of the Untamed",
+            "Decoction Module",
+            "Era of Innovation",
+            "Glassblower's Puzzleknot",
+            "Rogue Refiner",
+            "Roil Cartographer",
+            "Servant of the Conduit",
+            "Solar Transformer",
+            "Whirler Virtuoso",
+            "Woodweaver's Puzzleknot"
+          ],
+          "copies_in_deck": 12
+        },
+        {
+          "role": "Damage to each opponent from artifact entries",
+          "minimum": 1,
+          "cards": [
+            "Ingenious Artillerist",
+            "Reckless Fireweaver"
+          ],
+          "copies_in_deck": 2
+        },
+        {
+          "role": "Wide artifact board or artifact combat payoff",
+          "minimum": 1,
+          "cards": [
+            "Cyberdrive Awakener",
+            "Depthshaker Titan",
+            "Myr Battlesphere",
+            "Whirler Rogue"
+          ],
+          "copies_in_deck": 4
+        }
+      ],
+      "draw_access_by_turn_pct": {
+        "5": 3.7,
+        "6": 5.4,
+        "7": 7.3,
+        "8": 9.1
+      },
+      "scripted_line": {
+        "milestone": "Reach 13 cumulative artifact-entry damage to each opponent and use a Battlesphere attack trigger",
+        "first_turn": 6,
+        "timing": "Beginning of combat and declare attackers on turn six",
+        "required_cards": [
+          "Forest",
+          "Island",
+          "Mountain",
+          "Saheeli, Radiant Creator",
+          "Solar Transformer",
+          "Reckless Fireweaver",
+          "Ichor Wellspring",
+          "Rogue Refiner",
+          "Whirler Virtuoso",
+          "Myr Battlesphere"
+        ],
+        "steps": [
+          "Play Forest, Island, and Mountain in order. On turn two, use Forest and Island for Solar Transformer. It enters tapped and gives three energy.",
+          "On turn three, Mountain and Transformer cast Reckless Fireweaver. Forest and Island cast Ichor Wellspring. Draw one and deal one to each opponent from the artifact entry. Keep three energy.",
+          "Play your second Island on turn four. Cast Saheeli from the four lands, then pay three energy at combat for an Ichor Wellspring copy. Each opponent takes one, and you draw on entry and again on the end-step sacrifice. End with zero energy.",
+          "Play a second Mountain on turn five. Forest, Island, and Transformer cast Rogue Refiner for two energy and a card. The second Island and both Mountains cast Whirler Virtuoso, whose cast and entry add four energy. Spend three of six at combat to copy Virtuoso. Its entry restores you to six and deals one to each opponent through Fireweaver.",
+          "Play a second Forest on turn six. Tap the six lands and Transformer for seven mana to cast Myr Battlesphere. Its cast takes you to seven energy. It and its four Myr deal five to each opponent through Fireweaver.",
+          "Pay three at combat to copy the Battlesphere. It and its four Myr deal another five to each opponent, reaching 13 each across the game. Attack a player with the hasty copy and tap eight untapped Myr for eight additional damage to that player and +8/+0. If unblocked, the copy deals 13 more combat damage. The eight Myr stay after the copy is sacrificed."
+        ],
+        "requirements": "Six land drops, two of each basic, plus the listed draw. The line assumes the spells and triggers resolve, Fireweaver survives, and eight Myr are available for the attack ability. Blockers can prevent the 13 combat damage and the eight-point attack trigger depends on declaring a legal attacker. The draw-access result measures groups appearing in hand and the scripted line uses a specific sequence.",
+        "energy_after_each_payment": [
+          0,
+          3,
+          4
+        ]
+      }
+    },
+    "opening_benchmark": {
+      "deck_sha256": "bd28ec0838338bbdc616eaf217915d53c259f7adec265dcfc970f419e8d87d02",
+      "trials": 12000,
+      "commander_by_turn_3": 32.4,
+      "commander_by_turn_4": 70.3,
+      "commander_by_turn_5": 78.9
+    }
+  },
+  "external_rating": {
+    "schema_version": 1,
+    "deck_sha256": "bd28ec0838338bbdc616eaf217915d53c259f7adec265dcfc970f419e8d87d02",
+    "source": "edhpowerlevel.com",
+    "checked_at": "2026-12-23T01:27:30.462826+00:00",
+    "card_count": 100,
+    "playability_pct": 74.8,
+    "bracket": 2,
+    "source_url": "https://edhpowerlevel.com/?d=1+Aether+Hub~1+Botanical+Sanctum~1+Breeding+Pool~1+Cinder+Glade~1+Command+Tower~1+Copperline+Gorge~1+Cragcrown+Pathway+%2F%2F+Timbercrown+Pathway~1+Exotic+Orchard~1+Fiery+Islet~3+Forest~1+Hinterland+Harbor~5+Island~1+Karplusan+Forest~5+Mountain~1+Rejuvenating+Springs~1+Rockfall+Vale~1+Rootbound+Crag~1+Seat+of+the+Synod~1+Shivan+Reef~1+Spire+Garden~1+Spirebluff+Canal~1+Steam+Vents~1+Stomping+Ground~1+Sulfur+Falls~1+Tree+of+Tales~1+Waterlogged+Grove~1+Yavimaya+Coast~1+Aether+Chaser~1+Aether+Refinery~1+Aether+Revolt~1+Aether+Spellbomb~1+Aether+Spike~1+Aether+Swooper~1+Aethersphere+Harvester~1+Arcane+Signet~1+Architect+of+the+Untamed~1+Assaultron+Dominator~1+Blasphemous+Act~1+Cyberdrive+Awakener~1+Decoction+Module~1+Depthshaker+Titan~1+Electrostatic+Pummeler~1+Era+of+Innovation~1+Galvanic+Discharge~1+Garruk%27s+Uprising~1+Gimbal%2C+Gremlin+Prodigy~1+Glassblower%27s+Puzzleknot~1+Ichor+Wellspring~1+Ingenious+Artillerist~1+Izzet+Generatorium~1+Kappa+Cannoneer~1+Malcator%27s+Watcher~1+Melded+Moxite~1+Mind+Stone~1+Mouser+Foundry~1+Myr+Battlesphere~1+Nissa%2C+Worldsoul+Speaker~1+Panharmonicon~1+Pia+Nalaar%2C+Chief+Mechanic~1+Prized+Statue~1+Reality+Shift~1+Reckless+Fireweaver~1+Reclamation+Sage~1+Robobrain+War+Mind~1+Rogue+Refiner~1+Roil+Cartographer~1+Sai%2C+Master+Thopterist~1+Servant+of+the+Conduit~1+Servo+Schematic~1+Shrapnel+Slinger~1+Silver+Myr~1+Smelted+Chargebug~1+Sol+Ring~1+Solar+Transformer~1+Solemn+Simulacrum~1+Stone+Idol+Generator~1+Swiftfoot+Boots~1+Synth+Eradicator~1+Talisman+of+Creativity~1+Talisman+of+Curiosity~1+Tamiyo%27s+Safekeeping~1+Thought+Monitor~1+Unstable+Amulet~1+Vandalblast~1+Virtue+of+Knowledge+%2F%2F+Vantress+Visions~1+Whirler+Rogue~1+Whirler+Virtuoso~1+Woodweaver%27s+Puzzleknot~1+Wurmcoil+Engine~~1+Saheeli%2C+Radiant+Creator~Z~",
+    "power_level": "6.04",
+    "score_bracket": 2,
+    "bracket_restrictions": {
+      "extra_turns": [],
+      "extra_turn_copying": [],
+      "extra_turn_recursion": [],
+      "mass_land_denial": [],
+      "two_card_combos": [],
+      "game_changers": [],
+      "permanent_fast_mana": []
+    },
+    "restriction_check": {
+      "status": "complete",
+      "method": "edhpowerlevel_page",
+      "source_script_sha256": "798874a06a0f48fd591c714ea04decd2f2629fee3bd636e7d79aa45527dd0f9d",
+      "commander_names": [
+        "Saheeli, Radiant Creator"
+      ]
+    },
+    "status": "verified"
+  },
+  "external_url": "https://edhpowerlevel.com/?d=1+Aether+Hub~1+Botanical+Sanctum~1+Breeding+Pool~1+Cinder+Glade~1+Command+Tower~1+Copperline+Gorge~1+Cragcrown+Pathway+%2F%2F+Timbercrown+Pathway~1+Exotic+Orchard~1+Fiery+Islet~3+Forest~1+Hinterland+Harbor~5+Island~1+Karplusan+Forest~5+Mountain~1+Rejuvenating+Springs~1+Rockfall+Vale~1+Rootbound+Crag~1+Seat+of+the+Synod~1+Shivan+Reef~1+Spire+Garden~1+Spirebluff+Canal~1+Steam+Vents~1+Stomping+Ground~1+Sulfur+Falls~1+Tree+of+Tales~1+Waterlogged+Grove~1+Yavimaya+Coast~1+Aether+Chaser~1+Aether+Refinery~1+Aether+Revolt~1+Aether+Spellbomb~1+Aether+Spike~1+Aether+Swooper~1+Aethersphere+Harvester~1+Arcane+Signet~1+Architect+of+the+Untamed~1+Assaultron+Dominator~1+Blasphemous+Act~1+Cyberdrive+Awakener~1+Decoction+Module~1+Depthshaker+Titan~1+Electrostatic+Pummeler~1+Era+of+Innovation~1+Galvanic+Discharge~1+Garruk%27s+Uprising~1+Gimbal%2C+Gremlin+Prodigy~1+Glassblower%27s+Puzzleknot~1+Ichor+Wellspring~1+Ingenious+Artillerist~1+Izzet+Generatorium~1+Kappa+Cannoneer~1+Malcator%27s+Watcher~1+Melded+Moxite~1+Mind+Stone~1+Mouser+Foundry~1+Myr+Battlesphere~1+Nissa%2C+Worldsoul+Speaker~1+Panharmonicon~1+Pia+Nalaar%2C+Chief+Mechanic~1+Prized+Statue~1+Reality+Shift~1+Reckless+Fireweaver~1+Reclamation+Sage~1+Robobrain+War+Mind~1+Rogue+Refiner~1+Roil+Cartographer~1+Sai%2C+Master+Thopterist~1+Servant+of+the+Conduit~1+Servo+Schematic~1+Shrapnel+Slinger~1+Silver+Myr~1+Smelted+Chargebug~1+Sol+Ring~1+Solar+Transformer~1+Solemn+Simulacrum~1+Stone+Idol+Generator~1+Swiftfoot+Boots~1+Synth+Eradicator~1+Talisman+of+Creativity~1+Talisman+of+Curiosity~1+Tamiyo%27s+Safekeeping~1+Thought+Monitor~1+Unstable+Amulet~1+Vandalblast~1+Virtue+of+Knowledge+%2F%2F+Vantress+Visions~1+Whirler+Rogue~1+Whirler+Virtuoso~1+Woodweaver%27s+Puzzleknot~1+Wurmcoil+Engine~~1+Saheeli%2C+Radiant+Creator~Z~",
+  "pricing": {
+    "lands_cents": 8420,
+    "nonlands_cents": 8151,
+    "total_cents": 16571,
+    "unpriced": [],
+    "source": "Card Kingdom",
+    "source_url": "https://api.cardkingdom.com/api/v2/pricelist",
+    "checked_at": "2026-12-23T01:05:56.417329+00:00",
+    "source_created_at": "2026-12-22 16:11:54"
+  },
+  "false_positive_review": {
+    "deck_sha256": "bd28ec0838338bbdc616eaf217915d53c259f7adec265dcfc970f419e8d87d02",
+    "previous_deck_sha256": "ab520bb657e9c27f7b43065c8f65f7fd3f0db86aef6e7aaf9f24a51fd91db23b",
+    "reviewed_at": "2026-12-23T01:29:46.139138+00:00",
+    "reviewed_cards": 100,
+    "changes": [
+      {
+        "removed": "Metrognome",
+        "added": "Kappa Cannoneer",
+        "reason": "The four Gnomes require an opponent to make you discard Metrognome. Cannoneer grows and gets through blockers from the artifacts you already make."
+      },
+      {
+        "removed": "Part the Veil",
+        "added": "Blasphemous Act",
+        "reason": "Part the Veil only returns your own creatures. Blasphemous Act can reset an opponent's board and gets cheaper as creatures accumulate."
+      },
+      {
+        "removed": "Aligned Hedron Network",
+        "added": "Vandalblast",
+        "reason": "The Network takes five-power copies and other large creatures off your battlefield while it remains. Vandalblast lets your artifacts survive its overload."
+      },
+      {
+        "removed": "Silent Submersible",
+        "added": "Ichor Wellspring",
+        "reason": "Submersible needs crew and an unblocked hit to draw. Wellspring gives a copy a draw at entry and one more when it is sacrificed."
+      },
+      {
+        "removed": "Gruul War Plow",
+        "added": "Ingenious Artillerist",
+        "reason": "Garruk's Uprising, Gimbal, and Depthshaker Titan already provide trample. Artillerist turns artifact-token entries into a second source of table-wide damage."
+      },
+      {
+        "removed": "Janjeet Sentry",
+        "added": "Rogue Refiner",
+        "reason": "Sentry spends two energy and a tap to affect one artifact or creature. Refiner gives two energy plus a card on entry or copy."
+      },
+      {
+        "removed": "Foundation Breaker",
+        "added": "Galvanic Discharge",
+        "reason": "Reclamation Sage and Shrapnel Slinger cover artifacts alongside Vandalblast. Discharge adds cheap creature and planeswalker coverage with optional energy spending."
+      },
+      {
+        "removed": "Hornswoggle",
+        "added": "Aether Spike",
+        "reason": "Hornswoggle only answers creature spells. Spike can target any spell and lets you decide how much energy to spend on its tax."
+      },
+      {
+        "removed": "Thran Spider",
+        "added": "Solemn Simulacrum",
+        "reason": "A Spider copy also gives an opponent a Powerstone, and your own Powerstone has a casting restriction. A Simulacrum copy gets a basic and draws a card when sacrificed."
+      },
+      {
+        "removed": "Temur Banner",
+        "added": "Arcane Signet",
+        "reason": "Signet fixes a commander color for two mana and can help cast Saheeli a turn earlier."
+      },
+      {
+        "removed": "Rook Turret",
+        "added": "Aether Revolt",
+        "reason": "Turret exchanges a card in hand for each card drawn. Revolt turns the existing energy triggers into damage and rewards the deck's own sacrifices."
+      },
+      {
+        "removed": "Myr Sire",
+        "added": "Whirler Rogue",
+        "reason": "Rogue makes two evasive artifact bodies immediately and can send a large attacker through blockers on the same turn."
+      },
+      {
+        "removed": "Lightning Greaves",
+        "added": "Tamiyo's Safekeeping",
+        "reason": "Swiftfoot Boots already covers equipment-based protection. Safekeeping leaves a one-mana instant-speed answer for either Saheeli or a copy target."
+      },
+      {
+        "removed": "Fabrication Module",
+        "added": "Nissa, Worldsoul Speaker",
+        "reason": "Module places counters without generating energy from an entry, and its activated energy costs four mana. Nissa builds two energy per land entry."
+      },
+      {
+        "removed": "Buzz Bots",
+        "added": "37th land slot",
+        "reason": "Malcator's Watcher still provides a flying, vigilant death-draw copy. The extra land improved playability and turn-four access across the tested shells."
+      },
+      {
+        "removed": "Hangarback Walker",
+        "added": "Servo Schematic",
+        "reason": "A Walker copy gets zero X counters and inherits zero counters from the original. Schematic makes one Servo at entry and one when sacrificed without a setup turn."
+      },
+      {
+        "removed": "Wedding Invitation",
+        "added": "Reality Shift",
+        "reason": "Whirler Rogue and the trample effects already help attackers connect. Reality Shift adds an instant-speed exile answer to a creature that survives damage."
+      }
+    ],
+    "mana_changes": {
+      "removed_since_optimizer_draft": {
+        "Forest": 1,
+        "Grove of the Burnwillows": 1,
+        "Mountain": 1,
+        "Sodden Verdure": 1
+      },
+      "added_since_optimizer_draft": {
+        "Aether Hub": 1,
+        "Cinder Glade": 1,
+        "Spire Garden": 1,
+        "Spirebluff Canal": 1,
+        "Tree of Tales": 1
+      },
+      "previous_verified_mana_trial": "af1fcdd74457d32d75db36e72e38613e4dfde30a94ed831bf6e82e91ea0ae252",
+      "final_swaps": [
+        {
+          "removed": "Pinecrest Ridge",
+          "added": "Spire Garden",
+          "reason": "Colored use of Ridge skips its next untap. Garden supplies either color every turn in the usual four-player pod."
+        },
+        {
+          "removed": "Grove of the Burnwillows",
+          "added": "Cinder Glade",
+          "reason": "Thirteen basics support Cinder Glade's untapped condition. Its land types also enable the check lands and its colored mana preserves prior damage to opponents."
+        }
+      ]
+    },
+    "retained_notes": {
+      "Izzet Generatorium": "Adds one counter to each energy-gain event. The draw activation checks for four energy already paid or lost that turn. A single three-energy copy misses that threshold.",
+      "Panharmonicon": "Doubles qualifying triggers when an artifact or creature enters, including Wellspring and Battlesphere entry effects. Saheeli's cast, combat, and delayed sacrifice triggers are separate events.",
+      "Galvanic Discharge": "Requires a creature or planeswalker target. Gain three energy before choosing how much to spend on damage. Keep any excess for a later copy.",
+      "Virtue of Knowledge // Vantress Visions": "The enchantment doubles qualifying permanent-entry triggers. Hold one generic and one blue for the Adventure to copy Saheeli's targeted reflexive trigger after paying the three energy once.",
+      "Whirler Rogue": "An Artificer cast that adds two Thopters. Tapping two untapped artifacts makes a chosen creature unblockable before blocks. Fresh artifact creatures can pay that tap cost.",
+      "Depthshaker Titan": "Gives artifact creatures haste, melee, and trample. Animate expendable noncreature artifacts for the attack and expect to sacrifice those targets at the next end step. Artifact lands are only worth committing when the attack justifies losing them.",
+      "Aether Hub": "Enters for one energy. Always taps for colorless, while colored mana costs one energy per activation. Save three for Saheeli when the other lands can cover her colors.",
+      "Saheeli, Radiant Creator": "Cast one artifact or Artificer spell for one energy while she is in play. Pay three at your combat and choose a target you control as the reflexive trigger goes on the stack. The copy can attack as a 5/5 and must be sacrificed at the next end step."
+    },
+    "slot_notes": {
+      "Saheeli, Radiant Creator": "Cast one artifact or Artificer spell for one energy while she is in play. Pay three at your combat and choose a target you control as the reflexive trigger goes on the stack. The copy can attack as a 5/5 and must be sacrificed at the next end step.",
+      "Aether Hub": "Enters for one energy. Always taps for colorless, while colored mana costs one energy per activation. Save three for Saheeli when the other lands can cover her colors.",
+      "Botanical Sanctum": "Untapped through the third land drop. Casts early green ramp or blue energy setup.",
+      "Breeding Pool": "Pay two life for immediate green or blue. Its Forest and Island types turn on Hinterland Harbor and help the other check lands.",
+      "Cinder Glade": "Enters untapped with two basics already in play. Its Forest and Mountain types support Hinterland Harbor, Rootbound Crag, and Sulfur Falls.",
+      "Command Tower": "Casts Temur spells immediately without spending life or energy.",
+      "Copperline Gorge": "Untapped through the third land drop. Provides green for setup or red for early artifact and Artificer spells.",
+      "Cragcrown Pathway // Timbercrown Pathway": "An untapped red or green source chosen as it is played. Only the face in play provides mana.",
+      "Exotic Orchard": "Uses colors from opposing lands and should be sequenced after the table has a suitable source.",
+      "Fiery Islet": "Blue or red costs one life. Can trade the land for a card for one mana and a tap later.",
+      "Forest": "Three basics provide green, support check lands and Cinder Glade, and give Solemn Simulacrum green targets.",
+      "Hinterland Harbor": "An untapped green or blue source when a Forest or Island is already in play.",
+      "Island": "Five basics supply blue for interaction and Whirler Rogue and give Solemn Simulacrum blue targets.",
+      "Karplusan Forest": "Produces red or green at one life. Colorless mana leaves the colored sources and energy available.",
+      "Mountain": "Five basics support red energy spells, double-red finishers, and Solemn Simulacrum.",
+      "Rejuvenating Springs": "Untapped green or blue while you have two or more opponents.",
+      "Rockfall Vale": "Red or green after the first two land drops. Sequence a fast land or basic early when available.",
+      "Rootbound Crag": "Enters untapped alongside a Mountain or Forest to fix green and red.",
+      "Seat of the Synod": "Enters as an artifact and supplies blue. Artifact-entry triggers and improvise can use it. Playing a land skips Saheeli's cast trigger.",
+      "Shivan Reef": "Colorless is free and the blue or red mode costs one life. Saves energy otherwise needed for Hub or Transformer.",
+      "Spire Garden": "Supplies red or green untapped while you have at least two opponents. It can produce colored mana again after your next untap step.",
+      "Spirebluff Canal": "Untapped through the third land drop. Provides blue or red for early energy spells and artifact casts.",
+      "Steam Vents": "Pay two life when blue or red is needed immediately. Its Island and Mountain types help the check lands enter untapped.",
+      "Stomping Ground": "Pay two life for immediate red or green. Its Mountain and Forest types support all three check lands in the list.",
+      "Sulfur Falls": "Enters untapped alongside an Island or Mountain. Covers either pip of Izzet Generatorium and supports double-colored spells later.",
+      "Tree of Tales": "An untapped green land and a permanent artifact. Its entry counts for Fireweaver and Artillerist but playing it skips the spell-cast trigger.",
+      "Waterlogged Grove": "Produces green or blue at one life and converts to a card for one mana, a tap, and sacrifice when mana is plentiful.",
+      "Yavimaya Coast": "Supplies blue or green at one life, with free colorless available when the other sources cover the colored pips.",
+      "Aether Chaser": "An Artificer cast plus two energy on entry after Saheeli. A token copy preserves first strike and can attack immediately. Make a Servo for two energy only when the extra body pays off.",
+      "Aether Refinery": "Doubles energy gains and can tap to give one before an optional spend. If Izzet Generatorium is present, applying its increase first can yield more energy. Save three for the next combat.",
+      "Aether Revolt": "Each energy-gain event becomes damage to one target. Once your permanent leaves that turn, qualifying noncombat hits to opponents or their permanents deal two more damage. Saheeli's end-step sacrifice can enable revolt.",
+      "Aether Spellbomb": "Banks a cheap artifact cast, then needs blue to bounce a creature or one generic mana to draw. A copied Spellbomb can be sacrificed to one mode before the end-step trigger.",
+      "Aether Spike": "A live target spell is required. Gain two energy on resolution and choose how much to spend on the counter tax. Keeping those counters can matter more than trying to counter a spell the caster can pay for.",
+      "Aether Swooper": "Provides two energy on entry and flying on a hasty 5/5 copy. Its two-energy Servo trigger is optional and competes with the next copy.",
+      "Aethersphere Harvester": "Entry gives two energy. The original needs crew one before attacking. Saheeli's copy already has creature type and flying. Lifelink costs one energy.",
+      "Arcane Signet": "Costs two mana and fixes all three commander colors without an energy payment. Casting it after Saheeli supplies one energy.",
+      "Architect of the Untamed": "An Artificer that adds one energy on each land entry while it is in play. The eight-energy Beast is a late option once the next combat is covered.",
+      "Assaultron Dominator": "Supplies an artifact cast and two entry energy. Each attacking artifact creature can gain a counter for one energy. Choose where to place the counters since a copy starts with its own.",
+      "Blasphemous Act": "A wide board discounts the spell. The 13 damage also hits your creatures, including Saheeli and artifact creatures. Win later with surviving noncreature artifacts or use protection when available.",
+      "Cyberdrive Awakener": "Turns noncreature artifacts into 4/4s for a combat and gives your other artifact creatures flying. Newly played artifacts still need haste to attack as creatures. A combat copy can give the team flying before attackers are declared.",
+      "Decoction Module": "Each creature entry, including a Saheeli copy, adds one energy. Returning one of your creatures costs four mana and a tap. Use the bounce only when replaying or saving the creature is worth the mana.",
+      "Depthshaker Titan": "Gives artifact creatures haste, melee, and trample. Animate expendable noncreature artifacts for the attack and expect to sacrifice those targets at the next end step. Artifact lands are only worth committing when the attack justifies losing them.",
+      "Electrostatic Pummeler": "A cast trigger and three energy on entry can fuel Saheeli. A copy starts as a 5/5 and can double its current power for another three energy. Whirler Rogue, Gimbal, or trample from Garruk's Uprising can make that investment count.",
+      "Era of Innovation": "An artifact or Artificer entry can become two energy for one available mana, including Saheeli's token. The draw action spends six and sacrifices the enchantment.",
+      "Galvanic Discharge": "Requires a creature or planeswalker target. Gain three energy before choosing how much to spend on damage. Keep any excess for a later copy.",
+      "Garruk's Uprising": "Provides trample to the whole team and can draw when your five-power copy enters. A copy of the enchantment enters as a 5/5 creature and can satisfy its own entry condition.",
+      "Gimbal, Gremlin Prodigy": "Gives artifact creatures trample and builds Gremlins from differently named artifact tokens such as Treasures, Servos, Robots, Thopters, and Myr. The newly made Gremlin is counted before state-based actions.",
+      "Glassblower's Puzzleknot": "Scry two and get two energy when it or a copy enters. The second pulse costs three mana including blue and sacrifices the Puzzleknot.",
+      "Ichor Wellspring": "Draws on entry and on going to the graveyard from the battlefield. A normal Saheeli copy can draw once on entry and once when sacrificed.",
+      "Ingenious Artillerist": "Each batch of artifacts entering under your control deals its size in damage to each opponent. Four Myr entering together deal four to each opponent.",
+      "Izzet Generatorium": "Adds one counter to each energy-gain event. The draw activation checks for four energy already paid or lost that turn. A single three-energy copy misses that threshold.",
+      "Kappa Cannoneer": "Untapped artifacts help pay generic mana through improvise, including ones that entered that turn. Artifact entries grow it and make it unblockable for the turn. A copy starts at 5/5 instead of inheriting the original's counters.",
+      "Malcator's Watcher": "An artifact body with flying and vigilance. The copy can attack and draws a card when the end-step sacrifice sends it to the graveyard.",
+      "Melded Moxite": "Entry draws two only after discarding a card. The three-mana sacrifice can turn the spent original or a spare copy into a tapped Robot.",
+      "Mind Stone": "Two-mana colorless ramp that preserves colored lands. Later it costs one mana, a tap, and sacrifice to draw.",
+      "Mouser Foundry": "Creates a Robot both on entry and when it leaves. The copy can provide both bodies. Five mana and a sacrifice for three damage is a backup action.",
+      "Myr Battlesphere": "Makes four artifact Myr on entry. Its hasty copy can attack and tap newly created untapped Myr for damage and power. The Myr made by the copy stay after the end-step sacrifice.",
+      "Nissa, Worldsoul Speaker": "Generates two energy after each of your land entries. Casting a permanent for eight energy is a late alternative payment. An artifact spell cast that way still triggers Saheeli.",
+      "Panharmonicon": "Doubles qualifying triggers when an artifact or creature enters, including Wellspring and Battlesphere entry effects. Saheeli's cast, combat, and delayed sacrifice triggers are separate events.",
+      "Pia Nalaar, Chief Mechanic": "Adds two energy for each opponent hit by one or more artifact creatures in a combat-damage step. End-step energy can make a flying Vehicle if you can leave enough for Saheeli and later crew it with power two.",
+      "Prized Statue": "Makes a Treasure on entry and when it goes from the battlefield to the graveyard. The basic early play fixes a future color, and a standard Saheeli copy can leave two Treasures.",
+      "Reality Shift": "Two-mana exile answers a threatening creature at instant speed. Its controller gets a manifested 2/2 that may later turn face up.",
+      "Reckless Fireweaver": "An Artificer cast and one damage per artifact entering under your control to every opponent. The Saheeli token and each artifact token it creates are separate entries.",
+      "Reclamation Sage": "Destroys a targeted artifact or enchantment on entry if desired. Copy it when there is a worthwhile target. Its Elf Shaman cast skips Saheeli's energy trigger.",
+      "Robobrain War Mind": "On entry, gains energy equal to the artifact creatures you control, including itself. Copy one when it refunds enough energy. The attack draw costs another three energy.",
+      "Rogue Refiner": "Draws a card and gives two energy on entry or copy. Its Human Rogue cast skips the Artificer trigger.",
+      "Roil Cartographer": "Provides one energy each time your land enters. Only cash six in for three cards when the deck can afford to skip or refuel the next copy.",
+      "Sai, Master Thopterist": "Produces flying Thopters from actual artifact casts. Sacrificing two artifacts for a card costs one generic and one blue. A token entering helps the board but does not trigger this cast ability.",
+      "Servant of the Conduit": "Arrives with two energy to fund early fixing. Tapping for any chosen color spends one energy and requires the creature to be ready to tap.",
+      "Servo Schematic": "Makes a Servo as it enters and another when it goes to the graveyard from the battlefield. Both triggers work with an ordinary temporary copy.",
+      "Shrapnel Slinger": "Entry can sacrifice a spare creature to destroy an opposing artifact. Spare Servos, Myr, and Thopters give legal fodder. Keeping the hasty copy for combat requires sacrificing another creature.",
+      "Silver Myr": "Artifact cast that adds repeatable blue once it can tap. It can keep mana up for blue interaction or pay Saheeli's blue pip.",
+      "Smelted Chargebug": "Adds two energy on entry. A hasty copy has menace. Paying one when it attacks can give a different attacker menace and +1/+0.",
+      "Sol Ring": "Turns one mana into repeatable colorless acceleration. Keep green, blue, and red land sources ready for Saheeli.",
+      "Solar Transformer": "Enters tapped and gives three energy, including when copied. Free colorless mana begins after untapping. The any-color activation spends one of the counters.",
+      "Solemn Simulacrum": "The copy puts a basic land onto the battlefield tapped on entry and draws when sacrificed. The land remains after the copy leaves.",
+      "Stone Idol Generator": "Each attacking creature gives one energy after Saheeli has already triggered for that combat. Bank it for the next combat or use six with a tap in a main phase for a lasting 6/12 trampler.",
+      "Swiftfoot Boots": "Equip for one at sorcery speed to protect Saheeli with hexproof. Saheeli can target an equipped creature you control, and a normally cast attacker can use the haste.",
+      "Synth Eradicator": "The hasty attacker chooses two energy or permission to play the exiled card that turn. It cannot take both. The separate tap ability needs three energy and an untapped body.",
+      "Talisman of Creativity": "Two-mana ramp for blue or red at one life, with a free colorless mode to preserve life when the colors are covered.",
+      "Talisman of Curiosity": "Two-mana ramp for green or blue at one life, with a free colorless mode for generic costs.",
+      "Tamiyo's Safekeeping": "With one green available, protects Saheeli or another permanent from a target or destroy effect that hexproof or indestructible can stop.",
+      "Thought Monitor": "Affinity discounts its generic mana for your actual artifacts. The original or copy draws two on entry, then flying makes the hasty 5/5 a threat.",
+      "Unstable Amulet": "Entry gives two energy. Its tap activation spends two to open another play, and casting from exile off the Amulet, Synth Eradicator, or an Adventure can trigger group damage.",
+      "Vandalblast": "Destroys a single opposing artifact for red. Overload costs five and leaves your own artifacts on the battlefield.",
+      "Virtue of Knowledge // Vantress Visions": "The enchantment doubles qualifying permanent-entry triggers. Hold one generic and one blue for the Adventure to copy Saheeli's targeted reflexive trigger after paying the three energy once.",
+      "Whirler Rogue": "An Artificer cast that adds two Thopters. Tapping two untapped artifacts makes a chosen creature unblockable before blocks. Fresh artifact creatures can pay that tap cost.",
+      "Whirler Virtuoso": "One energy for the Artificer cast with Saheeli, then three on entry. The copy can refund the full three on entry. Each Thopter activation costs another three.",
+      "Woodweaver's Puzzleknot": "The original or copy gains three life and three energy on entry. Paying two plus green and sacrificing it can earn a second pulse.",
+      "Wurmcoil Engine": "A copy retains deathtouch and lifelink and leaves two different 3/3 Wurms when sacrificed. The lasting Wurms can trigger artifact payoffs and help rebuild after removal."
+    }
+  },
+  "commander_bracket": {
+    "bracket": 2,
+    "label": "Bracket 2 · Battlecruiser",
+    "deck_sha256": "bd28ec0838338bbdc616eaf217915d53c259f7adec265dcfc970f419e8d87d02",
+    "rules_published_at": "2026-12-14",
+    "source_url": "https://magic.wizards.com/en/news/announcements/commander-brackets-beta-update-december-14-2026",
+    "game_changers": [],
+    "summary": "The deck builds energy and a token board over several turns, then closes through combat and artifact-entry damage. The verified list has zero Game Changers, no extra turns, and no detected two-card combo or mass land denial."
+  },
+  "bracket_plan": {
+    "target": 2,
+    "rationale": "Use renewable energy and temporary copy value to build a board across combat steps. The one-card Clash trial used Displacer Kitten to replay existing entry effects off noncreature spells. It cost $41.20 more with equal playability and moved the estimate to Bracket 3.",
+    "model_reused_across_bracket_and_mana_trials": true,
+    "other_reviewed_variants": [
+      {
+        "variant": "35-parity",
+        "deck_sha256": "3f21e98619714689734466b1f3aa1280e994e57d4709228798de1183a16cf1c7",
+        "target": 2,
+        "checked_bracket": 2,
+        "power": "6.05",
+        "playability_pct": 71.9,
+        "total_cents": 16955,
+        "lands": 35
+      },
+      {
+        "variant": "36-lean",
+        "deck_sha256": "1704acd4f758b6adf04efeac2fdc7e5d7c3989fba09db054ba2236c92b7691e6",
+        "target": 2,
+        "checked_bracket": 2,
+        "power": "5.76",
+        "playability_pct": 72.9,
+        "total_cents": 14913,
+        "lands": 36
+      },
+      {
+        "variant": "36-parity",
+        "deck_sha256": "4f30f01daf116a49642a1de5942f7f999a8582245107033c386123d7e7eaea41",
+        "target": 2,
+        "checked_bracket": 2,
+        "power": "6.00",
+        "playability_pct": 73.4,
+        "total_cents": 16269,
+        "lands": 36
+      },
+      {
+        "variant": "36-generic",
+        "deck_sha256": "2fee50126291b8f1398f5269f05656c28653ad478ad6990a897a56e4418886d9",
+        "target": 2,
+        "checked_bracket": 2,
+        "power": "5.99",
+        "playability_pct": 73.2,
+        "total_cents": 16257,
+        "lands": 36
+      },
+      {
+        "variant": "37-parity",
+        "deck_sha256": "dcbd4a65df868d32c3664d7a2a3300687bd3f96237b35ab182df5c658f7f5cb2",
+        "target": 2,
+        "checked_bracket": 2,
+        "power": "5.93",
+        "playability_pct": 75.0,
+        "total_cents": 16213,
+        "lands": 37
+      },
+      {
+        "variant": "release-parity",
+        "deck_sha256": "af1fcdd74457d32d75db36e72e38613e4dfde30a94ed831bf6e82e91ea0ae252",
+        "target": 2,
+        "checked_bracket": 2,
+        "power": "5.96",
+        "playability_pct": 74.8,
+        "total_cents": 16226,
+        "lands": 37
+      },
+      {
+        "variant": "clash-parity",
+        "deck_sha256": "2a033f01e53eb7778278837d3fcb809cfe60e46d85934697aa44d3da214d6dd9",
+        "target": 3,
+        "checked_bracket": 3,
+        "power": "6.09",
+        "playability_pct": 74.8,
+        "total_cents": 20691,
+        "lands": 37
+      }
+    ]
+  }
+}

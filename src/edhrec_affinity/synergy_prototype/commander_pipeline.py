@@ -15,7 +15,7 @@ from ..build_styles.official_checker import OfficialDeckChecker
 from ..build_styles.pipeline import atomic_json
 from ..build_styles.sources import card_key
 from ..synergy_decks.typed_ranker import TypedDeckRanker
-from . import hakbal, lathril, miles, pantlaza, rog_silas, sita, yshtola, yuna
+from . import hakbal, lathril, miles, pantlaza, rog_silas, saheeli, sita, yshtola, yuna
 from .__main__ import report_for_deck, verify_report
 from .bracket_plan import BracketPlan
 from .budgets import load_snapshot, playability_status
@@ -23,8 +23,10 @@ from .catalog import load_catalog
 from .refinement import price_deck
 
 
-_COMMANDERS = {policy.COMMANDER_SLUG: policy for policy in (pantlaza, yshtola, rog_silas, miles, lathril, sita, hakbal, yuna)}
-_BRACKET_POLICIES = (lathril, hakbal, yuna)
+_COMMANDERS = {
+    policy.COMMANDER_SLUG: policy for policy in (pantlaza, yshtola, rog_silas, miles, lathril, sita, hakbal, yuna, saheeli)
+}
+_BRACKET_POLICIES = (lathril, hakbal, yuna, saheeli)
 
 
 def _read_checkpoint(path, commander_slug):
@@ -249,7 +251,8 @@ def main(*, default_commander=None):
         parser.error("--epochs must be positive")
     commander = _COMMANDERS[args.commander]
     if args.command == "generate" and args.target_bracket is not None and commander not in _BRACKET_POLICIES:
-        parser.error("Bracket-guided generation is available for Lathril, Hakbal, and Yuna")
+        parser.error("Bracket-guided generation is available for "
+                     + ", ".join(policy.COMMANDER_SLUG for policy in _BRACKET_POLICIES))
     if args.command == "generate" and args.exclude_card and args.target_bracket is None:
         parser.error("Reviewed card exclusions require a target bracket")
     return train(args, commander) if args.command == "train" else generate(args, commander)
