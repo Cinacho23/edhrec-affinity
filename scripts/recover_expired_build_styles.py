@@ -17,7 +17,7 @@ import tempfile
 
 from coordinate_build_styles import GitHub, timestamp, validated_rate_control
 from distributed_build_styles import STATE, atomic_json, digest, identifier, source_rate
-from download_site_data import DEFAULT_BASE_URL, fetch_json
+from download_site_data import DEFAULT_BASE_URL, LEGACY_BASE_URL, fetch_json
 
 
 def worker_controls(latest, older, checked_at):
@@ -142,15 +142,23 @@ def recover(client, source_run, current_run, data_version, release_id, destinati
     if client.active(excluding=current_run) or client.interruption_guard(source_run) is not None:
         raise ValueError("A newer generation needs review before expired-checkpoint recovery")
     workers = worker_controls(latest, older, datetime.now(timezone.utc))
-    manifest = fetch_json(DEFAULT_BASE_URL, "site_manifest.json")
-    expected = re.fullmatch(r"[a-f0-9]{8}", data_version)
-    base_url = f"https://{data_version}-edhrec-affinity-data.antoniocinottiballa.workers.dev/data/latest/"
-    if not expected or manifest.get("data_base_url", "").rstrip("/") != base_url.rstrip("/"):
+    if re.fullmatch(r"\d+-\d+", data_version):
+        base_url = DEFAULT_BASE_URL
+        verify_location, version_field, expected_version = base_url, "data_build_id", data_version
+    elif re.fullmatch(r"[a-f0-9]{8}", data_version):
+        base_url = f"https://{data_version}-edhrec-affinity-data.antoniocinottiballa.workers.dev/data/latest/"
+        verify_location, version_field, expected_version = LEGACY_BASE_URL, "data_base_url", base_url.rstrip("/")
+    else:
+        raise ValueError("Expected a Cloudflare data build ID")
+    manifest = fetch_json(verify_location, "site_manifest.json")
+    if manifest.get(version_field, "").rstrip("/") != expected_version:
         raise ValueError("The live static-data version differs from the recovery input")
     with tempfile.TemporaryDirectory(prefix="expired-build-styles-", dir=destination.parent) as scratch:
         scratch = Path(scratch)
         checkpoint = scratch / "checkpoint"
         records = restore_reports(base_url, checkpoint)
+        if fetch_json(verify_location, "site_manifest.json") != manifest:
+            raise ValueError("The live data manifest changed during report recovery")
         archive = scratch / "parsed-previews.tar"
         download_backup(client, release_id, source_run, archive)
         count = restore_previews(archive, checkpoint / "_collection/previews", records)

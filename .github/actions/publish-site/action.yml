@@ -1,0 +1,69 @@
+name: Publish the protected Cloudflare site
+description: Deploy the private data Worker when requested, then deploy the Access-protected frontend
+inputs:
+  api-token:
+    description: Cloudflare Workers deployment token stored in repository secrets
+    required: true
+  account-id:
+    description: Cloudflare account ID stored in repository secrets
+    required: true
+  publish-data:
+    description: Publish the staged data directory before deploying the frontend
+    default: "false"
+outputs:
+  url:
+    description: Cloudflare site URL
+    value: ${{ steps.site.outputs.deployment-url }}
+runs:
+  using: composite
+  steps:
+    - name: Verify deployment configuration and test the Access gate
+      shell: bash
+      working-directory: cloudflare
+      env:
+        CF_API_TOKEN: ${{ inputs.api-token }}
+        CF_ACCOUNT_ID: ${{ inputs.account-id }}
+      run: |
+        set -euo pipefail
+        if [[ -z "${CF_API_TOKEN}" || -z "${CF_ACCOUNT_ID}" ]]; then
+          echo 'Set the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets.' >&2
+          exit 1
+        fi
+        npm ci
+        npm test
+
+    - name: Deploy private data assets
+      if: inputs.publish-data == 'true'
+      uses: cloudflare/wrangler-action@v4
+      with:
+        apiToken: ${{ inputs.api-token }}
+        accountId: ${{ inputs.account-id }}
+        workingDirectory: cloudflare
+        wranglerVersion: "4.157.0"
+        command: deploy --config wrangler.json
+
+    - name: Deploy the site Worker
+      id: site
+      uses: cloudflare/wrangler-action@v4
+      with:
+        apiToken: ${{ inputs.api-token }}
+        accountId: ${{ inputs.account-id }}
+        workingDirectory: cloudflare
+        wranglerVersion: "4.157.0"
+        command: deploy --config wrangler.site.json
+
+    - name: Confirm anonymous requests cannot read site content
+      shell: bash
+      env:
+        SITE_URL: ${{ steps.site.outputs.deployment-url }}
+      run: |
+        set -euo pipefail
+        [[ "${SITE_URL}" =~ ^https://edhrec-affinity\.[a-z0-9-]+\.workers\.dev/?$ ]]
+        for path in / /favicon.svg /data/latest/site_manifest.json /data/latest/site_manifest.json.br; do
+          status="$(curl --silent --show-error --retry 3 --retry-all-errors --max-time 30 \
+            --output /dev/null --write-out '%{http_code}' "${SITE_URL%/}${path}")"
+          case "$status" in
+            302|303|401|403) ;;
+            *) echo "Unexpected anonymous response for ${path} (HTTP ${status})" >&2; exit 1 ;;
+          esac
+        done

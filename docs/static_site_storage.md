@@ -1,117 +1,85 @@
-# Static site storage
+# Deploying the site with Google sign-in
 
-GitHub Pages limits a published site to 1 GB. Its deployment also rejects an
-uncompressed Pages artifact at 10 GB. The November 2, 2026 export reached about
-10.8 GB of files (2.51 GB for the uploaded ZIP), including 6.82 GB of build reports.
-Increasing a job timeout cannot fix that failure.
+The frontend and its data use the same origin. Cloudflare Access handles Google
+sign-in. The site Worker validates the signed Access application token and checks
+the approved email before it serves HTML, bundles, images, or JSON. The data
+Worker is reachable by the site Worker through its Cloudflare service binding.
 
-Both publication workflows build the app with `VITE_SITE_DATA_ENCODING=br` and
-then run `scripts/pack_site_data.py` against `frontend/dist`. JSON resources are
-stored as `.json.br`. The browser fetches and decodes them with a bundled Brotli
-WebAssembly decoder. The loader supports plain JSON deployments and local data,
-and the development downloader supports both formats. Paths inside indexes and
-the manifest remain logical `.json` paths. Operational indexes and the manifest
-also remain available as plain JSON for existing tooling.
+## First deployment
 
-Build reports receive a publication-only projection. Request audit history
-(`collection.provenance`) remains in collector checkpoints, while the public
-report retains source links, source-check summaries, coverage and freshness.
-Only individual deck mixture weights are normally rounded to six decimal places.
-Exact values are retained when rounding would change the configured membership
-cutoff, a displayed whole percentage, or deck ordering in any package. All model
-counts, sample deck rows, package definitions, generated decks, primers, card
-statistics, scores and restriction evidence remain available. This projection
-does not modify checkpoints, training inputs or deck generation.
+1. In the Cloudflare account that hosts the existing data Worker, enable Zero
+   Trust and keep the existing GitHub Actions secrets, `CLOUDFLARE_ACCOUNT_ID`
+   and `CLOUDFLARE_API_TOKEN`. The deployment token needs permission to create
+   and update the two Workers. [Cloudflare GitHub Actions setup](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/)
+2. Run **Deploy the protected website** on `main`. It creates
+   `edhrec-affinity-private-data` and `edhrec-affinity`. The new site denies
+   requests while the Access setup is incomplete.
+3. In Google Cloud, create an External OAuth web application for this project.
+   Use `https://<team>.cloudflareaccess.com` as its authorized JavaScript origin
+   and `https://<team>.cloudflareaccess.com/cdn-cgi/access/callback` as its
+   redirect URI. If the Google app is in Testing, add the approved Gmail
+   account as a test user. Add the client ID and secret in **Zero Trust →
+   Integrations → Identity providers → Google** and test the provider there.
+   [Cloudflare Google integration](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/google/)
+4. In **Workers & Pages → edhrec-affinity → Access**, protect **All traffic**.
+   In the Access application's **Login methods**, select Google as the only
+   provider. Configure one **Allow** policy with **Include → Emails** and the
+   exact approved Gmail address. Set the **Require → Login Methods** rule to
+   that Google provider and remove any additional allow or bypass policies for
+   this app. [Worker Access setup](https://developers.cloudflare.com/workers/configuration/cloudflare-access/)
+5. In the `edhrec-affinity` Worker's **Settings → Variables and Secrets**, add
+   these text values. The deploy configuration preserves them on later runs.
 
-The packer processes at most two files concurrently by default and verifies the
-decompressed publication bytes against their precompression SHA-256 hashes.
-It rejects links, reports stored sizes by directory, and stops before upload
-when stored files plus a conservative archive allowance exceed 950,000,000
-bytes. This guard is intentionally below the Pages limit. If future collection
-outgrows that budget, publication must be reduced further or moved to larger
-static storage; the collector's saved progress is unaffected.
+   | Variable | Value |
+   | --- | --- |
+   | `CF_ACCESS_TEAM_DOMAIN` | `https://<team>.cloudflareaccess.com` |
+   | `CF_ACCESS_AUD` | The application's Audience (AUD) tag in Zero Trust |
+   | `CF_ACCESS_ALLOWED_EMAIL` | The same approved Gmail address used in the Access policy |
 
-For a local production check:
+6. Open the new site in a fresh browser session. Check that the homepage, an
+   app asset and `/data/latest/site_manifest.json.br` all require access.
+   Confirm the approved Google account loads the frontend and data. Try a
+   different Google account in a separate session and confirm it is denied.
+7. In the repository's **Settings → Pages**, disable the old publishing
+   source, then verify the former public URL and its JSON paths are unavailable.
+   On the legacy `edhrec-affinity-data` Worker, disable both the `workers.dev`
+   URL and Version URLs. Verify a known old version URL is also unavailable.
+   [Disable GitHub Pages publication](https://docs.github.com/en/pages/getting-started-with-github-pages/deleting-a-github-pages-site)
+   · [Disable Cloudflare Version URLs](https://developers.cloudflare.com/workers/versions-and-deployments/version-urls/#enable-or-disable-version-urls)
 
-```sh
-python -m pip install -e '.[dev]'
-cd frontend
-npm ci
-VITE_SITE_DATA_ENCODING=br npm run build
-cd ..
-python scripts/pack_site_data.py --site-dir frontend/dist
-```
+The site URL for the current Cloudflare account is
+[edhrec-affinity.antoniocinottiballa.workers.dev](https://edhrec-affinity.antoniocinottiballa.workers.dev/).
+The SSO restriction applies to this website. The GitHub repository, existing
+Actions artifacts, and copies downloaded while the site was public have their
+own access and retention.
 
-## Cloudflare data hosting
+## Publication and recovery
 
-The compressed export eventually outgrew Pages too. Both publishers now support
-hosting public data with **Workers Static Assets**, while keeping the app and its
-existing URL on GitHub Pages. Collection and saved checkpoints are unchanged.
+Pushes to `main`, collector dispatches, and the weekly workflow use the same
+site publisher. **Deploy frontend with the live data snapshot** updates the UI
+while using the current private data Worker. For a data rollback, select the
+previous deployment of `edhrec-affinity-private-data` in Cloudflare. Check the
+signed-in site manifest's `data_build_id` and the corresponding
+`site-collector-inputs` Actions artifact when reviewing the rollback.
 
-Add these GitHub repository **Actions secrets**:
+The data publisher compresses and verifies the exported JSON with the existing
+Brotli packer and checks the Workers Free limits of 20,000 assets and 25 MiB
+per asset. Logical index and manifest paths still use `.json`. The browser reads
+the `.json.br` copies through its existing decoder. Build report projection
+keeps the package models, deck lists, and coverage fields used by the app.
+[Workers Static Assets limits](https://developers.cloudflare.com/workers/platform/limits/#static-assets)
 
-- `CLOUDFLARE_API_TOKEN`: an Edit Cloudflare Workers token restricted to the
-  account used for this project.
-- `CLOUDFLARE_ACCOUNT_ID`: that account's ID.
+Collector jobs restore the commander index and matching manifest from one
+`site-collector-inputs` Actions artifact. For the explicit expired-checkpoint
+recovery that reads from the deployed site, provide its current `data_build_id`
+and set `EDHREC_SITE_ACCESS_TOKEN` to a short-lived application token obtained by
+signing into the new site with `cloudflared access token --app=<site-url>`.
+Use an Actions secret for the token and remove it after the run.
 
-No Cloudflare Git build integration, domain, R2 bucket, or paid plan is required.
-The existing GitHub workflows create `edhrec-affinity-data` using
-`cloudflare/wrangler.json`. Do not configure a separate Cloudflare build from
-Git: the generated data comes from the restored GitHub Actions checkpoints.
-Never commit the token or put it in a frontend environment variable.
+For local Vite development, install `cloudflared` and run `npm run data:download`
+from `frontend`. It opens a Google sign-in when an Access session is needed. The
+downloader also accepts `--base-url` for older or locally hosted data exports.
+[Cloudflare Access CLI authentication](https://developers.cloudflare.com/cloudflare-one/tutorials/cli/)
 
-When both secrets exist, the shared `publish-static-data` action:
-
-1. Stages only the exported public data in `data/cloudflare-static`, applies the
-   existing publication projection and verified Brotli compression, and checks
-   Free limits (20,000 files and 25 MiB per file). Oversized files fail with an
-   instruction to split them before publishing; this change does not truncate
-   packages or silently upgrade the account.
-   Plain operational indexes that exceed the per-file limit are retained on
-   GitHub Pages only; Cloudflare serves their complete `.json.br` copies. Both
-   the browser and development downloader already support that encoding.
-2. Uploads assets with Cloudflare's official Wrangler action. No request handler
-   is deployed; the files use static asset serving, without per-request Worker
-   execution. Content hashes let Wrangler reuse unchanged uploaded assets.
-3. Derives a version URL from the deployed Worker version, then verifies the
-   build identity, indexes, a real report and the largest asset, including CORS
-   headers and exact published bytes. It retries propagation failures, then
-   stops before the Pages upload if verification fails.
-4. Builds the UI with that verified `VITE_SITE_DATA_BASE_URL`. All resources use
-   the same pinned version, so a later data upload cannot switch an already
-   published frontend to a partially uploaded snapshot. Discovery's existing
-   index polling checks the small Pages manifest and switches open tabs to the
-   newly published version of the same Worker/account. Cloudflare versions remain
-   available subject to Cloudflare's version retention; rollback the Pages UI
-   only to versions whose data URL still exists.
-5. Leaves plain operational indexes and the manifest on Pages for collectors.
-   Pages' manifest advertises `data_base_url`, which the development downloader
-   follows. The remaining Pages payload still passes the 950 MB guard.
-
-If neither secret exists, publication retains the original same-origin behavior
-and size guard. If exactly one is set, it fails with setup instructions. Once
-configured, a Cloudflare failure does not fall back to publishing an oversized
-site or replace the current working Pages deployment.
-
-After adding the secrets and merging the configuration, run **Deploy frontend
-to GitHub Pages** to publish the latest saved data. The weekly full-data workflow
-uses the same action. There is no need to restart collection.
-
-Use **Deploy frontend with the live data snapshot** for a frontend-only release.
-Supply the eight-character version prefix from `data_base_url` in the live Pages
-manifest. The workflow verifies the pinned Worker's manifest and operational
-indexes, preserves the existing Pages copies, and checks the manifest again
-just before publishing the frontend.
-
-Cloudflare references: [GitHub Actions authentication](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/),
-[static asset limits](https://developers.cloudflare.com/workers/platform/limits/#static-assets),
-[static asset pricing](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/),
-[Version URLs](https://developers.cloudflare.com/workers/versions-and-deployments/version-urls/).
-
-The manual **Audit saved Pages payload size** workflow measures an existing
-`github-pages` artifact without extracting the full site onto disk. It partitions
-compression measurement across eight read-only jobs. This is a diagnostic only;
-each production publish checks its actual final files before uploading them.
-
-References: [Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits),
-[custom workflow artifact requirements](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+The **Audit saved Pages payload size** workflow can still inspect historical
+GitHub Pages artifacts.

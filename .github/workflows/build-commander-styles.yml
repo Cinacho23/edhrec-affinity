@@ -168,19 +168,15 @@ jobs:
 
       - name: Get current commander index and weekly dataset date
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          mkdir -p data/build-style-artifact
-          curl --fail --silent --show-error --retry 2 \
-            https://cinacho23.github.io/edhrec-affinity/data/latest/commanders/index.json \
-            --output data/build-style-artifact/commander_index.json
+          bash scripts/restore_site_collector_inputs.sh data/build-style-artifact
           python scripts/update_commander_watch.py --watchlist frontend/src/config/commander-watchlist.json \
             --from-index data/build-style-artifact/commander_index.json \
             --output data/build-style-artifact/commander_index.json
-          if curl --fail --silent --show-error --retry 2 \
-            https://cinacho23.github.io/edhrec-affinity/data/latest/site_manifest.json \
-            --output data/build-style-artifact/site_manifest.json; then
-            python - <<'PY'
+          python - <<'PY'
           from datetime import date
           import json
           import os
@@ -202,9 +198,6 @@ jobs:
           except (OSError, ValueError, TypeError):
               print("::warning::No valid upstream snapshot date; preserving the current collection cycle.")
           PY
-          else
-            echo "::warning::Upstream manifest unavailable; preserving the current collection cycle."
-          fi
 
       - name: Continue the resumable catalog queue
         id: collect_styles

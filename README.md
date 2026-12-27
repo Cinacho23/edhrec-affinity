@@ -30,7 +30,7 @@ This project is not trying to reproduce EDHREC. Its purpose is to add an origina
 - Scryfall-based card images and color identity
 - Compact card previews on commander-name hover or keyboard focus, including partners, backgrounds, and both faces of double-faced cards
 - Accessible colour indicators in commander rows; press Escape to dismiss a preview
-- Static frontend deployment through GitHub Pages
+- Cloudflare Workers deployment with Google sign-in through Cloudflare Access
 
 ## Architecture
 
@@ -47,8 +47,10 @@ GitHub Actions scheduled workflow
   -> Scryfall enrichment
   -> copy latest JSON files into frontend
   -> build React/Vite site
-  -> deploy static site to GitHub Pages
+  -> deploy site and data through Cloudflare Workers
 ```
+
+See [deployment and sign-in setup](docs/static_site_storage.md) for the Cloudflare Access policy and GitHub Pages cutover.
 
 ## Build discovery
 
@@ -162,7 +164,7 @@ python -m edhrec_affinity.synergy_decks.assets \
   --reuse-model-from frontend/public/synergy-assets
 ```
 
-The standard GitHub Pages build publishes these versioned assets. Newly added cards get Oracle-text scores until the model is retrained. Use `--previews` in place of `--reuse-model-from` to train from saved deck previews.
+The standard frontend build publishes these versioned assets. Newly added cards get Oracle-text scores until the model is retrained. Use `--previews` in place of `--reuse-model-from` to train from saved deck previews.
 
 ### Doctor and Rose prototype
 
