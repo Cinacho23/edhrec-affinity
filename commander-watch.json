@@ -1,111 +1,111 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T11:21:27.599807+00:00",
+  "checked_at": "2026-12-27T11:30:28.877121+00:00",
   "commanders": [
     {
       "slug": "lathril-blade-of-the-elves",
-      "total_decks": 36902,
+      "total_decks": 36930,
       "rank": 16
     },
     {
       "slug": "hakbal-of-the-surging-soul",
-      "total_decks": 26488,
+      "total_decks": 26504,
       "rank": 37
     },
     {
       "slug": "yuna-grand-summoner",
-      "total_decks": 13383,
+      "total_decks": 13406,
       "rank": 182
     },
     {
       "slug": "saheeli-radiant-creator",
-      "total_decks": 11498,
+      "total_decks": 11517,
       "rank": 231
     },
     {
       "slug": "raffine-scheming-seer",
-      "total_decks": 10912,
+      "total_decks": 10917,
       "rank": 242
     },
     {
       "slug": "shilgengar-sire-of-famine",
-      "total_decks": 10361,
+      "total_decks": 10369,
       "rank": 257
     },
     {
       "slug": "admiral-brass-unsinkable",
-      "total_decks": 8109,
-      "rank": 366
+      "total_decks": 8117,
+      "rank": 367
     },
     {
       "slug": "slimefoot-the-stowaway",
-      "total_decks": 6761,
+      "total_decks": 6764,
       "rank": 468
     },
     {
       "slug": "the-tenth-doctor-rose-tyler",
-      "total_decks": 5725,
-      "rank": 560
+      "total_decks": 5729,
+      "rank": 562
     },
     {
       "slug": "azami-lady-of-scrolls",
-      "total_decks": 4924,
+      "total_decks": 4929,
       "rank": 651
     },
     {
       "slug": "graaz-unstoppable-juggernaut",
-      "total_decks": 4021,
+      "total_decks": 4020,
       "rank": 749
     },
     {
       "slug": "the-ancient-one",
-      "total_decks": 3860,
+      "total_decks": 3864,
       "rank": 773
     },
     {
       "slug": "valgavoth-terror-eater",
-      "total_decks": 3477,
-      "rank": 830
+      "total_decks": 3476,
+      "rank": 832
     },
     {
       "slug": "bartolome-del-presidio",
-      "total_decks": 2235,
-      "rank": 1145
+      "total_decks": 2244,
+      "rank": 1141
     },
     {
       "slug": "zoyowa-lava-tongue",
-      "total_decks": 2215,
+      "total_decks": 2216,
       "rank": 1151
     },
     {
       "slug": "jolrael-voice-of-zhalfir",
-      "total_decks": 2144,
-      "rank": 1174
+      "total_decks": 2149,
+      "rank": 1173
     },
     {
       "slug": "the-thirteenth-doctor-yasmin-khan",
-      "total_decks": 1928,
-      "rank": 1239
+      "total_decks": 1927,
+      "rank": 1241
     },
     {
       "slug": "dr-john-seward",
-      "total_decks": 1913,
-      "rank": 1249
+      "total_decks": 1915,
+      "rank": 1248
     },
     {
       "slug": "obosh-the-preypiercer",
-      "total_decks": 1887,
+      "total_decks": 1891,
       "rank": 1256
     },
     {
       "slug": "taigam-ojutai-master",
-      "total_decks": 1578,
+      "total_decks": 1579,
       "rank": 1387
     },
     {
       "slug": "zimone-all-questioning",
-      "total_decks": 1393,
-      "rank": 1481
+      "total_decks": 1395,
+      "rank": 1482
     },
     {
       "slug": "moritte-of-the-frost",
@@ -114,93 +114,93 @@
     },
     {
       "slug": "the-fourth-doctor-sarah-jane-smith",
-      "total_decks": 1177,
+      "total_decks": 1178,
       "rank": 1624
     },
     {
       "slug": "maja-bretagard-protector",
-      "total_decks": 1172,
-      "rank": 1627
+      "total_decks": 1173,
+      "rank": 1629
     },
     {
       "slug": "kethek-crucible-goliath",
-      "total_decks": 1062,
-      "rank": 1702
+      "total_decks": 1065,
+      "rank": 1701
     },
     {
       "slug": "apothecary-white",
-      "total_decks": 990,
-      "rank": 1766
+      "total_decks": 992,
+      "rank": 1761
     },
     {
       "slug": "the-master-formed-anew",
-      "total_decks": 872,
-      "rank": 1869
+      "total_decks": 875,
+      "rank": 1868
     },
     {
       "slug": "toby-beastie-befriender",
-      "total_decks": 807,
-      "rank": 1932
+      "total_decks": 806,
+      "rank": 1934
     },
     {
       "slug": "sita-varma-masked-racer",
-      "total_decks": 620,
-      "rank": 2132
+      "total_decks": 623,
+      "rank": 2127
     },
     {
       "slug": "harald-king-of-skemfar",
-      "total_decks": 259,
+      "total_decks": 260,
       "rank": 2754
     },
     {
       "slug": "uchbenbak-the-great-mistake",
-      "total_decks": 242,
-      "rank": 2808
+      "total_decks": 243,
+      "rank": 2805
     },
     {
       "slug": "spider-man-miles-morales",
-      "total_decks": 234,
-      "rank": 2832
+      "total_decks": 235,
+      "rank": 2829
     },
     {
       "slug": "geth-thane-of-contracts",
       "total_decks": 151,
-      "rank": 3197
+      "rank": 3200
     },
     {
       "slug": "the-tenth-doctor",
       "total_decks": 105,
-      "rank": 3493
+      "rank": 3494
     },
     {
       "slug": "the-fourth-doctor",
       "total_decks": 34,
-      "rank": 4420
+      "rank": 4419
     },
     {
       "slug": "the-fourth-doctor-yasmin-khan",
       "total_decks": 33,
-      "rank": 4447
+      "rank": 4448
     },
     {
       "slug": "the-thirteenth-doctor-rose-tyler",
       "total_decks": 26,
-      "rank": 4674
+      "rank": 4676
     },
     {
       "slug": "the-tenth-doctor-sarah-jane-smith",
       "total_decks": 26,
-      "rank": 4674
+      "rank": 4676
     },
     {
       "slug": "the-thirteenth-doctor",
       "total_decks": 23,
-      "rank": 4782
+      "rank": 4781
     },
     {
       "slug": "sarah-jane-smith",
       "total_decks": 13,
-      "rank": 5340
+      "rank": 5339
     },
     {
       "slug": "rose-tyler",
@@ -215,7 +215,7 @@
     {
       "slug": "the-tenth-doctor-yasmin-khan",
       "total_decks": 9,
-      "rank": 5668
+      "rank": 5667
     },
     {
       "slug": "yasmin-khan",
@@ -225,12 +225,12 @@
     {
       "slug": "miara-thorn-of-the-glade",
       "total_decks": 4,
-      "rank": 6273
+      "rank": 6274
     },
     {
       "slug": "the-fourth-doctor-rose-tyler",
       "total_decks": 3,
-      "rank": 6609
+      "rank": 6611
     }
   ]
 }
