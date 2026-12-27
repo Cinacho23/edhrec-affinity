@@ -40,15 +40,17 @@ def test_separates_large_data_and_preserves_operational_indexes_and_source_check
     checkpoint = tmp_path / "checkpoint.json"
     checkpoint.write_text(json.dumps(original))
     cloud = tmp_path / "cloudflare"
-    prepare.prepare_data(data, cloud, build_id="123-1")
-    for name in ["site_manifest.json", "commanders/index.json", "build-styles/index.json"]:
-        assert json.loads((data / name).read_text()) == original[name]
-    assert not (data / "build-styles/test.json").exists()
+    collector = tmp_path / "collector"
+    prepare.prepare_data(data, cloud, build_id="123-1", collector_dir=collector)
+    assert json.loads((collector / "site_manifest.json").read_text()) == {
+        **original["site_manifest.json"], "data_build_id": "123-1",
+    }
+    assert json.loads((collector / "commander_index.json").read_text()) == original["commanders/index.json"]
+    assert not data.exists()
     report = json.loads(brotli.decompress((cloud / "data/latest/build-styles/test.json.br").read_bytes()))
     assert report["deck_analysis"] == original["build-styles/test.json"]["deck_analysis"]
     assert json.loads(checkpoint.read_text()) == original
-    assert "Access-Control-Allow-Origin: *" in (cloud / "_headers").read_text()
-    assert "Content-Encoding: br" not in (cloud / "_headers").read_text()
+    assert not (cloud / "_headers").exists()
 
 
 def test_cloudflare_free_limits_fail_before_any_upload(tmp_path):
@@ -59,7 +61,7 @@ def test_cloudflare_free_limits_fail_before_any_upload(tmp_path):
         prepare.validate_assets(tmp_path, max_files=0)
 
 
-def test_large_plain_index_stays_on_pages_and_cloudflare_keeps_complete_encoded_index(tmp_path):
+def test_cloudflare_keeps_complete_encoded_indexes_and_collectors_keep_the_plain_commander_index(tmp_path):
     data, _ = exported_data(tmp_path)
     index = {"commanders": [{"commander_slug": f"commander-{i}", "tags": ["tokens", "counters"]}
                             for i in range(100)]}
@@ -67,9 +69,10 @@ def test_large_plain_index_stays_on_pages_and_cloudflare_keeps_complete_encoded_
     (data / "build-styles/index.json").write_text(json.dumps(index))
     (data / "commanders/index.json").write_text(json.dumps(index))
     cloud = tmp_path / "cloud"
-    prepare.prepare_data(data, cloud, build_id="123-1", max_asset_bytes=2048)
+    collector = tmp_path / "collector"
+    prepare.prepare_data(data, cloud, build_id="123-1", collector_dir=collector, max_asset_bytes=2048)
+    assert json.loads((collector / "commander_index.json").read_text()) == index
     for name in ["build-styles/index.json", "commanders/index.json"]:
-        assert json.loads((data / name).read_text()) == index
         assert not (cloud / "data/latest" / name).exists()
         encoded = cloud / "data/latest" / (name + ".br")
         assert json.loads(brotli.decompress(encoded.read_bytes())) == index
@@ -86,10 +89,10 @@ def test_large_plain_index_stays_on_pages_and_cloudflare_keeps_complete_encoded_
 def test_unsafe_staging_and_links_are_rejected_before_moving_data(tmp_path):
     data, _ = exported_data(tmp_path)
     with pytest.raises(ValueError, match="fresh, separate"):
-        prepare.prepare_data(data, data / "nested", build_id="123")
-    (data / "link.json").symlink_to(data / "site_manifest.json")
+        prepare.prepare_data(data, data / "nested", build_id="123", collector_dir=tmp_path / "collector")
+    (data / "link.json").hardlink_to(data / "site_manifest.json")
     with pytest.raises(ValueError, match="contains a link"):
-        prepare.prepare_data(data, tmp_path / "cloud", build_id="123")
+        prepare.prepare_data(data, tmp_path / "cloud", build_id="123", collector_dir=tmp_path / "collector")
     assert (data / "site_manifest.json").is_file()
 
 
@@ -107,7 +110,7 @@ def test_data_is_pinned_to_worker_version_instead_of_mutable_production_alias():
 def test_public_verification_checks_identity_cors_and_real_report_bytes(tmp_path, fault):
     data, _ = exported_data(tmp_path)
     cloud = tmp_path / "cloud"
-    prepare.prepare_data(data, cloud, build_id="123-1")
+    prepare.prepare_data(data, cloud, build_id="123-1", collector_dir=tmp_path / "collector")
 
     def serve(request):
         assert request.headers["origin"] == verify.ORIGIN
@@ -126,8 +129,13 @@ def test_public_verification_checks_identity_cors_and_real_report_bytes(tmp_path
             verify.verify_data(cloud, "https://data.example", client=client)
 
 
-def test_both_publishers_use_one_cloudflare_upload_before_building_ui():
-    for name in ["deploy-frontend.yml", "update-data-and-deploy-full.yml"]:
-        workflow = (SCRIPTS.parent / ".github/workflows" / name).read_text()
-        assert workflow.index("./.github/actions/publish-static-data") < workflow.index("run: npm run build")
-        assert "VITE_SITE_DATA_BASE_URL: ${{ steps.static_data.outputs.data-base-url }}" in workflow
+def test_publishers_use_the_private_data_binding_and_never_deploy_to_pages():
+    root = SCRIPTS.parent
+    site = json.loads((root / "cloudflare/wrangler.site.json").read_text())
+    data = json.loads((root / "cloudflare/wrangler.json").read_text())
+    assert site["services"][0]["service"] == data["name"]
+    assert site["assets"]["run_worker_first"] and data["assets"]["run_worker_first"]
+    assert not site["preview_urls"] and not data["workers_dev"] and not data["preview_urls"]
+    for name in ["deploy-frontend.yml", "deploy-frontend-only.yml", "update-data-and-deploy-full.yml"]:
+        workflow = (root / ".github/workflows" / name).read_text()
+        assert "actions/deploy-pages@" not in workflow

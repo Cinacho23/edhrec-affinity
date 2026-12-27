@@ -121,14 +121,11 @@ runs:
           exit 0
         done < <(awk '!seen[$0]++' "${candidates}")
         if [[ "${BUILD_STYLE_PROTECT_PUBLISHED:-false}" == "true" ]]; then
-          manifest="$(mktemp)"
-          status="$(curl --silent --show-error --retry 2 --max-time 30 --output "$manifest" \
-            --write-out '%{http_code}' https://cinacho23.github.io/edhrec-affinity/data/latest/site_manifest.json)"
-          if [[ "$status" != 404 ]]; then
-            if [[ "$status" != 200 ]] || ! jq -e '.build_style_export.commander_count == 0' "$manifest" >/dev/null; then
-              echo "::error::No collector checkpoint is available. Preserving the live Build Discovery catalog."
-              exit 1
-            fi
+          inputs_dir="$(mktemp -d)"
+          if ! bash scripts/restore_site_collector_inputs.sh "$inputs_dir" \
+            || ! jq -e '.build_style_export.commander_count == 0' "$inputs_dir/site_manifest.json" >/dev/null; then
+            echo "::error::No collector checkpoint is available. Preserving the live Build Discovery catalog."
+            exit 1
           fi
         fi
         echo "restored=false" >> "${GITHUB_OUTPUT}"

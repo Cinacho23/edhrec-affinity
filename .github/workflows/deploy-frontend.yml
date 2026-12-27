@@ -1,5 +1,5 @@
-name: Deploy frontend to GitHub Pages
-run-name: "${{ inputs.source_run_id != '' && format('Publish collector #{0}', inputs.source_run_id) || 'Deploy frontend to GitHub Pages' }}"
+name: Deploy the protected website
+run-name: "${{ inputs.source_run_id != '' && format('Publish collector #{0}', inputs.source_run_id) || 'Deploy the protected website' }}"
 
 on:
   workflow_dispatch:
@@ -11,15 +11,19 @@ on:
   push:
     branches:
       - main
+  workflow_call:
+    inputs:
+      weekly_run_id:
+        description: Current weekly run containing the processed snapshot
+        type: string
+        required: true
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
   actions: read
 
 concurrency:
-  group: github-pages
+  group: edhrec-affinity-publication
   cancel-in-progress: false
 
 env:
@@ -31,6 +35,7 @@ env:
 jobs:
   changes:
     name: Check whether collected reports changed
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     outputs:
       publish: ${{ steps.changes.outputs.publish }}
@@ -53,10 +58,13 @@ jobs:
           python3 scripts/coordinate_build_styles.py "${args[@]}"
 
   build:
-    name: Build frontend
+    name: Build and deploy to Cloudflare
     needs: changes
     if: needs.changes.outputs.publish == 'true'
     runs-on: ubuntu-latest
+    environment:
+      name: cloudflare-site
+      url: ${{ steps.deployment.outputs.url }}
 
     steps:
       - name: Check out repository
@@ -81,19 +89,26 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
+          WEEKLY_RUN_ID: ${{ inputs.weekly_run_id }}
         run: |
           set -euo pipefail
 
           mkdir -p "${RESTORED_PROCESSED_DIR}"
 
-          mapfile -t run_ids < <(
-            gh run list \
-              --workflow "update-data-and-deploy-full.yml" \
-              --status success \
-              --limit 20 \
-              --json databaseId \
-              --jq '.[].databaseId'
-          )
+          if [[ -n "${WEEKLY_RUN_ID}" ]]; then
+            [[ "${WEEKLY_RUN_ID}" == "${GITHUB_RUN_ID}" ]]
+            run_ids=("${WEEKLY_RUN_ID}")
+          else
+            mapfile -t run_ids < <(
+              gh run list \
+                --workflow "update-data-and-deploy-full.yml" \
+                --branch main \
+                --status success \
+                --limit 20 \
+                --json databaseId \
+                --jq '.[].databaseId'
+            )
+          fi
 
           restored="false"
 
@@ -165,6 +180,12 @@ jobs:
             --output-dir "${FRONTEND_DATA_DIR}" \
             --page-size 500
 
+      - name: Stage private data and collector inputs
+        run: |
+          python -u scripts/prepare_cloudflare_data.py \
+            --build-id "${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
+            --collector-dir "${RUNNER_TEMP}/site-collector-inputs"
+
       - name: Set up Node
         uses: actions/setup-node@v6
         with:
@@ -176,41 +197,25 @@ jobs:
         working-directory: frontend
         run: npm ci
 
-      - name: Publish large data to Cloudflare
-        id: static_data
-        uses: ./.github/actions/publish-static-data
-        with:
-          api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-
       - name: Build frontend
         working-directory: frontend
         env:
           VITE_SITE_DATA_ENCODING: br
-          VITE_SITE_DATA_BASE_URL: ${{ steps.static_data.outputs.data-base-url }}
         run: npm run build
 
-      - name: Compress and verify Pages data size
-        run: python -u scripts/pack_site_data.py --site-dir frontend/dist
-
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload GitHub Pages artifact
-        uses: actions/upload-pages-artifact@v4
-        with:
-          path: frontend/dist
-
-  deploy:
-    name: Deploy to GitHub Pages
-    needs: build
-    runs-on: ubuntu-latest
-
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
-    steps:
-      - name: Deploy GitHub Pages site
+      - name: Publish the site and data to Cloudflare
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: ./.github/actions/publish-site
+        with:
+          api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          publish-data: "true"
+
+      - name: Save collector inputs for the deployed data
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-collector-inputs
+          path: ${{ runner.temp }}/site-collector-inputs
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 60

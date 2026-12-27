@@ -10,22 +10,37 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
+import subprocess
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urljoin, urlsplit
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 
 import brotli
 
 
-DEFAULT_BASE_URL = "https://cinacho23.github.io/edhrec-affinity/data/latest/"
+SITE_ORIGIN = "https://edhrec-affinity.antoniocinottiballa.workers.dev"
+DEFAULT_BASE_URL = f"{SITE_ORIGIN}/data/latest/"
+LEGACY_BASE_URL = "https://cinacho23.github.io/edhrec-affinity/data/latest/"
 DEFAULT_OUTPUT_DIR = Path("frontend/public/data/latest")
 MAX_WORKERS = 8
 MAX_ATTEMPTS = 4
+
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def uses_site_access(url: str) -> bool:
+    parsed = urlsplit(url)
+    return (parsed.scheme == "https" and parsed.netloc == urlsplit(SITE_ORIGIN).netloc
+            and parsed.path.startswith("/data/latest/"))
 
 
 def safe_json_filename(value: str) -> str:
@@ -37,15 +52,26 @@ def safe_json_filename(value: str) -> str:
 
 
 def fetch_bytes(url: str) -> tuple[bytes, str]:
-    request = Request(url, headers={"User-Agent": "edhrec-affinity-local-dev"})
+    headers = {"User-Agent": "edhrec-affinity-local-dev"}
+    protected = uses_site_access(url)
+    open_url = urlopen
+    if protected:
+        token = os.environ.get("EDHREC_SITE_ACCESS_TOKEN", "")
+        if not token:
+            raise RuntimeError("Sign in to Cloudflare Access before downloading protected site data.")
+        headers["cf-access-token"] = token
+        open_url = build_opener(NoRedirect()).open
+    request = Request(url, headers=headers)
 
     for attempt in range(1, MAX_ATTEMPTS + 1):
         try:
-            with urlopen(request, timeout=60) as response:
+            with open_url(request, timeout=60) as response:
                 raw = response.read()
                 encoding = response.headers.get("Content-Encoding", "")
             return raw, encoding
         except HTTPError as error:
+            if protected and error.code in {301, 302, 303, 307, 308, 401, 403}:
+                raise RuntimeError("Cloudflare Access denied the data download. Sign in again with the allowed Google account.") from error
             if error.code == 404:
                 raise
             if attempt == MAX_ATTEMPTS or error.code < 500:
@@ -275,6 +301,16 @@ def main() -> int:
     args = parse_args()
 
     try:
+        if uses_site_access(args.base_url.rstrip("/") + "/") and not os.environ.get("EDHREC_SITE_ACCESS_TOKEN"):
+            try:
+                token = subprocess.check_output(
+                    ["cloudflared", "access", "token", f"--app={SITE_ORIGIN}"], text=True,
+                ).strip()
+            except FileNotFoundError as error:
+                raise RuntimeError("Install cloudflared to sign in with Google and download the protected site data.") from error
+            if not re.fullmatch(r"[\w-]+\.[\w-]+\.[\w-]+", token, flags=re.ASCII):
+                raise RuntimeError("Cloudflare Access did not return an application token.")
+            os.environ["EDHREC_SITE_ACCESS_TOKEN"] = token
         download_site_data(args.base_url, args.output_dir)
     except Exception as error:
         print(error, file=sys.stderr)

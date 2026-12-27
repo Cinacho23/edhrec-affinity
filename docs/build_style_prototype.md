@@ -2,7 +2,7 @@
 
 ## Production decklist collection
 
-[Commander Watch](https://cinacho23.github.io/edhrec-affinity/#/commander-watch) follows the [code-managed watchlist](../frontend/src/config/commander-watchlist.json). The production collector uses `--collect-only` to fetch each tracked gallery and store its parsed deck previews under `_collection/previews/` in the canonical checkpoint. Existing lists remain in the training corpus if their IDs leave the gallery or become unavailable to refresh.
+[Commander Watch](https://edhrec-affinity.antoniocinottiballa.workers.dev/#/commander-watch) follows the [code-managed watchlist](../frontend/src/config/commander-watchlist.json). The production collector uses `--collect-only` to fetch each tracked gallery and store its parsed deck previews under `_collection/previews/` in the canonical checkpoint. Existing lists remain in the training corpus if their IDs leave the gallery or become unavailable to refresh.
 
 The EDHREC rank and deck count refresh at midnight Toronto time. Collection coverage comes from the compact summary of the latest uploaded checkpoint. A check and date require a saved, current preview for every ID in the indexed gallery. Previews that were unavailable remain visible as incomplete coverage. The date records when coverage was completed and stays fixed across unchanged rechecks. Commander Watch marks coverage stale after 60 days without verification.
 
@@ -438,7 +438,7 @@ Build Discovery requires at least 200 total EDHREC decks per commander for publi
 
 Production decklist collection follows [the Commander Watch list](../frontend/src/config/commander-watchlist.json). Edit that file to add a commander or pair to both collection and the site. Each entry qualifies for collection at any deck count. Build Discovery's public report threshold stays at 200 total decks, and the collector preserves previously saved checkpoints and reports outside its active list. Every available deck-index ID for a tracked commander is targeted. Some previews may be unavailable, and a small sample can have insufficient evidence for packages.
 
-[Commander Watch](https://cinacho23.github.io/edhrec-affinity/#/commander-watch) shows EDHREC's reported deck count and global rank for each tracked configuration. **Refresh Commander Watch** is scheduled at midnight in America/Toronto. It reads the commander metadata pages and publishes a small JSON snapshot on the `codex/commander-watch-data` branch. The site reads the latest successful snapshot, and new collection batches use its counts to rank the queue.
+[Commander Watch](https://edhrec-affinity.antoniocinottiballa.workers.dev/#/commander-watch) shows EDHREC's reported deck count and global rank for each tracked configuration. **Refresh Commander Watch** is scheduled at midnight in America/Toronto. It reads the commander metadata pages and publishes a small JSON snapshot on the `codex/commander-watch-data` branch. The site reads the latest successful snapshot, and new collection batches use its counts to rank the queue.
 
 The **Update commander build styles** workflow uses `--pipeline`: rolling
 30-minute batches use two commander collection workers, preview downloads, and

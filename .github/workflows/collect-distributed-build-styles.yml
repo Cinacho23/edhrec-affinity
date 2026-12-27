@@ -29,7 +29,7 @@ on:
         type: string
         default: ""
       recovery_data_version:
-        description: "Eight-character live data version for expired checkpoint recovery"
+        description: "Data build ID from the signed-in site manifest for expired checkpoint recovery"
         type: string
         default: ""
       recovery_preview_release_id:
@@ -97,23 +97,16 @@ jobs:
         id: plan
         if: steps.ready.outputs.run == 'true'
         env:
+          GH_TOKEN: ${{ github.token }}
           REQUESTED_RUNNERS: ${{ inputs.runners || 0 }}
           PILOT: ${{ inputs.pilot }}
           COLLECT_SECONDS: ${{ inputs.collect_seconds || 0 }}
         run: |
           set -euo pipefail
-          mkdir -p data/distributed-plan/shared
-          curl --fail --silent --show-error --retry 2 \
-            https://cinacho23.github.io/edhrec-affinity/data/latest/commanders/index.json \
-            --output data/distributed-plan/shared/commander_index.json
+          bash scripts/restore_site_collector_inputs.sh data/distributed-plan/shared
           python scripts/update_commander_watch.py --watchlist frontend/src/config/commander-watchlist.json \
             --from-index data/distributed-plan/shared/commander_index.json \
             --output data/distributed-plan/shared/commander_index.json
-          if ! curl --fail --silent --show-error --retry 2 \
-            https://cinacho23.github.io/edhrec-affinity/data/latest/site_manifest.json \
-            --output data/distributed-plan/shared/site_manifest.json; then
-            rm -f data/distributed-plan/shared/site_manifest.json
-          fi
           python - <<'PY'
           import json, os
           from datetime import date
@@ -505,6 +498,7 @@ jobs:
         id: recovery
         env:
           GH_TOKEN: ${{ github.token }}
+          EDHREC_SITE_ACCESS_TOKEN: ${{ secrets.EDHREC_SITE_ACCESS_TOKEN }}
           EXPIRED_RUN: ${{ inputs.expired_checkpoint_run_id }}
           DATA_VERSION: ${{ inputs.recovery_data_version }}
           PREVIEW_RELEASE: ${{ inputs.recovery_preview_release_id }}

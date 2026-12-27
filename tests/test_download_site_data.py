@@ -111,3 +111,28 @@ def test_download_does_not_mask_encoded_corruption_or_service_failure(monkeypatc
     monkeypatch.setattr(download_module, "fetch_bytes", unavailable)
     with pytest.raises(RuntimeError, match="HTTP 503"):
         download_module.fetch_json("https://example.test/", "report.json")
+
+
+def test_authenticated_download_keeps_the_access_token_on_the_site(monkeypatch):
+    from types import SimpleNamespace
+
+    monkeypatch.setenv("EDHREC_SITE_ACCESS_TOKEN", "fake.access.token")
+
+    def protected(request, *, timeout):
+        assert request.get_header("Cf-access-token") == "fake.access.token"
+        raise HTTPError(request.full_url, 302, "Sign in", {"Location": "https://elsewhere.test"}, None)
+
+    def public(request, *, timeout):
+        assert request.get_header("Cf-access-token") is None
+        raise HTTPError(request.full_url, 404, "Missing", {}, None)
+
+    def opener(handler):
+        assert handler.redirect_request(None, None, 302, "", {}, "https://elsewhere.test") is None
+        return SimpleNamespace(open=protected)
+
+    monkeypatch.setattr(download_module, "build_opener", opener)
+    monkeypatch.setattr(download_module, "urlopen", public)
+    with pytest.raises(RuntimeError, match="Cloudflare Access denied"):
+        download_module.fetch_bytes(download_module.DEFAULT_BASE_URL + "site_manifest.json")
+    with pytest.raises(HTTPError, match="404"):
+        download_module.fetch_bytes("https://elsewhere.test/data/latest/site_manifest.json")
