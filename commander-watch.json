@@ -1,56 +1,56 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T11:30:28.877121+00:00",
+  "checked_at": "2026-12-28T04:28:09.390627+00:00",
   "commanders": [
     {
       "slug": "lathril-blade-of-the-elves",
-      "total_decks": 36930,
+      "total_decks": 36911,
       "rank": 16
     },
     {
       "slug": "hakbal-of-the-surging-soul",
-      "total_decks": 26504,
+      "total_decks": 26506,
       "rank": 37
     },
     {
       "slug": "yuna-grand-summoner",
-      "total_decks": 13406,
+      "total_decks": 13433,
       "rank": 182
     },
     {
       "slug": "saheeli-radiant-creator",
-      "total_decks": 11517,
+      "total_decks": 11536,
       "rank": 231
     },
     {
       "slug": "raffine-scheming-seer",
-      "total_decks": 10917,
+      "total_decks": 10924,
       "rank": 242
     },
     {
       "slug": "shilgengar-sire-of-famine",
-      "total_decks": 10369,
+      "total_decks": 10362,
       "rank": 257
     },
     {
       "slug": "admiral-brass-unsinkable",
       "total_decks": 8117,
-      "rank": 367
+      "rank": 368
     },
     {
       "slug": "slimefoot-the-stowaway",
-      "total_decks": 6764,
-      "rank": 468
+      "total_decks": 6765,
+      "rank": 467
     },
     {
       "slug": "the-tenth-doctor-rose-tyler",
-      "total_decks": 5729,
-      "rank": 562
+      "total_decks": 5723,
+      "rank": 564
     },
     {
       "slug": "azami-lady-of-scrolls",
-      "total_decks": 4929,
-      "rank": 651
+      "total_decks": 4931,
+      "rank": 650
     },
     {
       "slug": "graaz-unstoppable-juggernaut",
@@ -59,83 +59,83 @@
     },
     {
       "slug": "the-ancient-one",
-      "total_decks": 3864,
+      "total_decks": 3863,
       "rank": 773
     },
     {
       "slug": "valgavoth-terror-eater",
-      "total_decks": 3476,
-      "rank": 832
+      "total_decks": 3473,
+      "rank": 833
     },
     {
       "slug": "bartolome-del-presidio",
-      "total_decks": 2244,
+      "total_decks": 2247,
       "rank": 1141
     },
     {
       "slug": "zoyowa-lava-tongue",
-      "total_decks": 2216,
+      "total_decks": 2218,
       "rank": 1151
     },
     {
       "slug": "jolrael-voice-of-zhalfir",
-      "total_decks": 2149,
-      "rank": 1173
+      "total_decks": 2147,
+      "rank": 1175
     },
     {
       "slug": "the-thirteenth-doctor-yasmin-khan",
-      "total_decks": 1927,
-      "rank": 1241
+      "total_decks": 1924,
+      "rank": 1244
     },
     {
       "slug": "dr-john-seward",
-      "total_decks": 1915,
-      "rank": 1248
+      "total_decks": 1918,
+      "rank": 1246
     },
     {
       "slug": "obosh-the-preypiercer",
-      "total_decks": 1891,
-      "rank": 1256
+      "total_decks": 1890,
+      "rank": 1257
     },
     {
       "slug": "taigam-ojutai-master",
       "total_decks": 1579,
-      "rank": 1387
+      "rank": 1388
     },
     {
       "slug": "zimone-all-questioning",
-      "total_decks": 1395,
-      "rank": 1482
+      "total_decks": 1393,
+      "rank": 1483
     },
     {
       "slug": "moritte-of-the-frost",
       "total_decks": 1276,
-      "rank": 1558
+      "rank": 1556
     },
     {
       "slug": "the-fourth-doctor-sarah-jane-smith",
-      "total_decks": 1178,
-      "rank": 1624
+      "total_decks": 1179,
+      "rank": 1623
     },
     {
       "slug": "maja-bretagard-protector",
-      "total_decks": 1173,
-      "rank": 1629
+      "total_decks": 1171,
+      "rank": 1631
     },
     {
       "slug": "kethek-crucible-goliath",
-      "total_decks": 1065,
+      "total_decks": 1064,
       "rank": 1701
     },
     {
       "slug": "apothecary-white",
-      "total_decks": 992,
-      "rank": 1761
+      "total_decks": 990,
+      "rank": 1765
     },
     {
       "slug": "the-master-formed-anew",
-      "total_decks": 875,
-      "rank": 1868
+      "total_decks": 876,
+      "rank": 1870
     },
     {
       "slug": "toby-beastie-befriender",
@@ -145,37 +145,37 @@
     {
       "slug": "sita-varma-masked-racer",
       "total_decks": 623,
-      "rank": 2127
+      "rank": 2129
     },
     {
       "slug": "harald-king-of-skemfar",
-      "total_decks": 260,
+      "total_decks": 261,
       "rank": 2754
     },
     {
       "slug": "uchbenbak-the-great-mistake",
-      "total_decks": 243,
-      "rank": 2805
+      "total_decks": 244,
+      "rank": 2804
     },
     {
       "slug": "spider-man-miles-morales",
       "total_decks": 235,
-      "rank": 2829
+      "rank": 2827
     },
     {
       "slug": "geth-thane-of-contracts",
       "total_decks": 151,
-      "rank": 3200
+      "rank": 3202
     },
     {
       "slug": "the-tenth-doctor",
       "total_decks": 105,
-      "rank": 3494
+      "rank": 3497
     },
     {
       "slug": "the-fourth-doctor",
       "total_decks": 34,
-      "rank": 4419
+      "rank": 4422
     },
     {
       "slug": "the-fourth-doctor-yasmin-khan",
@@ -184,18 +184,18 @@
     },
     {
       "slug": "the-thirteenth-doctor-rose-tyler",
-      "total_decks": 26,
-      "rank": 4676
+      "total_decks": 25,
+      "rank": 4714
     },
     {
       "slug": "the-tenth-doctor-sarah-jane-smith",
       "total_decks": 26,
-      "rank": 4676
+      "rank": 4678
     },
     {
       "slug": "the-thirteenth-doctor",
       "total_decks": 23,
-      "rank": 4781
+      "rank": 4783
     },
     {
       "slug": "sarah-jane-smith",
@@ -204,8 +204,8 @@
     },
     {
       "slug": "rose-tyler",
-      "total_decks": 11,
-      "rank": 5494
+      "total_decks": 10,
+      "rank": 5567
     },
     {
       "slug": "the-thirteenth-doctor-sarah-jane-smith",
@@ -220,17 +220,32 @@
     {
       "slug": "yasmin-khan",
       "total_decks": 5,
-      "rank": 6202
+      "rank": 6203
     },
     {
       "slug": "miara-thorn-of-the-glade",
       "total_decks": 4,
-      "rank": 6274
+      "rank": 6275
     },
     {
       "slug": "the-fourth-doctor-rose-tyler",
       "total_decks": 3,
       "rank": 6611
+    },
+    {
+      "slug": "thanos-the-mad-titan",
+      "total_decks": 4389,
+      "rank": 712
+    },
+    {
+      "slug": "red-hulk",
+      "total_decks": 628,
+      "rank": 2123
+    },
+    {
+      "slug": "massacre-girl",
+      "total_decks": 2283,
+      "rank": 1128
     }
   ]
 }
