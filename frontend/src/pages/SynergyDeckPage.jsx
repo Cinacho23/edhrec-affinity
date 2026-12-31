@@ -14,6 +14,7 @@ import { formatDecimal, formatNumber } from "../lib/formatters";
 import "./SynergyDeckPage.css";
 
 const optimizedReports = new Map([
+  ["admiral-brass-unsinkable", () => import("../generated/synergy-deck-brass.json")],
   ["hakbal-of-the-surging-soul", () => import("../generated/synergy-deck-hakbal.json")],
   ["lathril-blade-of-the-elves", () => import("../generated/synergy-deck-lathril.json")],
   ["the-tenth-doctor-rose-tyler", () => import("../generated/synergy-deck.json")],
@@ -24,6 +25,7 @@ const optimizedReports = new Map([
   ["saheeli-radiant-creator", () => import("../generated/synergy-deck-saheeli.json")],
   ["shilgengar-sire-of-famine", () => import("../generated/synergy-deck-shilgengar.json")],
   ["sita-varma-masked-racer", () => import("../generated/synergy-deck-sita.json")],
+  ["slimefoot-the-stowaway", () => import("../generated/synergy-deck-slimefoot.json")],
   ["yshtola-nights-blessed", () => import("../generated/synergy-deck-yshtola.json")],
   ["yuna-grand-summoner", () => import("../generated/synergy-deck-yuna.json")],
 ]);

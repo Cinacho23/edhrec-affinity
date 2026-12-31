@@ -271,3 +271,22 @@ Run `commander_pipeline` with `--commander raffine-scheming-seer` or `--commande
 | [Shilgengar](https://cinacho23.github.io/edhrec-affinity/#/synergy-deck?commander=shilgengar-sire-of-famine) | 2 · Battlecruiser | 6.66 | 74.6% | $122.89 | $140.03 | `fbcb66cff2fd` |
 
 The exact reports include 12,000-draw pressure checks and walk through a concrete line with the actual costs and targets. Raffine can turn turn-five draw and double-strike triggers into 40 cumulative damage to a single unblocked defender given the scripted draw. Shilgengar's end-step line on turn five can return two Angels and drain each opponent for eight with Marionette Apprentice while keeping three Blood. The draw-access tests measure access to enablers and payoffs, separately from whether a particular line resolves.
+
+## December 31 builds for Admiral Brass and Slimefoot
+
+Run `commander_pipeline` with `--commander admiral-brass-unsinkable` or `--commander slimefoot-the-stowaway`. The December 31 checkpoint saved all 8,132 indexed Admiral Brass previews and all 6,780 indexed Slimefoot previews. Saved history and deduplication yielded 8,218 and 6,859 distinct target lists. The controls retained the same Oracle snapshot, model, seed, and 1,200 held-out questions. [Collector checkpoint](https://github.com/Cinacho23/edhrec-affinity/actions/runs/52923152217)
+
+| Commander | Full training lists | Legal nonlands before bracket filter | Top-ten recall with commander lists | Matched control |
+| --- | ---: | ---: | ---: | ---: |
+| Admiral Brass | 1,401,487 | 18,180 | 48.17% | 54.17% |
+| Slimefoot | 1,371,983 | 12,288 | 49.33% | 52.83% |
+
+- **Admiral Brass.** Keep Pirate creature cards in the graveyard for beginning of combat, including changelings. The 4/4 return triggers entry abilities, while a finality counter redirects a later trip to the graveyard to exile. The review replaced Vehicle-dependent Fearless Swashbuckler and cycling-dependent Escape Protocol with Changeling Outcast and Ghostly Flicker. Buried Alive supplies Port Razer, Angrath’s Marauders, and Coercive Recruiter for a series of combats. Port Razer needs to connect with different defenders. Kindred Discovery rewards the crew’s entries and attacks. The 36-land version has one Game Changer, Entomb, and casts Brass by turn five in 55.5% of opening trials. Its fixed-spell land upgrade costs $17.90 more for 55.7% turn-five access. [The Lost Caverns of Ixalan release notes](https://magic.wizards.com/en/news/feature/the-lost-caverns-of-ixalan-release-notes)
+- **Slimefoot.** Count Saproling deaths, measure how many tokens an effect actually makes, and give separate credit to free outlets and paid or tapped ones. Replace Waxing Moon’s one-turn trample with Saproling Symbiosis and replace an unsupported early Vraska removal credit with Abrupt Decay. The Clash version uses Ashnod’s Altar and Pitiless Plunderer to pay for follow-up tokens. It casts Slimefoot by turn three in 83.9% of opening trials. The 36-land Battlecruiser package kept the same lands and substituted slower drain and combat payoffs. It checked at 6.63 power and 76.5% playability. The Clash release has zero Game Changers and retains the stronger conversion of sacrifices into mana. [Dominaria release notes](https://magic.wizards.com/en/news/feature/dominaria-release-notes)
+
+| Published deck | Bracket | EDHPowerLevel power | Playability | Land subtotal | Nonland subtotal | Reviewed hash prefix |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| [Admiral Brass](https://cinacho23.github.io/edhrec-affinity/#/synergy-deck?commander=admiral-brass-unsinkable) | 3 · Clash | 7.04 | 76.8% | $130.00 | $148.23 | `12dfae8cccaa` |
+| [Slimefoot](https://cinacho23.github.io/edhrec-affinity/#/synergy-deck?commander=slimefoot-the-stowaway) | 3 · Clash | 6.86 | 76.7% | $130.73 | $153.88 | `dbe25835e6a8` |
+
+The reports record card-by-card Oracle review and pressure checks. The Admiral line reaches 44 cumulative combat damage against one defender when Port Razer connects twice and the other necessary attackers are unblocked. The Slimefoot line uses Utopia Mycon, Mirkwood Bats, and Second Harvest to take 28 life from each opponent across the token sequence. Those are scripted draws with separate benchmarks for finding enablers and payoffs.

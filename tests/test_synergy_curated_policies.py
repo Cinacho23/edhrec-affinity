@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from edhrec_affinity.build_styles.external_validation import cardlist_hash
-from edhrec_affinity.synergy_prototype import hakbal, raffine, saheeli, shilgengar, yuna
+from edhrec_affinity.synergy_prototype import brass, hakbal, raffine, saheeli, shilgengar, slimefoot, yuna
 
 
 def card(text, *, typ="Creature — Merfolk Scout", cost="{1}{U}", keywords=()):
@@ -145,7 +145,7 @@ def test_saheeli_counts_answers_at_their_actual_activation_cost():
     assert {"Interaction", "Sweepers"} <= overload.roles
 
 
-@pytest.mark.parametrize("policy", [hakbal, yuna, saheeli, raffine, shilgengar])
+@pytest.mark.parametrize("policy", [hakbal, yuna, saheeli, raffine, shilgengar, brass, slimefoot])
 def test_curated_release_is_priced_and_verified_against_the_audited_list(policy):
     generated = Path(__file__).resolve().parents[1] / "frontend/src/generated"
     report = json.loads((generated / f"synergy-deck-{policy.COHORT}.json").read_text(encoding="utf-8"))
@@ -181,6 +181,60 @@ def test_raffine_and_shilgengar_count_creature_overload_sweepers():
                                         typ="Sorcery", cost="{1}{W}"))
     assert {"Interaction", "Sweepers"} <= damn.roles
     assert {"Interaction", "Sweepers"} <= winds.roles
+
+
+def test_brass_requires_a_graveyard_pirate_for_the_combat_return():
+    pirate = brass.classify_spell(card("When this creature enters, create a Treasure token.",
+                                      typ="Creature — Human Pirate", cost="{4}{U}"))
+    changeling = brass.classify_spell(card("Changeling\nThis creature can't be blocked.",
+                                           typ="Creature — Shapeshifter", cost="{B}", keywords=["Changeling"]))
+    impersonator = brass.classify_spell(card("This creature is a Pirate as long as it's attacking.\n"
+                                             "Whenever this creature attacks, draw a card.", cost="{4}{U}"))
+    cast_only = brass.classify_spell(card("When this creature enters, if you cast it, draw two cards.",
+                                         typ="Creature — Human Pirate", cost="{4}{U}"))
+    flicker = brass.classify_spell(card("Exile two target artifacts, creatures, and/or lands you control, then "
+                                       "return those cards to the battlefield under your control.",
+                                       typ="Instant", cost="{2}{U}"))
+    cycle_only = brass.classify_spell(card("Whenever you cycle a card, you may pay {1}. When you do, exile target "
+                                          "artifact or creature you control, then return it to the battlefield.",
+                                          typ="Enchantment", cost="{1}{U}"))
+    assert {"Pirates", "Combat return target"} <= pirate.roles
+    assert {"Pirates", "Early crew", "Combat return target"} <= changeling.roles
+    assert "Pirates" not in impersonator.roles
+    assert "Combat return target" not in cast_only.roles
+    assert "Finality reset" in flicker.roles and "Finality reset" not in cycle_only.roles
+
+
+def test_slimefoot_distinguishes_actual_saprolings_and_repeatable_sacrifices():
+    tokens = slimefoot.classify_spell(card("Create two 1/1 green Saproling creature tokens.",
+                                           typ="Sorcery", cost="{1}{G}"))
+    plants = slimefoot.classify_spell(card("Create two 1/1 green Plant creature tokens.", typ="Sorcery"))
+    enemy_tokens = slimefoot.classify_spell(card("Target opponent creates a 1/1 green Saproling creature token.",
+                                                 typ="Sorcery"))
+    mana_sink = slimefoot.classify_spell(card("{2}{G}: Create a 1/1 green Saproling creature token.", cost="{1}{G}"))
+    free = slimefoot.classify_spell(card("Sacrifice another creature: Scry 1."))
+    paid = slimefoot.classify_spell(card("{1}{B}, Sacrifice two Saprolings: Draw a card."))
+    squirrels = slimefoot.classify_spell(card("{B}, Sacrifice X Squirrels: Target creature gets +X/-X."))
+    drain = slimefoot.classify_spell(card("Whenever this creature or another creature you control dies, "
+                                          "each opponent loses 1 life and you gain 1 life."))
+    no_tokens = slimefoot.classify_spell(card("Whenever a nontoken creature you control dies, "
+                                              "each opponent loses 1 life and you gain 1 life."))
+    after_death = slimefoot.classify_spell(card("When this creature dies, create a 1/1 green Saproling creature token."))
+    cleric_vial = slimefoot.classify_spell(card("As long as you control a Cleric, this artifact has \"Whenever a creature "
+                                                "you control dies, each opponent loses 1 life.\"", typ="Artifact"))
+    culling = slimefoot.classify_spell(card("Destroy each nonland permanent with mana value 2 or less.", typ="Sorcery"))
+    charm = slimefoot.classify_spell(card("All creatures get -1/-1 until end of turn.", typ="Instant"))
+    assert {"Saproling sources", "Early Saprolings"} <= tokens.roles
+    assert "Saproling sources" not in plants.roles | enemy_tokens.roles
+    assert "Saproling engines" in mana_sink.roles and "Early Saprolings" not in mana_sink.roles
+    assert "Free outlets" in free.roles
+    assert "Paid outlets" in paid.roles and "Free outlets" not in paid.roles
+    assert not {"Free outlets", "Paid outlets"} & squirrels.roles
+    assert {"Table drain", "Death payoff"} <= drain.roles
+    assert not {"Table drain", "Death payoff"} & no_tokens.roles
+    assert "Saproling sources" in after_death.roles and "Early Saprolings" not in after_death.roles
+    assert not {"Table drain", "Death payoff"} & cleric_vial.roles
+    assert "Sweepers" in culling.roles & charm.roles
 
 
 def test_raffine_separates_own_discard_payoffs_from_opponent_disruption():
