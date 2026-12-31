@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from edhrec_affinity.build_styles.external_validation import cardlist_hash
-from edhrec_affinity.synergy_prototype import hakbal, saheeli, yuna
+from edhrec_affinity.synergy_prototype import hakbal, raffine, saheeli, shilgengar, yuna
 
 
 def card(text, *, typ="Creature — Merfolk Scout", cost="{1}{U}", keywords=()):
@@ -145,7 +145,7 @@ def test_saheeli_counts_answers_at_their_actual_activation_cost():
     assert {"Interaction", "Sweepers"} <= overload.roles
 
 
-@pytest.mark.parametrize("policy", [hakbal, yuna, saheeli])
+@pytest.mark.parametrize("policy", [hakbal, yuna, saheeli, raffine, shilgengar])
 def test_curated_release_is_priced_and_verified_against_the_audited_list(policy):
     generated = Path(__file__).resolve().parents[1] / "frontend/src/generated"
     report = json.loads((generated / f"synergy-deck-{policy.COHORT}.json").read_text(encoding="utf-8"))
@@ -160,3 +160,60 @@ def test_curated_release_is_priced_and_verified_against_the_audited_list(policy)
     assert {row["name"] for row in deck["cards"]} == audit["slot_notes"].keys()
     assert rating["status"] == "verified" and 72.5 <= rating["playability_pct"] <= 77.5
     assert not report["pricing"]["unpriced"]
+
+
+def test_raffine_counts_attackers_at_their_actual_casting_cost():
+    flier = raffine.classify_spell(card("Flying", keywords=["Flying"]))
+    flyer_spell = raffine.classify_spell(card("Spree\n+ {3} — Create a 2/2 white Spirit creature token with flying.\n"
+                                             "+ {1} — Counter target spell unless its controller pays {2}.",
+                                             typ="Instant", cost="{U}"))
+    defender = raffine.classify_spell(card("Flying, defender", keywords=["Flying", "Defender"]))
+    assert {"Early attackers", "Evasive bodies"} <= flier.roles
+    assert {"Attack bodies", "Interaction"} <= flyer_spell.roles
+    assert "Early attackers" not in flyer_spell.roles
+    assert not {"Early attackers", "Evasive bodies"} & defender.roles
+
+
+def test_raffine_and_shilgengar_count_creature_overload_sweepers():
+    damn = shilgengar.classify_spell(card("Destroy target creature. A creature destroyed this way can't be regenerated.\n"
+                                          "Overload {2}{W}{W}", typ="Sorcery", cost="{B}{B}"))
+    winds = raffine.classify_spell(card("Exile target creature you don't control.\nOverload {4}{W}{W}",
+                                        typ="Sorcery", cost="{1}{W}"))
+    assert {"Interaction", "Sweepers"} <= damn.roles
+    assert {"Interaction", "Sweepers"} <= winds.roles
+
+
+def test_raffine_separates_own_discard_payoffs_from_opponent_disruption():
+    own = raffine.classify_spell(card("Whenever you discard a card, create a 1/1 blue Bird creature token with flying."))
+    opposite = raffine.classify_spell(card("Whenever an opponent discards a card, draw a card."))
+    reanimate = raffine.classify_spell(card("Put target creature card from a graveyard onto the battlefield under your control.",
+                                          typ="Sorcery", cost="{B}"))
+    assert {"Discard payoff", "Attack bodies"} <= own.roles
+    assert "Discard payoff" not in opposite.roles
+    assert "Graveyard return" in reanimate.roles
+
+
+def test_shilgengar_separates_large_angels_and_actual_early_casts():
+    angel = shilgengar.classify_spell({**card("Flying", typ="Creature — Angel", cost="{4}{W}{W}"), "toughness": "6"})
+    late = shilgengar.classify_spell(card("You can't cast this spell during your first, second, or third turns of the game.",
+                                         typ="Creature — Angel", cost="{W}{W}"))
+    signet = shilgengar.classify_spell(card("{1}, {T}: Add {W}{B}.", typ="Artifact"))
+    fixer = shilgengar.classify_spell(card("{1}, {T}: Add one mana of any color.", typ="Artifact"))
+    assert {"Angels", "Large Angels"} <= angel.roles
+    assert "Angels" in late.roles and "Early Angel" not in late.roles
+    assert "Early ramp" in signet.roles and "Early ramp" not in fixer.roles
+
+
+def test_shilgengar_distinguishes_blood_sacrifice_and_finality():
+    blood = shilgengar.classify_spell(card("Whenever you create or sacrifice a token, each opponent loses 1 life."))
+    death = shilgengar.classify_spell(card("Whenever another creature you control dies, each opponent loses 1 life."))
+    cast = shilgengar.classify_spell(card("When you cast this spell, return target Angel creature card "
+                                         "from your graveyard to the battlefield.", typ="Creature — Angel", cost="{5}{W}{W}"))
+    flicker = shilgengar.classify_spell(card("Exile target creature you control, then return it to the battlefield "
+                                            "under its owner's control.", typ="Instant", cost="{W}"))
+    rescue = shilgengar.classify_spell(card("Target creature gains \"When this creature dies, return it to the battlefield "
+                                            "tapped under its owner's control.\"", typ="Instant", cost="{B}"))
+    assert "Blood payoff" in blood.roles and "Death payoff" not in blood.roles
+    assert "Death payoff" in death.roles and "Blood payoff" not in death.roles
+    assert "Graveyard return" in cast.roles and "Entry payoff" not in cast.roles
+    assert "Finality reset" in flicker.roles and "Finality reset" not in rescue.roles

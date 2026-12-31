@@ -11,7 +11,7 @@ import re
 
 from ..build_styles.deckbuilding import _is_land, _land_information, _oracle
 from ..build_styles.sources import card_key
-from . import hakbal, lathril, miles, pantlaza, rog_silas, saheeli, sita, yshtola, yuna
+from . import hakbal, lathril, miles, pantlaza, raffine, rog_silas, saheeli, shilgengar, sita, yshtola, yuna
 from .catalog import card_faces, load_catalog
 from .mana_plan import land_option
 from .yshtola import _mana_value
@@ -280,11 +280,11 @@ def opening_turns(report, catalog, classify, *, creature_type=None, target_comma
 
 def benchmark(report, catalog, *, trials=6000, seed=197):
     keys = frozenset(card_key(row["name"]) for row in report["deck"]["commanders"])
-    policies = (pantlaza, yshtola, rog_silas, miles, lathril, sita, hakbal, yuna, saheeli)
+    policies = (pantlaza, yshtola, rog_silas, miles, lathril, sita, hakbal, yuna, saheeli, raffine, shilgengar)
     policy = {frozenset(mod.COMMANDER_KEYS): mod for mod in policies}[keys]
     tribe = {pantlaza: "Dinosaur", lathril: "Elf", hakbal: "Merfolk"}.get(policy)
     target = rog_silas.SILAS if policy is rog_silas else None
-    last_turn = 6 if policy is miles else 5
+    last_turn = 6 if policy in (miles, shilgengar) else 5
     turns = opening_turns(report, catalog, policy.classify_spell, creature_type=tribe, target_commander=target,
                           trials=trials, seed=seed, last_turn=last_turn)
     first_turn = 2 if policy is sita else 3

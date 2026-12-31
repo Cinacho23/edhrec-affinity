@@ -167,9 +167,10 @@ def _ramp_roles(baseline, types, text, value):
         return {"Mana acceleration", "Early ramp"} if value <= 3 else {"Mana acceleration"}
     # Delayed Treasures and mana filters do not accelerate the first commander cast.
     repeatable = re.search(r"(?m)^\{t\}(?:, pay (?:1 life|\{e\}))?: add ", text)
-    if repeatable and types & _PERMANENT and "spend this mana only" not in text:
-        if "{e}" not in repeatable[0] or "when this creature enters, you get {e}{e}" in text:
-            return {"Mana acceleration", "Early ramp"} if value <= 3 else {"Mana acceleration"}
+    net_mana = re.search(r"(?m)^\{1\}, \{t\}: add \{[wubrgc]\}\{[wubrgc]\}", text)
+    pay_energy = repeatable and "{e}" in repeatable[0] and "when this creature enters, you get {e}{e}" not in text
+    if (net_mana or repeatable and not pay_energy) and types & _PERMANENT and "spend this mana only" not in text:
+        return {"Mana acceleration", "Early ramp"} if value <= 3 else {"Mana acceleration"}
     return baseline.roles & {"Mana acceleration"} if not _TREASURE.search(text) else set()
 
 
@@ -188,7 +189,8 @@ def _interaction_roles(text, value):
         )):
             roles.add("Interaction")
     if re.search(r"(?m)^overload \{", text) and re.search(
-        r"\b(?:destroy target artifact|return target nonland permanent) you don't control\b", text
+        r"\b(?:destroy target creature|(?:destroy target artifact|exile target creature|"
+        r"return target nonland permanent) you don't control)\b", text
     ):
         roles.add("Sweepers")
     return roles

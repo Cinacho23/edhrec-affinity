@@ -15,7 +15,7 @@ from ..build_styles.official_checker import OfficialDeckChecker
 from ..build_styles.pipeline import atomic_json
 from ..build_styles.sources import card_key
 from ..synergy_decks.typed_ranker import TypedDeckRanker
-from . import hakbal, lathril, miles, pantlaza, rog_silas, saheeli, sita, yshtola, yuna
+from . import hakbal, lathril, miles, pantlaza, raffine, rog_silas, saheeli, shilgengar, sita, yshtola, yuna
 from .__main__ import report_for_deck, verify_report
 from .bracket_plan import BracketPlan
 from .budgets import load_snapshot, playability_status
@@ -24,9 +24,11 @@ from .refinement import price_deck
 
 
 _COMMANDERS = {
-    policy.COMMANDER_SLUG: policy for policy in (pantlaza, yshtola, rog_silas, miles, lathril, sita, hakbal, yuna, saheeli)
+    policy.COMMANDER_SLUG: policy for policy in (
+        pantlaza, yshtola, rog_silas, miles, lathril, sita, hakbal, yuna, saheeli, raffine, shilgengar
+    )
 }
-_BRACKET_POLICIES = (lathril, hakbal, yuna, saheeli)
+_BRACKET_POLICIES = (lathril, hakbal, yuna, saheeli, raffine, shilgengar)
 
 
 def _read_checkpoint(path, commander_slug):
