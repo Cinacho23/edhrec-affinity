@@ -1,25 +1,25 @@
 {
   "schema_version": 1,
-  "checked_at": "2027-01-01T13:17:32.423291+00:00",
+  "checked_at": "2027-01-02T11:50:29.234982+00:00",
   "commanders": [
     {
       "slug": "lathril-blade-of-the-elves",
-      "total_decks": 36998,
+      "total_decks": 37024,
       "rank": 17
     },
     {
       "slug": "hakbal-of-the-surging-soul",
-      "total_decks": 26599,
+      "total_decks": 26629,
       "rank": 37
     },
     {
       "slug": "yuna-grand-summoner",
-      "total_decks": 13550,
+      "total_decks": 13574,
       "rank": 181
     },
     {
       "slug": "saheeli-radiant-creator",
-      "total_decks": 11633,
+      "total_decks": 11653,
       "rank": 228
     },
     {
@@ -29,23 +29,23 @@
     },
     {
       "slug": "shilgengar-sire-of-famine",
-      "total_decks": 10403,
+      "total_decks": 10415,
       "rank": 258
     },
     {
       "slug": "admiral-brass-unsinkable",
-      "total_decks": 8131,
-      "rank": 368
+      "total_decks": 8132,
+      "rank": 369
     },
     {
       "slug": "slimefoot-the-stowaway",
-      "total_decks": 6785,
-      "rank": 469
+      "total_decks": 6792,
+      "rank": 470
     },
     {
       "slug": "the-tenth-doctor-rose-tyler",
       "total_decks": 5742,
-      "rank": 568
+      "rank": 569
     },
     {
       "slug": "azami-lady-of-scrolls",
@@ -54,8 +54,8 @@
     },
     {
       "slug": "graaz-unstoppable-juggernaut",
-      "total_decks": 4035,
-      "rank": 749
+      "total_decks": 4039,
+      "rank": 750
     },
     {
       "slug": "the-ancient-one",
@@ -64,13 +64,13 @@
     },
     {
       "slug": "valgavoth-terror-eater",
-      "total_decks": 3467,
+      "total_decks": 3471,
       "rank": 838
     },
     {
       "slug": "bartolome-del-presidio",
-      "total_decks": 2268,
-      "rank": 1139
+      "total_decks": 2270,
+      "rank": 1140
     },
     {
       "slug": "zoyowa-lava-tongue",
@@ -84,7 +84,7 @@
     },
     {
       "slug": "the-thirteenth-doctor-yasmin-khan",
-      "total_decks": 1923,
+      "total_decks": 1926,
       "rank": 1249
     },
     {
@@ -99,7 +99,7 @@
     },
     {
       "slug": "taigam-ojutai-master",
-      "total_decks": 1590,
+      "total_decks": 1594,
       "rank": 1388
     },
     {
@@ -114,8 +114,8 @@
     },
     {
       "slug": "the-fourth-doctor-sarah-jane-smith",
-      "total_decks": 1178,
-      "rank": 1630
+      "total_decks": 1179,
+      "rank": 1632
     },
     {
       "slug": "maja-bretagard-protector",
@@ -135,12 +135,12 @@
     {
       "slug": "the-master-formed-anew",
       "total_decks": 879,
-      "rank": 1872
+      "rank": 1874
     },
     {
       "slug": "toby-beastie-befriender",
       "total_decks": 803,
-      "rank": 1939
+      "rank": 1940
     },
     {
       "slug": "sita-varma-masked-racer",
@@ -164,8 +164,8 @@
     },
     {
       "slug": "geth-thane-of-contracts",
-      "total_decks": 152,
-      "rank": 3202
+      "total_decks": 151,
+      "rank": 3206
     },
     {
       "slug": "the-tenth-doctor",
@@ -175,12 +175,12 @@
     {
       "slug": "the-fourth-doctor",
       "total_decks": 34,
-      "rank": 4433
+      "rank": 4435
     },
     {
       "slug": "the-fourth-doctor-yasmin-khan",
       "total_decks": 32,
-      "rank": 4495
+      "rank": 4496
     },
     {
       "slug": "the-thirteenth-doctor-rose-tyler",
@@ -190,17 +190,17 @@
     {
       "slug": "the-tenth-doctor-sarah-jane-smith",
       "total_decks": 26,
-      "rank": 4687
+      "rank": 4690
     },
     {
       "slug": "the-thirteenth-doctor",
       "total_decks": 24,
-      "rank": 4751
+      "rank": 4749
     },
     {
       "slug": "sarah-jane-smith",
       "total_decks": 13,
-      "rank": 5345
+      "rank": 5346
     },
     {
       "slug": "rose-tyler",
@@ -210,12 +210,12 @@
     {
       "slug": "the-thirteenth-doctor-sarah-jane-smith",
       "total_decks": 10,
-      "rank": 5571
+      "rank": 5574
     },
     {
       "slug": "the-tenth-doctor-yasmin-khan",
       "total_decks": 9,
-      "rank": 5678
+      "rank": 5679
     },
     {
       "slug": "yasmin-khan",
@@ -230,7 +230,7 @@
     {
       "slug": "the-fourth-doctor-rose-tyler",
       "total_decks": 3,
-      "rank": 6616
+      "rank": 6619
     },
     {
       "slug": "thanos-the-mad-titan",
@@ -239,7 +239,7 @@
     },
     {
       "slug": "red-hulk",
-      "total_decks": 637,
+      "total_decks": 639,
       "rank": 2122
     },
     {
